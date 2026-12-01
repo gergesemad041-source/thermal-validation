@@ -6,13 +6,10 @@
   <title>Thermal Validation Pro</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
-  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=nnRpqdQrP9_rDl-NKYZadPpRV2PeOG0S_dsGaWA3kCBrepiY4D-XVFatEQ4N56swuCcjPyeFjpyQPCdz3fB09xpYc9x8iOvHNb6L-bjkprGz3R8pM1w8dg4-Z8fhRmXUnSw5xgctULU4I-8_SL9KtcuNz_nrL1Q3-92zr5z_koc-b0B-hD3H7a_pcPsG44SfeX878EWT4RUPLOOYZlEIwi43v1wq3O3Y_7-duv1XFjXHjIqit3GwFZMqHFiaypVu-Szrskph0bNZFYinr-zbNCU1v96-4T5E44i5sN7NRTUcnBcb3qGsGCvTW7SUWPIw" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCaU5EZ3lZamszTUdKbVl6TXpOMlkxTURBd05qWXhPRFF4TjJFek9EWXlNREF5TWpjNU5qRmhZak13TVRCaU9URVNDeElIRUtpTHk4dkdFQmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><script src="https://cdn.tailwindcss.com"></script>
-  <!-- Supabase JS -->
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=04RVjC4a7JtdoSNEMGRRo1Lpv6tYV6MuHAtRQpGREfVKS_e4d0LqFrqSCkEnJLjOBh8fPB2KmZDt30wAKpzmLBJMQCcnbDSjcqfkPP70K3eMUWH_dSUQAuL2e22JaVG2qe0V6xlI-puPhxpSF9tmM3llyWJ3T5KYaBoQclnrUgRizyinNRVNcba_pNATIDGKmc9bv4UaJEdSK03AhTIYfzWCxP9grnS02WFrTdvhcNnf5oL4DaFHFNrQXlAWcZKLX2AsfgWobcGqvxU835Cy5E-yem5d0aGAVfNRY40-4RB2PR-uDXyTUQCJs_jMGz12" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBeFpqUTNOakpoTlRFMU0yRmtaVFppTURBd05qWXhPVEk1TnpjeU1EQTJZakF6TnpNeU9HWTRNV0V3TURneU9HWVNDeElIRUtpTHk4dkdFQmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <!-- SheetJS لقراءة ملفات الإكسيل بسرعة عالية -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-  <!-- ExcelJS لتصدير الشيت المجمع بالتنسيق والألوان والمعادلات الحية -->
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
@@ -47,7 +44,7 @@
     </div>
   </section>
 
-  <!-- ==================== 1.5 لوحة تحكم الأدمن (مخفية ولا تظهر إلا بكود الأدمن) ==================== -->
+  <!-- ==================== 1.5 لوحة تحكم الأدمن ==================== -->
   <section id="adminView" class="hidden min-h-screen flex flex-col">
     <header class="bg-slate-950 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4 shadow">
       <div>
@@ -65,7 +62,6 @@
     </header>
 
     <main class="max-w-7xl w-full mx-auto p-6 space-y-6 flex-1">
-      <!-- فورم إضافة شركة جديدة -->
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
         <h2 class="font-extrabold text-base text-slate-800 mb-4">+ إضافة شركة جديدة</h2>
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
@@ -87,7 +83,6 @@
         </div>
       </div>
 
-      <!-- جدول الشركات المسجلة -->
       <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
         <div class="bg-slate-100 px-5 py-3 flex justify-between items-center">
           <h2 class="font-extrabold text-sm text-slate-800">الشركات المسجلة على النظام</h2>
@@ -123,14 +118,20 @@
           <p id="companyHeaderInfo" class="text-xs text-slate-300"></p>
         </div>
       </div>
-      <div class="flex items-center gap-3 flex-wrap">
-        <span id="masterCountBadge" class="bg-teal-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">الأجهزة: 0</span>
-        <label class="bg-teal-600 hover:bg-teal-500 cursor-pointer text-white text-sm font-bold px-4 py-2 rounded-lg transition">
-          رفع الشيت المجمع (Master Sheet)
+      <div class="flex items-center gap-2 flex-wrap">
+        <span id="masterCountBadge" class="bg-teal-700 text-white text-xs font-bold px-3 py-2 rounded-lg">الأجهزة: 0</span>
+        <button onclick="openMasterSheetModal()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">
+          إدارة الـ Master (عرض / إضافة)
+        </button>
+        <button onclick="downloadMasterSheetExcel()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">
+          تنزيل الشيت المجمع
+        </button>
+        <label class="bg-teal-600 hover:bg-teal-500 cursor-pointer text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">
+          استيراد Master من Excel
           <input type="file" id="masterSheetInput" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleUploadMasterSheet(event)" />
         </label>
-        <button onclick="openNewProjectModal()" class="bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold px-4 py-2 rounded-lg transition">+ مشروع جديد</button>
-        <button onclick="logout()" class="bg-red-600 hover:bg-red-500 text-white text-sm font-bold px-3 py-2 rounded-lg transition">خروج</button>
+        <button onclick="openNewProjectModal()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">+ مشروع جديد</button>
+        <button onclick="logout()" class="bg-red-600 hover:bg-red-500 text-white text-xs font-bold px-3 py-2 rounded-lg transition">خروج</button>
       </div>
     </header>
 
@@ -218,17 +219,28 @@
         <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h3 class="font-extrabold text-base text-slate-800">رفع ملفات الإكسيل المستخرجة من الداتا لوجرز</h3>
-            <p class="text-xs text-slate-500 mt-1">حدد كل الملفات مرة واحدة — البرنامج هيطابق اسم الملف (آخر 4 أرقام أو السيريال كامل) مع الداتا شيت تلقائياً.</p>
+            <p class="text-xs text-slate-500 mt-1">يدعم تلقائياً كل أنواع الداتا لوجرز (شيتات متعددة، عمود وقت مدمج أو منفصل، أو صفوف بيانات تبدأ من أي سطر).</p>
           </div>
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2 flex-wrap">
             <label class="bg-blue-600 hover:bg-blue-700 cursor-pointer text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow transition">
               اختيار ملفات الإكسيل
               <input type="file" id="loggerFilesInput" multiple accept=".xlsx,.xls,.csv" class="hidden" onchange="handleLoggerFilesUpload(event)" />
             </label>
+            <button onclick="openLoggerMapperModal()" id="editLoggerMappingBtn" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-4 py-2.5 rounded-xl text-sm shadow transition">
+              ضبط أعمدة الملفات يدوياً
+            </button>
             <button onclick="processAndGoToAnalysis()" id="proceedAnalysisBtn" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow transition">
               دمج البيانات وحساب النتائج ←
             </button>
           </div>
+        </div>
+
+        <!-- ملخص التعرف التلقائي على أعمدة ملفات اللوجرز -->
+        <div id="loggerAutoDetectBanner" class="hidden bg-indigo-50 border border-indigo-200 text-indigo-950 p-3.5 rounded-xl flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div id="loggerAutoDetectInfo" class="font-bold"></div>
+          <button onclick="openLoggerMapperModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3 py-1.5 rounded-lg">
+            تغيير الأعمدة إذا لزم
+          </button>
         </div>
 
         <div id="uploadProgressWrap" class="hidden bg-white p-4 rounded-xl border border-slate-200">
@@ -241,7 +253,6 @@
           </div>
         </div>
 
-        <!-- ملخص المطابقة -->
         <div id="matchSummaryCards" class="hidden grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl">
             <p class="text-xs font-bold text-emerald-700">ملفات متطابقة بنجاح</p>
@@ -257,14 +268,19 @@
           </div>
         </div>
 
-        <!-- جدول المطابقة -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
             <div class="bg-slate-100 px-4 py-2.5 font-bold text-sm">حالة أجهزة الداتا شيت</div>
             <div class="max-h-[45vh] overflow-y-auto">
               <table class="w-full text-xs text-right">
                 <thead class="bg-slate-50 border-b">
-                  <tr><th class="p-2.5">الكود</th><th class="p-2.5">السيريال</th><th class="p-2.5">الملف المربوط</th><th class="p-2.5">الحالة</th></tr>
+                  <tr>
+                    <th class="p-2.5">الكود</th>
+                    <th class="p-2.5">السيريال</th>
+                    <th class="p-2.5">الملف المربوط</th>
+                    <th class="p-2.5">القراءات</th>
+                    <th class="p-2.5">الحالة</th>
+                  </tr>
                 </thead>
                 <tbody id="matchTableBody" class="divide-y"></tbody>
               </table>
@@ -282,8 +298,6 @@
 
       <!-- تبويب 3: التحليل وتصدير الشيت المجمع -->
       <div id="tab-analysis" class="hidden space-y-5">
-
-        <!-- شريط التحكم في الصفين الصفر والتصدير -->
         <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-wrap items-end justify-between gap-4">
           <div class="flex flex-wrap items-end gap-4">
             <div>
@@ -304,7 +318,6 @@
           </button>
         </div>
 
-        <!-- المربعات البارزة برا الجدول (Overall Average + Hot Spot + Cold Spot) -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-white border-r-4 border-blue-600 p-4 rounded-xl shadow-sm">
             <p class="text-xs font-bold text-slate-500">المتوسط العام للحرارة (Overall Temp Avg)</p>
@@ -334,7 +347,6 @@
           </div>
         </div>
 
-        <!-- جدول الملخص الرأسي -->
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
           <div class="bg-slate-100 px-4 py-2.5 flex justify-between items-center">
             <h3 class="font-extrabold text-sm text-slate-800">الجدول الإحصائي الرأسي (بين الصف الأصفر الأول والثاني فقط)</h3>
@@ -362,7 +374,6 @@
           </div>
         </div>
 
-        <!-- معاينة القراءات وتحديد الصفين الصفر بالعين -->
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
           <div class="bg-slate-100 px-4 py-2.5 flex justify-between items-center">
             <h3 class="font-extrabold text-sm text-slate-800">معاينة القراءات الزمنية (القص التلقائي بعد النهاية مفعّل)</h3>
@@ -379,6 +390,225 @@
 
     </main>
   </section>
+
+  <!-- ==================== مودال مطابقة أعمدة الـ Master Sheet عند الاستيراد ==================== -->
+  <div id="masterImportMapperModal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold">تأكيد أعمدة الشيت المجمع (Master Sheet)</h3>
+          <p class="text-xs text-slate-300">اختر عمود السيريال وتأكد من المعاينة قبل الحفظ — يعمل مع أي شكل شيت لأي مكتب</p>
+        </div>
+        <button onclick="closeMasterImportMapper()" class="bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded-lg text-xs font-bold">إلغاء ✕</button>
+      </div>
+
+      <div class="p-5 space-y-4 overflow-y-auto flex-1">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">ورقة العمل (Sheet)</label>
+            <select id="impMasterSheetSel" onchange="onMasterImportSheetChange()" class="w-full px-2.5 py-2 border rounded-lg text-xs font-bold bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">صف العناوين (Header Row)</label>
+            <select id="impMasterHeaderRowSel" onchange="refreshMasterImportColumns()" class="w-full px-2.5 py-2 border rounded-lg text-xs font-bold bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-blue-700 mb-1">عمود السيريال (Serial Number)*</label>
+            <select id="impMasterSerialColSel" onchange="renderMasterImportPreview()" class="w-full px-2.5 py-2 border-2 border-blue-500 rounded-lg text-xs font-extrabold bg-blue-50"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">عمود اسم الجهاز (اختياري)</label>
+            <select id="impMasterNameColSel" onchange="renderMasterImportPreview()" class="w-full px-2.5 py-2 border rounded-lg text-xs bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">عمود الوصف (اختياري)</label>
+            <select id="impMasterDescColSel" onchange="renderMasterImportPreview()" class="w-full px-2.5 py-2 border rounded-lg text-xs bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">عمود نوع الجهاز ID (اختياري)</label>
+            <select id="impMasterIdColSel" onchange="renderMasterImportPreview()" class="w-full px-2.5 py-2 border rounded-lg text-xs bg-white"></select>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <span id="impMasterPreviewSummary" class="text-xs font-extrabold text-emerald-700"></span>
+          <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+            <input type="checkbox" id="impMasterReplaceCheck" />
+            استبدال القائمة القديمة بالكامل (بدلاً من الدمج)
+          </label>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl overflow-hidden">
+          <div class="bg-slate-100 px-3 py-2 text-xs font-bold text-slate-700">معاينة أول 8 أجهزة كما ستُحفظ في النظام:</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-right">
+              <thead class="bg-slate-50 border-b">
+                <tr>
+                  <th class="p-2">#</th>
+                  <th class="p-2 text-blue-800">السيريال الكامل</th>
+                  <th class="p-2 text-emerald-700">آخر 4 أرقام (للبحث السريع)</th>
+                  <th class="p-2">Device Name</th>
+                  <th class="p-2">Description</th>
+                  <th class="p-2">Device ID</th>
+                </tr>
+              </thead>
+              <tbody id="impMasterPreviewBody" class="divide-y"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 px-6 py-3.5 border-t flex justify-end gap-2">
+        <button onclick="closeMasterImportMapper()" class="px-4 py-2 rounded-lg text-xs font-bold bg-slate-200">إلغاء</button>
+        <button id="confirmMasterImportBtn" onclick="confirmSaveMasterImport()" class="px-6 py-2 rounded-lg text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow">
+          اعتماد وحفظ الأجهزة على السحابة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== مودال ضبط أعمدة ملفات اللوجرز (اختياري لأي تنسيق مخصص) ==================== -->
+  <div id="loggerMapperModal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold">ضبط أعمدة ملفات الداتا لوجر</h3>
+          <p class="text-xs text-slate-300">يُحفظ هذا الإعداد تلقائياً للشركة ويُطبّق على كل الملفات دفعة واحدة</p>
+        </div>
+        <button onclick="closeLoggerMapperModal()" class="bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded-lg text-xs font-bold">إغلاق ✕</button>
+      </div>
+
+      <div class="p-5 space-y-4 overflow-y-auto flex-1">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">ورقة القراءات (Sheet)</label>
+            <select id="lgMapSheetSel" onchange="onLoggerMapSheetChange()" class="w-full px-2.5 py-2 border rounded-lg text-xs font-bold bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">صف العناوين (Header Row)</label>
+            <select id="lgMapHeaderSel" onchange="refreshLoggerMapColumns()" class="w-full px-2.5 py-2 border rounded-lg text-xs font-bold bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-blue-700 mb-1">عمود التاريخ / الوقت*</label>
+            <select id="lgMapDateColSel" onchange="renderLoggerMapPreview()" class="w-full px-2.5 py-2 border-2 border-blue-500 rounded-lg text-xs font-bold bg-blue-50"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">عمود الوقت المنفصل (إن وجد)</label>
+            <select id="lgMapTimeColSel" onchange="renderLoggerMapPreview()" class="w-full px-2.5 py-2 border rounded-lg text-xs bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-orange-700 mb-1">عمود الحرارة (Temperature)*</label>
+            <select id="lgMapTempColSel" onchange="renderLoggerMapPreview()" class="w-full px-2.5 py-2 border-2 border-orange-500 rounded-lg text-xs font-bold bg-orange-50"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-emerald-700 mb-1">عمود الرطوبة (RH% - اختياري)</label>
+            <select id="lgMapRhColSel" onchange="renderLoggerMapPreview()" class="w-full px-2.5 py-2 border rounded-lg text-xs bg-white"></select>
+          </div>
+        </div>
+
+        <div id="lgMapPreviewSummary" class="text-xs font-extrabold text-emerald-700"></div>
+
+        <div class="border border-slate-200 rounded-xl overflow-hidden">
+          <div class="bg-slate-100 px-3 py-2 text-xs font-bold text-slate-700">معاينة أول 6 قراءات مستخرجة من الملف:</div>
+          <table class="w-full text-xs text-center">
+            <thead class="bg-slate-50 border-b">
+              <tr>
+                <th class="p-2">#</th>
+                <th class="p-2">التاريخ والوقت</th>
+                <th class="p-2">الحرارة (°C)</th>
+                <th class="p-2">الرطوبة (%RH)</th>
+              </tr>
+            </thead>
+            <tbody id="lgMapPreviewBody" class="divide-y"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 px-6 py-3.5 border-t flex justify-end gap-2">
+        <button onclick="closeLoggerMapperModal()" class="px-4 py-2 rounded-lg text-xs font-bold bg-slate-200">إلغاء</button>
+        <button onclick="applyLoggerMappingToAllFiles()" class="px-6 py-2 rounded-lg text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white shadow">
+          تطبيق على كل الملفات وحفظ للشركة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== مودال عرض وتعديل الشيت المجمع (Master Sheet) ==================== -->
+  <div id="masterSheetModal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl w-full max-w-5xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-extrabold">إدارة الشيت المجمع للأجهزة (Master Sheet)</h3>
+          <p class="text-xs text-slate-300">عرض الأجهزة المسجلة، إضافة داتا لوجر جديد، تعديل أو حذف، وتنزيل الإكسيل</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="downloadMasterSheetExcel()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2 rounded-lg">
+            تنزيل الجدول (Excel)
+          </button>
+          <button onclick="closeMasterSheetModal()" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-3 py-2 rounded-lg">
+            إغلاق ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="p-5 space-y-4 overflow-y-auto flex-1">
+        <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
+          <h4 class="text-xs font-extrabold text-slate-800 mb-3">+ إضافة داتا لوجر جديد للشركة</h4>
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-3 items-end">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">السيريال كامل (Serial Number)*</label>
+              <input id="newDevSerial" type="text" placeholder="مثال: E12345678" class="w-full px-3 py-2 border rounded-lg text-xs font-mono font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Device Name</label>
+              <input id="newDevName" type="text" value="TempRetrieverRH" class="w-full px-3 py-2 border rounded-lg text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Description</label>
+              <input id="newDevDesc" type="text" value="Temperature and Humidity Recorder" class="w-full px-3 py-2 border rounded-lg text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Device ID</label>
+              <input id="newDevIdLabel" type="text" value="RHTemp" class="w-full px-3 py-2 border rounded-lg text-xs" />
+            </div>
+            <button onclick="addSingleMasterDevice()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg text-xs transition">
+              إضافة وحفظ
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <input id="masterSearchInput" type="text" oninput="renderMasterModalTable()" placeholder="ابحث بالسيريال أو آخر 4 أرقام..."
+            class="w-full sm:w-72 px-3 py-2 border border-slate-300 rounded-lg text-xs font-bold outline-none focus:ring-2 focus:ring-blue-500" />
+          <div class="flex items-center gap-3">
+            <span id="masterModalCount" class="text-xs font-bold text-slate-600">إجمالي الأجهزة: 0</span>
+            <button onclick="clearAllMasterDevices()" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold px-3 py-1.5 rounded-lg">
+              مسح كل الأجهزة
+            </button>
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl overflow-hidden">
+          <div class="overflow-x-auto max-h-[42vh]">
+            <table class="w-full text-xs text-right">
+              <thead class="bg-slate-100 text-slate-700 sticky top-0">
+                <tr>
+                  <th class="p-2.5 w-12">#</th>
+                  <th class="p-2.5">السيريال كامل</th>
+                  <th class="p-2.5 w-24">آخر 4 أرقام</th>
+                  <th class="p-2.5">Device Name</th>
+                  <th class="p-2.5">Description</th>
+                  <th class="p-2.5">Device ID</th>
+                  <th class="p-2.5 text-center w-28">تحكم</th>
+                </tr>
+              </thead>
+              <tbody id="masterModalBody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== مودال مشروع جديد ==================== -->
   <div id="newProjectModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
@@ -453,21 +683,16 @@
   </div>
 
 <script>
-// =========================================================================
-// إعدادات Supabase الخاصة بمشروعك (جاهزة بدون أي تعديل)
-// =========================================================================
 const SUPABASE_URL = "https://qgwnhzxvainrfecdyeit.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_8EXwaWHREJjNDLIhtgjWvQ_xqI4ai5y";
 const DEFAULT_ADMIN_CODE = "Gg01009914658";
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-// تسجيل Service Worker للتثبيت كبرنامج ديسكتوب
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 
-// المتغيرات العامة للجلسة
 let isAdminSession = false;
 let adminCompaniesList = [];
 let dashboardProjectsList = [];
@@ -475,12 +700,15 @@ let currentCompany = null;
 let masterDevices = [];
 let currentProject = null;
 let datasheetRows = [];
+let rawUploadedWorkbooks = []; // يحتفظ بالملفات المرفوعة في الذاكرة لإعادة قراءتها إذا تم تعديل الأعمدة
 let uploadedFilesMap = {};
 let unmatchedFiles = [];
+let companySavedLoggerProfile = null;
+let lastDetectedLoggerProfile = null;
 let mergedData = null;
 let currentStats = null;
 
-// ==================== 1. تسجيل الدخول (أدمن أو شركة) ====================
+// ==================== 1. تسجيل الدخول ====================
 document.getElementById('companyCodeInput').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') handleLogin();
 });
@@ -505,7 +733,6 @@ async function handleLogin() {
   btn.textContent = "جاري التحقق...";
 
   try {
-    // 1. التحقق أولاً هل هو كود الأدمن السري
     const activeAdminCode = await getActiveAdminCode();
     if (rawCode === activeAdminCode) {
       isAdminSession = true;
@@ -516,7 +743,6 @@ async function handleLogin() {
       return;
     }
 
-    // 2. التحقق من كود الشركة
     const codeUpper = rawCode.toUpperCase();
     const { data, error } = await sb.from('companies').select('*').eq('company_code', codeUpper).single();
     if (error || !data) return showLoginError("رمز الدخول غير صحيح.");
@@ -537,13 +763,21 @@ async function handleLogin() {
   }
 }
 
-function enterCompanyDashboard() {
+async function enterCompanyDashboard() {
   document.getElementById('loginView').classList.add('hidden');
   document.getElementById('adminView').classList.add('hidden');
   document.getElementById('projectView').classList.add('hidden');
   document.getElementById('dashboardView').classList.remove('hidden');
   document.getElementById('backToAdminBtn').classList.toggle('hidden', !isAdminSession);
   document.getElementById('companyHeaderInfo').textContent = `${currentCompany.company_name} (${currentCompany.company_code})`;
+
+  // تحميل إعدادات الأعمدة المحفوظة للشركة إن وجدت
+  companySavedLoggerProfile = null;
+  try {
+    const { data } = await sb.from('app_settings').select('value').eq('key', `logger_profile_${currentCompany.id}`).maybeSingle();
+    if (data && data.value) companySavedLoggerProfile = JSON.parse(data.value);
+  } catch (e) {}
+
   loadDashboardData();
 }
 
@@ -615,14 +849,10 @@ async function adminAddCompany() {
   const name = document.getElementById('adminNewCompName').value.trim();
   const code = document.getElementById('adminNewCompCode').value.trim().toUpperCase();
   const exp = document.getElementById('adminNewCompExp').value || null;
-
   if (!name || !code) return alert("أدخل اسم الشركة وكود الدخول.");
 
   const { error } = await sb.from('companies').insert({
-    company_name: name,
-    company_code: code,
-    expires_at: exp,
-    is_active: true
+    company_name: name, company_code: code, expires_at: exp, is_active: true
   });
   if (error) return alert("فشل الإضافة (ربما الكود مستخدم من قبل): " + error.message);
 
@@ -649,13 +879,8 @@ async function saveEditedCompany() {
   const exp = document.getElementById('editCompExp').value || null;
   if (!name || !code) return alert("الاسم والكود مطلوبان.");
 
-  const { error } = await sb.from('companies').update({
-    company_name: name,
-    company_code: code,
-    expires_at: exp
-  }).eq('id', id);
+  const { error } = await sb.from('companies').update({ company_name: name, company_code: code, expires_at: exp }).eq('id', id);
   if (error) return alert("خطأ أثناء التعديل: " + error.message);
-
   document.getElementById('editCompanyModal').classList.add('hidden');
   await loadAdminCompanies();
 }
@@ -691,22 +916,17 @@ async function saveNewAdminPassword() {
   if (p1 !== p2) return alert("الباسورد وتأكيده غير متطابقين.");
 
   const { error } = await sb.from('app_settings').upsert({
-    key: 'admin_code',
-    value: p1,
-    updated_at: new Date().toISOString()
+    key: 'admin_code', value: p1, updated_at: new Date().toISOString()
   });
-
-  if (error) {
-    return alert("تأكد أولاً من تشغيل كود SQL الخاص بجدول app_settings في Supabase.\nالتفاصيل: " + error.message);
-  }
+  if (error) return alert("تأكد أولاً من تشغيل كود SQL الخاص بجدول app_settings.\n" + error.message);
 
   document.getElementById('changeAdminPassModal').classList.add('hidden');
   alert("تم تغيير باسورد الأدمن بنجاح وحفظه على السحابة!");
 }
 
-// ==================== 2. لوحة التحكم + Master Sheet ====================
+// ==================== 2. لوحة التحكم + الاستيراد الذكي للـ Master Sheet ====================
 async function loadDashboardData() {
-  const { data: devs } = await sb.from('master_devices').select('*').eq('company_id', currentCompany.id);
+  const { data: devs } = await sb.from('master_devices').select('*').eq('company_id', currentCompany.id).order('serial_number', { ascending: true });
   masterDevices = devs || [];
   document.getElementById('masterCountBadge').textContent = `الأجهزة بالـ Master: ${masterDevices.length}`;
 
@@ -741,47 +961,322 @@ async function loadDashboardData() {
   });
 }
 
+let pendingMasterWorkbook = null;
+let pendingMasterAoa = [];
+
 async function handleUploadMasterSheet(e) {
   const file = e.target.files[0];
   if (!file) return;
   try {
     const buf = await file.arrayBuffer();
-    const wb = XLSX.read(buf, { type: 'array' });
-    const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: "" });
-    if (!rows.length) return alert("الملف فارغ!");
+    pendingMasterWorkbook = XLSX.read(buf, { type: 'array' });
 
-    const cols = Object.keys(rows[0]);
-    const serialCol = cols.find(c => /serial|سيريال/i.test(c)) || cols[0];
-    const nameCol = cols.find(c => /device\s*name|name/i.test(c));
-    const descCol = cols.find(c => /desc/i.test(c));
-    const idCol = cols.find(c => /device\s*id/i.test(c));
+    const sheetSel = document.getElementById('impMasterSheetSel');
+    sheetSel.innerHTML = '';
+    pendingMasterWorkbook.SheetNames.forEach(s => sheetSel.add(new Option(s, s)));
 
-    const map = new Map();
-    rows.forEach(r => {
-      const s = String(r[serialCol] || '').trim();
-      if (!s || map.has(s)) return;
-      map.set(s, {
-        company_id: currentCompany.id,
-        serial_number: s,
-        short_code: s.length >= 4 ? s.slice(-4) : s,
-        device_name: nameCol && r[nameCol] ? String(r[nameCol]).trim() : 'TempRetrieverRH',
-        device_description: descCol && r[descCol] ? String(r[descCol]).trim() : 'Temperature and Humidity Recorder',
-        device_id_label: idCol && r[idCol] ? String(r[idCol]).trim() : 'RHTemp'
-      });
-    });
-
-    const records = Array.from(map.values());
-    if (!records.length) return alert("لم يتم العثور على سيريالات صالحة.");
-
-    const { error } = await sb.from('master_devices').upsert(records, { onConflict: 'company_id,serial_number' });
-    if (error) throw error;
-    alert(`تم رفع وحفظ ${records.length} جهاز على سحابة الشركة بنجاح!`);
-    await loadDashboardData();
+    document.getElementById('impMasterReplaceCheck').checked = false;
+    document.getElementById('masterImportMapperModal').classList.remove('hidden');
+    onMasterImportSheetChange();
   } catch (err) {
-    alert("حدث خطأ أثناء رفع الشيت: " + err.message);
+    alert("حدث خطأ أثناء قراءة الملف: " + err.message);
   } finally {
     e.target.value = '';
   }
+}
+
+function closeMasterImportMapper() {
+  document.getElementById('masterImportMapperModal').classList.add('hidden');
+  pendingMasterWorkbook = null;
+  pendingMasterAoa = [];
+}
+
+function onMasterImportSheetChange() {
+  const sheetName = document.getElementById('impMasterSheetSel').value;
+  const sheet = pendingMasterWorkbook.Sheets[sheetName];
+  pendingMasterAoa = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: false, defval: '' });
+
+  // اكتشاف صف العناوين تلقائياً في أول 15 صف
+  let bestHeaderIdx = 0;
+  for (let r = 0; r < Math.min(15, pendingMasterAoa.length); r++) {
+    const rowStr = pendingMasterAoa[r].join(' ').toLowerCase();
+    if (/serial|s\/n|\bsn\b|سيريال|device|code|كود|رقم/.test(rowStr)) {
+      bestHeaderIdx = r;
+      break;
+    }
+  }
+
+  const headerRowSel = document.getElementById('impMasterHeaderRowSel');
+  headerRowSel.innerHTML = '';
+  headerRowSel.add(new Option("بدون صف عناوين (البيانات من أول صف)", "-1"));
+  for (let r = 0; r < Math.min(15, pendingMasterAoa.length); r++) {
+    const preview = pendingMasterAoa[r].filter(Boolean).slice(0, 4).join(' | ') || '(صف فارغ)';
+    headerRowSel.add(new Option(`صف ${r + 1}: ${preview.slice(0, 45)}`, String(r)));
+  }
+  headerRowSel.value = String(bestHeaderIdx);
+  refreshMasterImportColumns();
+}
+
+function refreshMasterImportColumns() {
+  const headerIdx = parseInt(document.getElementById('impMasterHeaderRowSel').value);
+  const dataStartIdx = headerIdx >= 0 ? headerIdx + 1 : 0;
+  const maxCols = Math.max(...pendingMasterAoa.slice(0, 20).map(r => r.length), 1);
+
+  const colOptions = [];
+  for (let c = 0; c < maxCols; c++) {
+    const letter = colToLetter(c + 1);
+    const headerLabel = headerIdx >= 0 && pendingMasterAoa[headerIdx]?.[c] ? String(pendingMasterAoa[headerIdx][c]).trim() : '';
+    const sampleVal = pendingMasterAoa[dataStartIdx]?.[c] ? String(pendingMasterAoa[dataStartIdx][c]).trim() : '';
+    const title = `عمود ${letter}${headerLabel ? ` (${headerLabel})` : ''}${sampleVal ? ` — مثال: ${sampleVal}` : ''}`;
+    colOptions.push({ idx: c, letter, headerLabel, sampleVal, title });
+  }
+
+  const serialSel = document.getElementById('impMasterSerialColSel');
+  const nameSel = document.getElementById('impMasterNameColSel');
+  const descSel = document.getElementById('impMasterDescColSel');
+  const idSel = document.getElementById('impMasterIdColSel');
+
+  serialSel.innerHTML = '';
+  nameSel.innerHTML = '<option value="-1">افتراضي (TempRetrieverRH)</option>';
+  descSel.innerHTML = '<option value="-1">افتراضي (Temperature and Humidity Recorder)</option>';
+  idSel.innerHTML = '<option value="-1">افتراضي (RHTemp)</option>';
+
+  colOptions.forEach(o => {
+    serialSel.add(new Option(o.title, String(o.idx)));
+    nameSel.add(new Option(o.title, String(o.idx)));
+    descSel.add(new Option(o.title, String(o.idx)));
+    idSel.add(new Option(o.title, String(o.idx)));
+  });
+
+  // تخمين ذكي لعمود السيريال: يبحث عن اسم العمود أولاً، ويتجنب أعمدة الترقيم التسلسلي (1, 2, 3...)
+  let guessedSerial = colOptions.find(o => /serial|s\/n|\bsn\b|سيريال|logger/i.test(o.headerLabel));
+  if (!guessedSerial) {
+    guessedSerial = colOptions.find(o => {
+      const vals = pendingMasterAoa.slice(dataStartIdx, dataStartIdx + 10).map(r => String(r[o.idx] || '').trim()).filter(Boolean);
+      if (!vals.length) return false;
+      const isSeqNumbers = vals.every((v, i) => v === String(i + 1));
+      return !isSeqNumbers && vals.some(v => v.length >= 4);
+    }) || colOptions[0];
+  }
+  if (guessedSerial) serialSel.value = String(guessedSerial.idx);
+
+  const guessedName = colOptions.find(o => /device\s*name|\bname\b|model|نوع|موديل/i.test(o.headerLabel));
+  if (guessedName) nameSel.value = String(guessedName.idx);
+
+  const guessedDesc = colOptions.find(o => /desc|وصف/i.test(o.headerLabel));
+  if (guessedDesc) descSel.value = String(guessedDesc.idx);
+
+  const guessedId = colOptions.find(o => /device\s*id|\bid\b/i.test(o.headerLabel) && o.idx !== Number(serialSel.value));
+  if (guessedId) idSel.value = String(guessedId.idx);
+
+  renderMasterImportPreview();
+}
+
+function extractMasterRecordsFromMapper() {
+  const headerIdx = parseInt(document.getElementById('impMasterHeaderRowSel').value);
+  const dataStartIdx = headerIdx >= 0 ? headerIdx + 1 : 0;
+  const serialCol = parseInt(document.getElementById('impMasterSerialColSel').value);
+  const nameCol = parseInt(document.getElementById('impMasterNameColSel').value);
+  const descCol = parseInt(document.getElementById('impMasterDescColSel').value);
+  const idCol = parseInt(document.getElementById('impMasterIdColSel').value);
+
+  const map = new Map();
+  for (let r = dataStartIdx; r < pendingMasterAoa.length; r++) {
+    const row = pendingMasterAoa[r] || [];
+    const s = String(row[serialCol] || '').trim();
+    if (!s || map.has(s)) continue;
+    map.set(s, {
+      company_id: currentCompany.id,
+      serial_number: s,
+      short_code: s.length >= 4 ? s.slice(-4) : s,
+      device_name: nameCol >= 0 && row[nameCol] ? String(row[nameCol]).trim() : 'TempRetrieverRH',
+      device_description: descCol >= 0 && row[descCol] ? String(row[descCol]).trim() : 'Temperature and Humidity Recorder',
+      device_id_label: idCol >= 0 && row[idCol] ? String(row[idCol]).trim() : 'RHTemp'
+    });
+  }
+  return Array.from(map.values());
+}
+
+function renderMasterImportPreview() {
+  const records = extractMasterRecordsFromMapper();
+  document.getElementById('impMasterPreviewSummary').textContent = `تم اكتشاف ${records.length} سيريال فريد جاهز للحفظ`;
+  const tbody = document.getElementById('impMasterPreviewBody');
+  tbody.innerHTML = records.slice(0, 8).map((r, i) => `
+    <tr>
+      <td class="p-2 text-slate-400 font-bold">${i + 1}</td>
+      <td class="p-2 font-mono font-extrabold text-blue-900">${r.serial_number}</td>
+      <td class="p-2 font-mono font-bold text-emerald-700">${r.short_code}</td>
+      <td class="p-2">${r.device_name}</td>
+      <td class="p-2 text-slate-500">${r.device_description}</td>
+      <td class="p-2">${r.device_id_label}</td>
+    </tr>
+  `).join('') || `<tr><td colspan="6" class="p-4 text-center text-red-600 font-bold">لم يتم العثور على سيريالات في العمود المختار</td></tr>`;
+}
+
+async function confirmSaveMasterImport() {
+  const records = extractMasterRecordsFromMapper();
+  if (!records.length) return alert("لا توجد سيريالات صالحة للحفظ.");
+
+  const btn = document.getElementById('confirmMasterImportBtn');
+  btn.disabled = true;
+  btn.textContent = "جاري الحفظ...";
+
+  try {
+    if (document.getElementById('impMasterReplaceCheck').checked) {
+      await sb.from('master_devices').delete().eq('company_id', currentCompany.id);
+    }
+    const { error } = await sb.from('master_devices').upsert(records, { onConflict: 'company_id,serial_number' });
+    if (error) throw error;
+
+    closeMasterImportMapper();
+    alert(`تم حفظ ${records.length} جهاز على سحابة الشركة بنجاح!`);
+    await loadDashboardData();
+  } catch (err) {
+    alert("حدث خطأ أثناء الحفظ: " + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "اعتماد وحفظ الأجهزة على السحابة";
+  }
+}
+
+// ==================== 2.5 عرض وتعديل وتنزيل الشيت المجمع (Master Sheet) ====================
+function openMasterSheetModal() {
+  document.getElementById('masterSearchInput').value = '';
+  document.getElementById('masterSheetModal').classList.remove('hidden');
+  renderMasterModalTable();
+}
+
+function closeMasterSheetModal() {
+  document.getElementById('masterSheetModal').classList.add('hidden');
+}
+
+function renderMasterModalTable() {
+  const q = (document.getElementById('masterSearchInput').value || '').trim().toLowerCase();
+  const filtered = masterDevices.filter(d =>
+    !q ||
+    (d.serial_number || '').toLowerCase().includes(q) ||
+    (d.short_code || '').toLowerCase().includes(q) ||
+    (d.device_name || '').toLowerCase().includes(q)
+  );
+
+  document.getElementById('masterModalCount').textContent = `المعروض: ${filtered.length} من إجمالي ${masterDevices.length} جهاز`;
+  const tbody = document.getElementById('masterModalBody');
+  tbody.innerHTML = '';
+
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="7" class="p-8 text-center text-slate-400 font-bold">لا توجد أجهزة مسجلة.</td></tr>`;
+    return;
+  }
+
+  filtered.forEach((d, idx) => {
+    const tr = document.createElement('tr');
+    tr.className = "hover:bg-slate-50";
+    tr.innerHTML = `
+      <td class="p-2.5 text-slate-400 font-bold">${idx + 1}</td>
+      <td class="p-2.5 font-mono font-bold text-slate-900">${d.serial_number}</td>
+      <td class="p-2.5 font-mono font-bold text-blue-700">${d.short_code || ''}</td>
+      <td class="p-2.5">${d.device_name || '-'}</td>
+      <td class="p-2.5 text-slate-600">${d.device_description || '-'}</td>
+      <td class="p-2.5">${d.device_id_label || '-'}</td>
+      <td class="p-2.5 text-center space-x-1 space-x-reverse">
+        <button onclick="editMasterDevice('${d.id}')" class="bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold px-2 py-1 rounded">تعديل</button>
+        <button onclick="deleteMasterDevice('${d.id}', '${String(d.serial_number).replace(/'/g, "\\'")}')" class="bg-red-50 hover:bg-red-100 text-red-700 font-bold px-2 py-1 rounded">حذف</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+async function addSingleMasterDevice() {
+  const serial = document.getElementById('newDevSerial').value.trim();
+  const name = document.getElementById('newDevName').value.trim() || 'TempRetrieverRH';
+  const desc = document.getElementById('newDevDesc').value.trim() || 'Temperature and Humidity Recorder';
+  const idLabel = document.getElementById('newDevIdLabel').value.trim() || 'RHTemp';
+
+  if (!serial) return alert("من فضلك اكتب السيريال كامل أولاً.");
+
+  const record = {
+    company_id: currentCompany.id,
+    serial_number: serial,
+    short_code: serial.length >= 4 ? serial.slice(-4) : serial,
+    device_name: name,
+    device_description: desc,
+    device_id_label: idLabel
+  };
+
+  const { error } = await sb.from('master_devices').upsert(record, { onConflict: 'company_id,serial_number' });
+  if (error) return alert("حدث خطأ أثناء الإضافة: " + error.message);
+
+  document.getElementById('newDevSerial').value = '';
+  await loadDashboardData();
+  renderMasterModalTable();
+  alert(`تمت إضافة الجهاز (${serial}) للـ Master Sheet بنجاح!`);
+}
+
+async function editMasterDevice(deviceId) {
+  const dev = masterDevices.find(d => d.id === deviceId);
+  if (!dev) return;
+
+  const newSerial = prompt("تعديل السيريال كامل:", dev.serial_number);
+  if (newSerial === null) return;
+  const cleanSerial = newSerial.trim();
+  if (!cleanSerial) return alert("السيريال لا يمكن أن يكون فارغاً.");
+
+  const newName = prompt("تعديل Device Name:", dev.device_name || 'TempRetrieverRH');
+  if (newName === null) return;
+
+  const newDesc = prompt("تعديل Description:", dev.device_description || 'Temperature and Humidity Recorder');
+  if (newDesc === null) return;
+
+  const newIdLabel = prompt("تعديل Device ID:", dev.device_id_label || 'RHTemp');
+  if (newIdLabel === null) return;
+
+  const { error } = await sb.from('master_devices').update({
+    serial_number: cleanSerial,
+    short_code: cleanSerial.length >= 4 ? cleanSerial.slice(-4) : cleanSerial,
+    device_name: newName.trim() || 'TempRetrieverRH',
+    device_description: newDesc.trim() || 'Temperature and Humidity Recorder',
+    device_id_label: newIdLabel.trim() || 'RHTemp'
+  }).eq('id', deviceId);
+
+  if (error) return alert("خطأ أثناء التعديل: " + error.message);
+  await loadDashboardData();
+  renderMasterModalTable();
+}
+
+async function deleteMasterDevice(deviceId, serial) {
+  if (!confirm(`هل أنت متأكد من حذف الجهاز (${serial}) من الشيت المجمع؟`)) return;
+  const { error } = await sb.from('master_devices').delete().eq('id', deviceId);
+  if (error) return alert("خطأ أثناء الحذف: " + error.message);
+  await loadDashboardData();
+  renderMasterModalTable();
+}
+
+async function clearAllMasterDevices() {
+  if (!masterDevices.length) return alert("الجدول فارغ بالفعل.");
+  if (!confirm(`تحذير: سيتم مسح كل الأجهزة المسجلة (${masterDevices.length} جهاز) لهذه الشركة. هل تريد المتابعة؟`)) return;
+  const { error } = await sb.from('master_devices').delete().eq('company_id', currentCompany.id);
+  if (error) return alert("خطأ أثناء المسح: " + error.message);
+  await loadDashboardData();
+  renderMasterModalTable();
+  alert("تم مسح كل الأجهزة بنجاح.");
+}
+
+function downloadMasterSheetExcel() {
+  if (!masterDevices.length) return alert("لا توجد أجهزة مسجلة في الـ Master Sheet حالياً.");
+  const exportRows = masterDevices.map((d, i) => ({
+    "#": i + 1,
+    "Serial Number": d.serial_number,
+    "Short Code (Last 4)": d.short_code || '',
+    "Device Name": d.device_name || '',
+    "Device Description": d.device_description || '',
+    "Device ID": d.device_id_label || ''
+  }));
+  const ws = XLSX.utils.json_to_sheet(exportRows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, "Master_Devices");
+  const safeCode = (currentCompany.company_code || 'Company').replace(/[\\/:*?"<>|]/g, '_');
+  XLSX.writeFile(wb, `${safeCode}_Master_Sheet.xlsx`);
 }
 
 function openNewProjectModal() { document.getElementById('newProjectModal').classList.remove('hidden'); }
@@ -814,6 +1309,7 @@ function openProjectByIndex(idx) {
 
 async function openProject(project) {
   currentProject = project;
+  rawUploadedWorkbooks = [];
   uploadedFilesMap = {};
   unmatchedFiles = [];
   mergedData = null;
@@ -824,6 +1320,8 @@ async function openProject(project) {
   document.getElementById('projMetaHeader').textContent = `العميل: ${project.client_name || '-'} | ${project.study_type} (${project.duration_days} يوم)`;
   document.getElementById('distEndTimeInput').value = project.distribution_end_time || '';
   document.getElementById('includeTestsCheck').checked = project.study_type.includes('مخزن');
+  document.getElementById('loggerAutoDetectBanner').classList.add('hidden');
+  document.getElementById('editLoggerMappingBtn').classList.add('hidden');
 
   const { data } = await sb.from('project_datasheet').select('*').eq('project_id', project.id).order('point_order', { ascending: true });
   datasheetRows = (data || []).map(r => ({
@@ -844,6 +1342,16 @@ function backToDashboard() {
 }
 
 function switchTab(tabName) {
+  if (tabName === 'analysis') {
+    const activeRows = datasheetRows.filter(r => r.serial_number && uploadedFilesMap[r.serial_number]);
+    if (!activeRows.length) {
+      alert("من فضلك ارفع وطابق ملفات الإكسيل أولاً في التبويب رقم 2.");
+      tabName = 'upload';
+    } else if (!mergedData) {
+      return processAndGoToAnalysis();
+    }
+  }
+
   ['datasheet', 'upload', 'analysis'].forEach(t => {
     document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
     const btn = document.getElementById(`tabBtn-${t}`);
@@ -935,8 +1443,14 @@ function resolveSerialInput(idx, moveNext) {
     return;
   }
 
-  const exact = masterDevices.find(d => d.serial_number.toLowerCase() === val.toLowerCase());
-  const byShort = masterDevices.filter(d => d.short_code.toLowerCase() === val.toLowerCase() || d.serial_number.toLowerCase().endsWith(val.toLowerCase()));
+  const valLow = val.toLowerCase();
+  const valNoZeros = valLow.replace(/^0+/, '');
+  const exact = masterDevices.find(d => d.serial_number.toLowerCase() === valLow);
+  const byShort = masterDevices.filter(d => {
+    const s = d.serial_number.toLowerCase();
+    const sc = (d.short_code || '').toLowerCase();
+    return sc === valLow || s.endsWith(valLow) || (valNoZeros && s.replace(/^0+/, '') === valNoZeros);
+  });
 
   let resolved = val;
   let statusHtml = '<span class="text-amber-600">يدوي (غير مسجل بالـ Master)</span>';
@@ -948,7 +1462,7 @@ function resolveSerialInput(idx, moveNext) {
     resolved = byShort[0].serial_number;
     statusHtml = '<span class="text-emerald-600">✓ إكمال تلقائي</span>';
   } else if (byShort.length > 1) {
-    const choice = prompt(`يوجد أكثر من جهاز بنفس الأرقام (${val}). اختر الرقم:\n` + byShort.map((d, i) => `${i + 1}) ${d.serial_number}`).join('\n'), "1");
+    const choice = prompt("يوجد أكثر من جهاز بنفس الأرقام (" + val + "). اختر الرقم:\n" + byShort.map((d, i) => `${i + 1}) ${d.serial_number}`).join("\n"), "1");
     const chosen = byShort[(parseInt(choice) || 1) - 1] || byShort[0];
     resolved = chosen.serial_number;
     statusHtml = '<span class="text-emerald-600">✓ تم الاختيار</span>';
@@ -986,12 +1500,152 @@ async function saveDatasheetToCloud() {
   alert(`تم حفظ ${payload.length} جهاز في الداتا شيت على السحابة بنجاح!`);
 }
 
-// ==================== 4. رفع ومطابقة ملفات الداتا لوجرز ====================
+// ==================== 4. القارئ الذكي الشامل لكل أنواع ملفات الداتا لوجرز ====================
+function parseNumericCell(val) {
+  if (val === null || val === undefined || val === '') return NaN;
+  if (typeof val === 'number') return val;
+  // إزالة الوحدات النصية مثل "23.5 °C" أو "55.0 %RH" وتحويل الفاصلة العشرية
+  const cleaned = String(val).replace(/,/g, '.').replace(/[^0-9.+-]/g, '');
+  if (!cleaned || cleaned === '.' || cleaned === '-' || cleaned === '+') return NaN;
+  return parseFloat(cleaned);
+}
+
+function formatExcelTimestamp(dateCell, timeCell) {
+  let datePart = '';
+  if (typeof dateCell === 'number' && dateCell > 20000 && dateCell < 90000) {
+    const d = XLSX.SSF.parse_date_code(dateCell);
+    if (d) {
+      datePart = `${d.y}/${String(d.m).padStart(2,'0')}/${String(d.d).padStart(2,'0')}`;
+      if (d.H || d.M || d.S) {
+        datePart += ` ${String(d.H).padStart(2,'0')}:${String(d.M).padStart(2,'0')}:${String(Math.floor(d.S)).padStart(2,'0')}`;
+      }
+    }
+  } else if (dateCell !== null && dateCell !== undefined) {
+    datePart = String(dateCell).trim();
+  }
+
+  let timePart = '';
+  if (timeCell !== null && timeCell !== undefined && timeCell !== '') {
+    if (typeof timeCell === 'number' && timeCell >= 0 && timeCell < 1.5) {
+      const totalSec = Math.round((timeCell % 1) * 86400);
+      const hh = Math.floor(totalSec / 3600);
+      const mm = Math.floor((totalSec % 3600) / 60);
+      const ss = totalSec % 60;
+      timePart = `${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}`;
+    } else {
+      timePart = String(timeCell).trim();
+    }
+  }
+
+  return timePart && !datePart.includes(timePart) ? `${datePart} ${timePart}`.trim() : datePart;
+}
+
+function autoDetectLoggerLayout(wb, preferredProfile = null) {
+  // إذا كان للشركة إعداد محفوظ ويتطابق مع الشيت، نختبره أولاً
+  if (preferredProfile) {
+    const sName = wb.SheetNames.includes(preferredProfile.sheetName) ? preferredProfile.sheetName : wb.SheetNames[0];
+    const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sName], { header: 1, raw: true, defval: '' });
+    const test = extractLoggerSeriesWithProfile(aoa, preferredProfile);
+    if (test.timestamps.length >= 2) {
+      return { ...preferredProfile, sheetName: sName };
+    }
+  }
+
+  let bestCandidate = null;
+  let bestScore = -1;
+
+  for (const sName of wb.SheetNames) {
+    const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sName], { header: 1, raw: true, defval: '' });
+    if (!aoa || aoa.length < 3) continue;
+
+    // 1. البحث عن صف العناوين في أول 60 صف
+    for (let r = 0; r < Math.min(60, aoa.length); r++) {
+      const row = (aoa[r] || []).map(c => String(c || '').trim().toLowerCase());
+      const dateIdx = row.findIndex(c => /date|time|تاريخ|وقت|timestamp/.test(c));
+      const tempIdx = row.findIndex((c, idx) => idx !== dateIdx && (/temp|°c|درجة|حرارة|\bt\b/.test(c) && !/time|humid|rh|dew|point|limit|alarm/.test(c)));
+      if (dateIdx !== -1 && tempIdx !== -1) {
+        let timeIdx = -1;
+        if (row[dateIdx].includes('date') && !row[dateIdx].includes('time')) {
+          const nextCell = row[dateIdx + 1] || '';
+          if (nextCell.includes('time') || nextCell.includes('وقت')) timeIdx = dateIdx + 1;
+        }
+        const rhIdx = row.findIndex((c, idx) => idx !== dateIdx && idx !== timeIdx && idx !== tempIdx && /humid|%rh|\brh\b|رطوبة/.test(c));
+        const profile = { sheetName: sName, headerIdx: r, dateCol: dateIdx, timeCol: timeIdx, tempCol: tempIdx, rhCol: rhIdx };
+        const extracted = extractLoggerSeriesWithProfile(aoa, profile);
+        const score = extracted.timestamps.length * 10 + (rhIdx !== -1 ? 5 : 0);
+        if (extracted.timestamps.length >= 2 && score > bestScore) {
+          bestScore = score;
+          bestCandidate = profile;
+        }
+      }
+    }
+
+    // 2. خطة بديلة ذكية: اكتشاف صفوف البيانات الرقمية مباشرة حتى لو العناوين بلغة أو صيغة غير معتادة
+    if (!bestCandidate || bestScore < 20) {
+      for (let r = 0; r < Math.min(60, aoa.length - 3); r++) {
+        const sampleRows = aoa.slice(r, r + 5);
+        const maxCols = Math.max(...sampleRows.map(rw => rw.length));
+        let dateCol = -1, timeCol = -1, tempCol = -1, rhCol = -1;
+
+        for (let c = 0; c < maxCols; c++) {
+          const vals = sampleRows.map(rw => rw[c]);
+          const looksLikeDate = vals.every(v => (typeof v === 'number' && v > 30000 && v < 80000) || (typeof v === 'string' && /\d{1,4}[\/-]\d{1,2}[\/-]\d{1,4}/.test(v)));
+          const looksLikeTimeOnly = vals.every(v => (typeof v === 'number' && v > 0 && v < 1) || (typeof v === 'string' && /^\d{1,2}:\d{2}(:\d{2})?/.test(v.trim())));
+          const nums = vals.map(parseNumericCell);
+          const isSeqIndex = nums.every((n, i) => i === 0 || n === nums[i - 1] + 1);
+          const looksLikeTemp = !looksLikeDate && !looksLikeTimeOnly && !isSeqIndex && nums.every(n => !isNaN(n) && n >= -90 && n <= 150);
+
+          if (looksLikeDate && dateCol === -1) dateCol = c;
+          else if (looksLikeTimeOnly && dateCol !== -1 && timeCol === -1) timeCol = c;
+          else if (looksLikeTemp && tempCol === -1) tempCol = c;
+          else if (looksLikeTemp && tempCol !== -1 && rhCol === -1) rhCol = c;
+        }
+
+        if (dateCol !== -1 && tempCol !== -1) {
+          const profile = { sheetName: sName, headerIdx: r - 1, dateCol, timeCol, tempCol, rhCol };
+          const extracted = extractLoggerSeriesWithProfile(aoa, profile);
+          if (extracted.timestamps.length >= 2 && extracted.timestamps.length > bestScore) {
+            bestScore = extracted.timestamps.length;
+            bestCandidate = profile;
+          }
+          break;
+        }
+      }
+    }
+  }
+
+  return bestCandidate || { sheetName: wb.SheetNames[0], headerIdx: 0, dateCol: 1, timeCol: -1, tempCol: 2, rhCol: -1 };
+}
+
+function extractLoggerSeriesWithProfile(aoa, profile) {
+  const startRow = (profile.headerIdx ?? 0) + 1;
+  const timestamps = [], temps = [], rhs = [];
+
+  for (let r = startRow; r < aoa.length; r++) {
+    const row = aoa[r];
+    if (!row) continue;
+    const tVal = parseNumericCell(row[profile.tempCol]);
+    if (isNaN(tVal)) continue;
+
+    const ts = formatExcelTimestamp(row[profile.dateCol], profile.timeCol >= 0 ? row[profile.timeCol] : null);
+    if (!ts) continue;
+
+    timestamps.push(ts);
+    temps.push(tVal);
+    if (profile.rhCol >= 0) {
+      const rhVal = parseNumericCell(row[profile.rhCol]);
+      rhs.push(isNaN(rhVal) ? null : rhVal);
+    }
+  }
+  return { timestamps, temps, rhs: profile.rhCol >= 0 ? rhs : null };
+}
+
 async function handleLoggerFilesUpload(e) {
   const files = Array.from(e.target.files);
   if (!files.length) return;
   if (!datasheetRows.some(r => r.serial_number)) {
     alert("من فضلك سجّل الداتا شيت أولاً في التبويب رقم 1.");
+    e.target.value = '';
     return;
   }
 
@@ -1001,9 +1655,7 @@ async function handleLoggerFilesUpload(e) {
   const progText = document.getElementById('uploadProgressText');
   progWrap.classList.remove('hidden');
 
-  uploadedFilesMap = {};
-  unmatchedFiles = [];
-
+  rawUploadedWorkbooks = [];
   for (let i = 0; i < files.length; i++) {
     const file = files[i];
     const pct = Math.round(((i + 1) / files.length) * 100);
@@ -1012,78 +1664,183 @@ async function handleLoggerFilesUpload(e) {
     progText.textContent = `جاري قراءة (${i + 1} / ${files.length}): ${file.name}`;
 
     try {
-      const parsed = await parseLoggerExcel(file);
-      const baseName = file.name.replace(/\.[^/.]+$/, '').trim().toLowerCase();
-
-      const matchedRow = datasheetRows.find(r => {
-        if (!r.serial_number) return false;
-        const s = r.serial_number.toLowerCase();
-        const short4 = s.slice(-4);
-        return baseName === s || baseName === short4 || baseName.includes(s) || (short4.length === 4 && baseName.endsWith(short4));
-      });
-
-      if (matchedRow) {
-        uploadedFilesMap[matchedRow.serial_number] = { fileName: file.name, ...parsed };
-      } else {
-        unmatchedFiles.push({ fileName: file.name, ...parsed });
-      }
+      const buf = await file.arrayBuffer();
+      const wb = XLSX.read(buf, { type: 'array', cellDates: false });
+      rawUploadedWorkbooks.push({ fileName: file.name, wb });
     } catch (err) {
       console.error("فشل قراءة الملف:", file.name, err);
     }
   }
 
-  progText.textContent = `تمت قراءة ${files.length} ملف بنجاح!`;
-  renderMatchingUI();
+  parseAllWorkbooksWithProfile(companySavedLoggerProfile);
+  progText.textContent = `تمت قراءة ${rawUploadedWorkbooks.length} ملف بنجاح!`;
   e.target.value = '';
 }
 
-async function parseLoggerExcel(file) {
-  const buf = await file.arrayBuffer();
-  const wb = XLSX.read(buf, { type: 'array', cellDates: false });
-  const sheet = wb.Sheets[wb.SheetNames[0]];
-  const aoa = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: true, defval: '' });
+function parseAllWorkbooksWithProfile(forcedProfile = null) {
+  uploadedFilesMap = {};
+  unmatchedFiles = [];
+  mergedData = null;
 
-  let headerIdx = 0;
-  let timeCol = -1, tempCol = -1, rhCol = -1;
+  if (!rawUploadedWorkbooks.length) return;
 
-  for (let r = 0; r < Math.min(25, aoa.length); r++) {
-    const row = aoa[r].map(c => String(c || '').toLowerCase());
-    const tIdx = row.findIndex(c => c.includes('date') || c.includes('time'));
-    const tmpIdx = row.findIndex(c => c.includes('temp') || c.includes('°c'));
-    if (tIdx !== -1 && tmpIdx !== -1) {
-      headerIdx = r;
-      timeCol = tIdx;
-      tempCol = tmpIdx;
-      rhCol = row.findIndex(c => c.includes('humid') || c.includes('%rh') || c === 'rh');
-      break;
-    }
-  }
+  const detectedProfile = forcedProfile || autoDetectLoggerLayout(rawUploadedWorkbooks[0].wb, companySavedLoggerProfile);
+  lastDetectedLoggerProfile = detectedProfile;
 
-  if (timeCol === -1) { timeCol = 1; tempCol = 2; rhCol = aoa[headerIdx]?.length > 3 ? 3 : -1; }
+  rawUploadedWorkbooks.forEach(({ fileName, wb }) => {
+    const profileToUse = forcedProfile ? forcedProfile : autoDetectLoggerLayout(wb, detectedProfile);
+    const sName = wb.SheetNames.includes(profileToUse.sheetName) ? profileToUse.sheetName : wb.SheetNames[0];
+    const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sName], { header: 1, raw: true, defval: '' });
+    const parsed = extractLoggerSeriesWithProfile(aoa, profileToUse);
 
-  const timestamps = [], temps = [], rhs = [];
-  for (let r = headerIdx + 1; r < aoa.length; r++) {
-    const row = aoa[r];
-    if (!row || row[tempCol] === '' || row[tempCol] === null || row[tempCol] === undefined) continue;
-    const tVal = parseFloat(row[tempCol]);
-    if (isNaN(tVal)) continue;
+    const baseName = fileName.replace(/\.[^/.]+$/, '').trim().toLowerCase();
+    const matchedRow = datasheetRows.find(r => {
+      if (!r.serial_number) return false;
+      const s = r.serial_number.toLowerCase();
+      const short4 = s.slice(-4);
+      return baseName === s || baseName === short4 || baseName.includes(s) || (short4.length === 4 && baseName.endsWith(short4));
+    });
 
-    let ts = row[timeCol];
-    if (typeof ts === 'number') {
-      const d = XLSX.SSF.parse_date_code(ts);
-      ts = `${d.y}/${String(d.m).padStart(2,'0')}/${String(d.d).padStart(2,'0')} ${String(d.H).padStart(2,'0')}:${String(d.M).padStart(2,'0')}:${String(Math.floor(d.S)).padStart(2,'0')}`;
+    if (matchedRow) {
+      uploadedFilesMap[matchedRow.serial_number] = { fileName, ...parsed };
     } else {
-      ts = String(ts).trim();
+      unmatchedFiles.push({ fileName, ...parsed });
     }
+  });
 
-    timestamps.push(ts);
-    temps.push(tVal);
-    if (rhCol !== -1) {
-      const rhVal = parseFloat(row[rhCol]);
-      rhs.push(isNaN(rhVal) ? null : rhVal);
-    }
+  // عرض ملخص الأعمدة المكتشفة
+  const banner = document.getElementById('loggerAutoDetectBanner');
+  const infoEl = document.getElementById('loggerAutoDetectInfo');
+  const dtCols = detectedProfile.timeCol >= 0
+    ? `${colToLetter(detectedProfile.dateCol + 1)} + ${colToLetter(detectedProfile.timeCol + 1)}`
+    : colToLetter(detectedProfile.dateCol + 1);
+  const rhTxt = detectedProfile.rhCol >= 0 ? ` | الرطوبة: عمود ${colToLetter(detectedProfile.rhCol + 1)}` : ' | بدون رطوبة';
+  infoEl.textContent = `التعرف التلقائي: الشيت (${detectedProfile.sheetName}) | صف البداية: ${detectedProfile.headerIdx + 2} | الوقت: عمود ${dtCols} | الحرارة: عمود ${colToLetter(detectedProfile.tempCol + 1)}${rhTxt}`;
+  banner.classList.remove('hidden');
+  document.getElementById('editLoggerMappingBtn').classList.remove('hidden');
+
+  renderMatchingUI();
+}
+
+// ==================== 4.5 مودال ضبط أعمدة ملفات اللوجرز لأي مكتب ====================
+function openLoggerMapperModal() {
+  if (!rawUploadedWorkbooks.length) return alert("ارفع ملفات اللوجرز أولاً.");
+  const sampleWb = rawUploadedWorkbooks[0].wb;
+  const sheetSel = document.getElementById('lgMapSheetSel');
+  sheetSel.innerHTML = '';
+  sampleWb.SheetNames.forEach(s => sheetSel.add(new Option(s, s)));
+
+  if (lastDetectedLoggerProfile && sampleWb.SheetNames.includes(lastDetectedLoggerProfile.sheetName)) {
+    sheetSel.value = lastDetectedLoggerProfile.sheetName;
   }
-  return { timestamps, temps, rhs: rhCol !== -1 ? rhs : null };
+  document.getElementById('loggerMapperModal').classList.remove('hidden');
+  onLoggerMapSheetChange(true);
+}
+
+function closeLoggerMapperModal() {
+  document.getElementById('loggerMapperModal').classList.add('hidden');
+}
+
+function onLoggerMapSheetChange(useDetected = false) {
+  const sampleWb = rawUploadedWorkbooks[0].wb;
+  const sName = document.getElementById('lgMapSheetSel').value;
+  const aoa = XLSX.utils.sheet_to_json(sampleWb.Sheets[sName], { header: 1, raw: true, defval: '' });
+
+  const headerSel = document.getElementById('lgMapHeaderSel');
+  headerSel.innerHTML = '';
+  headerSel.add(new Option("بدون صف عناوين (من أول صف)", "-1"));
+  for (let r = 0; r < Math.min(55, aoa.length); r++) {
+    const preview = (aoa[r] || []).filter(Boolean).slice(0, 4).join(' | ') || '(فارغ)';
+    headerSel.add(new Option(`صف ${r + 1}: ${preview.slice(0, 45)}`, String(r)));
+  }
+
+  if (useDetected && lastDetectedLoggerProfile) {
+    headerSel.value = String(lastDetectedLoggerProfile.headerIdx);
+  }
+  refreshLoggerMapColumns(useDetected);
+}
+
+function refreshLoggerMapColumns(useDetected = false) {
+  const sampleWb = rawUploadedWorkbooks[0].wb;
+  const sName = document.getElementById('lgMapSheetSel').value;
+  const aoa = XLSX.utils.sheet_to_json(sampleWb.Sheets[sName], { header: 1, raw: true, defval: '' });
+  const headerIdx = parseInt(document.getElementById('lgMapHeaderSel').value);
+  const dataRowIdx = headerIdx + 1;
+  const maxCols = Math.max(...aoa.slice(Math.max(0, headerIdx), dataRowIdx + 5).map(r => r.length), 1);
+
+  const dateSel = document.getElementById('lgMapDateColSel');
+  const timeSel = document.getElementById('lgMapTimeColSel');
+  const tempSel = document.getElementById('lgMapTempColSel');
+  const rhSel = document.getElementById('lgMapRhColSel');
+
+  dateSel.innerHTML = '';
+  timeSel.innerHTML = '<option value="-1">لا يوجد (الوقت مدمج في نفس العمود)</option>';
+  tempSel.innerHTML = '';
+  rhSel.innerHTML = '<option value="-1">لا يوجد (دراسة حرارة فقط)</option>';
+
+  for (let c = 0; c < maxCols; c++) {
+    const letter = colToLetter(c + 1);
+    const hTxt = headerIdx >= 0 && aoa[headerIdx]?.[c] ? String(aoa[headerIdx][c]).trim() : '';
+    const vTxt = aoa[dataRowIdx]?.[c] !== undefined ? String(aoa[dataRowIdx][c]).trim() : '';
+    const title = `عمود ${letter}${hTxt ? ` (${hTxt})` : ''}${vTxt ? ` — مثال: ${vTxt}` : ''}`;
+
+    dateSel.add(new Option(title, String(c)));
+    timeSel.add(new Option(title, String(c)));
+    tempSel.add(new Option(title, String(c)));
+    rhSel.add(new Option(title, String(c)));
+  }
+
+  if (useDetected && lastDetectedLoggerProfile) {
+    dateSel.value = String(lastDetectedLoggerProfile.dateCol);
+    timeSel.value = String(lastDetectedLoggerProfile.timeCol ?? -1);
+    tempSel.value = String(lastDetectedLoggerProfile.tempCol);
+    rhSel.value = String(lastDetectedLoggerProfile.rhCol ?? -1);
+  }
+  renderLoggerMapPreview();
+}
+
+function getLoggerProfileFromModal() {
+  return {
+    sheetName: document.getElementById('lgMapSheetSel').value,
+    headerIdx: parseInt(document.getElementById('lgMapHeaderSel').value),
+    dateCol: parseInt(document.getElementById('lgMapDateColSel').value),
+    timeCol: parseInt(document.getElementById('lgMapTimeColSel').value),
+    tempCol: parseInt(document.getElementById('lgMapTempColSel').value),
+    rhCol: parseInt(document.getElementById('lgMapRhColSel').value)
+  };
+}
+
+function renderLoggerMapPreview() {
+  const sampleWb = rawUploadedWorkbooks[0].wb;
+  const profile = getLoggerProfileFromModal();
+  const aoa = XLSX.utils.sheet_to_json(sampleWb.Sheets[profile.sheetName], { header: 1, raw: true, defval: '' });
+  const extracted = extractLoggerSeriesWithProfile(aoa, profile);
+
+  document.getElementById('lgMapPreviewSummary').textContent = `عدد القراءات المقروءة بنجاح من الملف الأول: ${extracted.timestamps.length} قراءة`;
+  const tbody = document.getElementById('lgMapPreviewBody');
+  tbody.innerHTML = extracted.timestamps.slice(0, 6).map((ts, i) => `
+    <tr>
+      <td class="p-2">${i + 1}</td>
+      <td class="p-2 font-mono font-bold">${ts}</td>
+      <td class="p-2 font-bold text-orange-700">${extracted.temps[i]}</td>
+      <td class="p-2 font-bold text-emerald-700">${extracted.rhs ? (extracted.rhs[i] ?? '-') : '-'}</td>
+    </tr>
+  `).join('') || `<tr><td colspan="4" class="p-4 text-red-600 font-bold">لم يتم العثور على قراءات صالحة بالأعمدة المختارة</td></tr>`;
+}
+
+async function applyLoggerMappingToAllFiles() {
+  const profile = getLoggerProfileFromModal();
+  companySavedLoggerProfile = profile;
+  try {
+    await sb.from('app_settings').upsert({
+      key: `logger_profile_${currentCompany.id}`,
+      value: JSON.stringify(profile),
+      updated_at: new Date().toISOString()
+    });
+  } catch (e) {}
+
+  parseAllWorkbooksWithProfile(profile);
+  closeLoggerMapperModal();
 }
 
 function renderMatchingUI() {
@@ -1096,12 +1853,14 @@ function renderMatchingUI() {
   validRows.forEach(r => {
     const f = uploadedFilesMap[r.serial_number];
     if (f) matched++; else missing++;
+    const rowsCount = f ? f.timestamps.length : 0;
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td class="p-2 font-bold">${r.dl_code}</td>
       <td class="p-2 font-mono">${r.serial_number}</td>
       <td class="p-2 text-slate-600">${f ? f.fileName : '—'}</td>
-      <td class="p-2 font-bold">${f ? '<span class="text-emerald-600">✓ متطابق</span>' : '<span class="text-red-600">✕ ناقص</span>'}</td>
+      <td class="p-2 font-bold">${f ? rowsCount : '—'}</td>
+      <td class="p-2 font-bold">${!f ? '<span class="text-red-600">✕ ناقص</span>' : rowsCount > 0 ? '<span class="text-emerald-600">✓ جاهز</span>' : '<span class="text-amber-600">⚠ 0 قراءات</span>'}</td>
     `;
     tbody.appendChild(tr);
   });
@@ -1143,12 +1902,23 @@ function assignUnmatched(idx) {
   renderMatchingUI();
 }
 
-// ==================== 5. الدمج + تحديد الصفين الصفر + الحسابات ====================
+// ==================== 5. الدمج + الحسابات ====================
 function processAndGoToAnalysis() {
   const activeRows = datasheetRows.filter(r => r.serial_number && uploadedFilesMap[r.serial_number]);
   if (!activeRows.length) return alert("لا توجد ملفات مطابقة.");
 
+  const emptyFiles = activeRows.filter(r => !uploadedFilesMap[r.serial_number].timestamps.length);
+  if (emptyFiles.length) {
+    alert(`تنبيه: لم يتمكن البرنامج من قراءة صفوف البيانات في ${emptyFiles.length} ملف (مثال: ${uploadedFilesMap[emptyFiles[0].serial_number].fileName}).\nسيتم فتح شاشة تحديد الأعمدة لاختيار عمود الوقت والحرارة.`);
+    openLoggerMapperModal();
+    return;
+  }
+
   const minLen = Math.min(...activeRows.map(r => uploadedFilesMap[r.serial_number].timestamps.length));
+  if (minLen < 2) {
+    return alert("عدد القراءات في الملفات أقل من قراءتين، تأكد من اختيار ورقة القراءات الصحيحة.");
+  }
+
   const baseTimestamps = uploadedFilesMap[activeRows[0].serial_number].timestamps.slice(0, minLen);
   const hasRH = activeRows.some(r => uploadedFilesMap[r.serial_number].rhs && uploadedFilesMap[r.serial_number].rhs.length > 0);
 
@@ -1160,12 +1930,8 @@ function processAndGoToAnalysis() {
       device_id_label: 'RHTemp'
     };
     return {
-      dl_code: r.dl_code,
-      level: r.level,
-      serial: r.serial_number,
-      meta,
-      temps: f.temps.slice(0, minLen),
-      rhs: f.rhs ? f.rhs.slice(0, minLen) : null
+      dl_code: r.dl_code, level: r.level, serial: r.serial_number, meta,
+      temps: f.temps.slice(0, minLen), rhs: f.rhs ? f.rhs.slice(0, minLen) : null
     };
   });
 
@@ -1182,22 +1948,29 @@ function processAndGoToAnalysis() {
     endSel.add(new Option(optText, i));
   });
 
-  let defaultStart = Math.min(4, baseTimestamps.length - 1);
+  let defaultStart = Math.min(4, baseTimestamps.length - 2);
   const distTime = document.getElementById('distEndTimeInput').value.trim();
   if (distTime) {
     const found = baseTimestamps.findIndex(t => t >= distTime);
-    if (found !== -1) defaultStart = found;
+    if (found !== -1 && found < baseTimestamps.length - 1) defaultStart = found;
   }
   startSel.value = defaultStart;
   onStartRowChanged();
-  switchTab('analysis');
+
+  ['datasheet', 'upload', 'analysis'].forEach(t => {
+    document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== 'analysis');
+    const btn = document.getElementById(`tabBtn-${t}`);
+    btn.className = t === 'analysis'
+      ? 'px-4 py-2 rounded-lg text-sm font-bold bg-blue-600'
+      : 'px-4 py-2 rounded-lg text-sm font-bold bg-slate-700 hover:bg-slate-600';
+  });
 }
 
 function onStartRowChanged() {
   const startIdx = parseInt(document.getElementById('startRowSelect').value) || 0;
   const intervalsPerDay = 96;
   const targetEnd = Math.min(startIdx + (currentProject.duration_days * intervalsPerDay), mergedData.timestamps.length - 1);
-  document.getElementById('endRowSelect').value = targetEnd;
+  document.getElementById('endRowSelect').value = Math.max(targetEnd, startIdx + 1);
   recalculateStats();
 }
 
@@ -1214,9 +1987,7 @@ function recalculateStats() {
   if (endIdx <= startIdx) return;
 
   const includeTests = document.getElementById('includeTestsCheck').checked;
-  const trimEndIdx = includeTests
-    ? Math.min(endIdx + 5, mergedData.timestamps.length - 1)
-    : endIdx;
+  const trimEndIdx = includeTests ? Math.min(endIdx + 5, mergedData.timestamps.length - 1) : endIdx;
 
   let allTemps = [];
   let allRhs = [];
@@ -1338,7 +2109,7 @@ function renderPreviewTable() {
   document.getElementById('previewBody').innerHTML = html;
 }
 
-// ==================== 6. تصدير الشيت المجمع (مطابق لتصميم المكتب) ====================
+// ==================== 6. تصدير الشيت المجمع ====================
 function colToLetter(col) {
   let letter = '';
   while (col > 0) {
@@ -1570,7 +2341,6 @@ async function exportMasterExcel() {
   URL.revokeObjectURL(url);
 }
 
-// دخول تلقائي لكود الشركة فقط (لا يحفظ كود الأدمن أبداً للأمان)
 window.addEventListener('DOMContentLoaded', () => {
   const saved = localStorage.getItem('tv_company_code');
   if (saved) {
