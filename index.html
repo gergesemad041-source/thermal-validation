@@ -7,7 +7,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
-  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=04RVjC4a7JtdoSNEMGRRo1Lpv6tYV6MuHAtRQpGREfVKS_e4d0LqFrqSCkEnJLjOBh8fPB2KmZDt30wAKpzmLBJMQCcnbDSjcqfkPP70K3eMUWH_dSUQAuL2e22JaVG2qe0V6xlI-puPhxpSF9tmM3llyWJ3T5KYaBoQclnrUgRizyinNRVNcba_pNATIDGKmc9bv4UaJEdSK03AhTIYfzWCxP9grnS02WFrTdvhcNnf5oL4DaFHFNrQXlAWcZKLX2AsfgWobcGqvxU835Cy5E-yem5d0aGAVfNRY40-4RB2PR-uDXyTUQCJs_jMGz12" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBeFpqUTNOakpoTlRFMU0yRmtaVFppTURBd05qWXhPVEk1TnpjeU1EQTJZakF6TnpNeU9HWTRNV0V3TURneU9HWVNDeElIRUtpTHk4dkdFQmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><script src="https://cdn.tailwindcss.com"></script>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=QfrccDhJLYAAM_Eea6jmINsPef23yUdonFK_i6_GFnb9sxf-fWm7W6BI2t1SC7rtfirSwlkqNS7ONlavUEd9VTDLTiw4aHfzwQw_xOaCDW7TrBnAKyzRteFJ7WxDHfdHD4ng4Tms7oWkZi_QZeMVfzuu0EY32sp8MB82S-QS-m-qCCTDrq5ZWu4YnSXvme52dUIJSHDStHkXROfotgmV42m7-O8OvVycNcqzVVm8MtKgSr0qw9B3d4ABg5hGtDbpl5jZO_8qVIrk3lNH_3BMfUohgL9bai4ql9otNLlPBq8xLrdEQfHziXg04dB3IYzc" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCbU1XVTVNMlE0WVRGbE5ETXlaRGM1TURBd05qWXhPVFkxTW1RNU16WXhPREF4TnpVd05UZ3lNMkl5TjJOak1Ua1NDeElIRUtpTHk4dkdFQmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
@@ -106,7 +106,7 @@
     </main>
   </section>
 
-  <!-- ==================== 2. لوحة التحكم الرئيسية للشركة ==================== -->
+  <!-- ==================== 2. لوحة التحكم الرئيسية للشركة + القائمة الجانبية (العمل / منتهي / المحذوفات) ==================== -->
   <section id="dashboardView" class="hidden min-h-screen flex flex-col">
     <header class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4 shadow">
       <div class="flex items-center gap-3">
@@ -135,13 +135,58 @@
       </div>
     </header>
 
-    <main class="max-w-7xl w-full mx-auto p-6 flex-1">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-extrabold text-slate-800">المشاريع المسجلة (متزامنة على كل أجهزة الشركة)</h2>
-        <button onclick="loadDashboardData()" class="text-sm bg-white border border-slate-300 hover:bg-slate-50 px-3 py-1.5 rounded-lg font-semibold">تحديث القائمة</button>
-      </div>
-      <div id="projectsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </main>
+    <div class="max-w-7xl w-full mx-auto p-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- القائمة الجانبية: 3 قوائم (العمل - منتهي - المحذوفات) -->
+      <aside class="lg:col-span-3 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-2">
+        <h2 class="text-sm font-extrabold text-slate-800 px-2 pb-2 border-b border-slate-100">قوائم المشاريع</h2>
+
+        <button id="filterBtn-working" onclick="setProjectFilter('working')"
+          class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white transition">
+          <span class="flex items-center gap-2">
+            <span>1. العمل</span>
+          </span>
+          <span id="countWorkingBadge" class="bg-white/20 text-xs px-2.5 py-0.5 rounded-full">0</span>
+        </button>
+
+        <button id="filterBtn-completed" onclick="setProjectFilter('completed')"
+          class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100 transition">
+          <span class="flex items-center gap-2">
+            <span>2. منتهي</span>
+          </span>
+          <span id="countCompletedBadge" class="bg-emerald-100 text-emerald-800 text-xs px-2.5 py-0.5 rounded-full">0</span>
+        </button>
+
+        <button id="filterBtn-deleted" onclick="setProjectFilter('deleted')"
+          class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100 transition">
+          <span class="flex items-center gap-2">
+            <span>3. المحذوفات</span>
+          </span>
+          <span id="countDeletedBadge" class="bg-red-100 text-red-700 text-xs px-2.5 py-0.5 rounded-full">0</span>
+        </button>
+
+        <div class="pt-3 mt-3 border-t border-slate-100 text-[11px] text-slate-500 px-2 space-y-1">
+          <p>• اضغط <strong>✓</strong> لنقل المشروع إلى <strong>منتهي</strong>.</p>
+          <p>• اضغط <strong>🗑</strong> لنقله إلى <strong>المحذوفات</strong>.</p>
+        </div>
+      </aside>
+
+      <!-- قائمة المشاريع -->
+      <main class="lg:col-span-9 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="projectsSectionTitle" class="text-lg font-extrabold text-slate-800">مشاريع العمل الجارية</h2>
+          <div class="flex items-center gap-2">
+            <button id="emptyTrashBtn" onclick="permanentlyDeleteAllTrash()"
+              class="hidden bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold px-3.5 py-2 rounded-lg shadow transition">
+              حذف الكل نهائياً 🗑
+            </button>
+            <button onclick="loadDashboardData()" class="text-xs bg-white border border-slate-300 hover:bg-slate-50 px-3 py-2 rounded-lg font-bold">
+              تحديث القائمة
+            </button>
+          </div>
+        </div>
+        <div id="projectsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </main>
+    </div>
   </section>
 
   <!-- ==================== 3. شاشة العمل داخل المشروع ==================== -->
@@ -150,7 +195,10 @@
       <div class="flex items-center gap-3">
         <button onclick="backToDashboard()" class="bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded-lg text-sm font-bold">→ المشاريع</button>
         <div>
-          <h2 id="projTitleHeader" class="font-extrabold text-lg"></h2>
+          <div class="flex items-center gap-2">
+            <h2 id="projTitleHeader" class="font-extrabold text-lg"></h2>
+            <span id="projStatusBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300">العمل</span>
+          </div>
           <p id="projMetaHeader" class="text-xs text-slate-300"></p>
         </div>
       </div>
@@ -158,6 +206,10 @@
         <button onclick="switchTab('datasheet')" id="tabBtn-datasheet" class="px-4 py-2 rounded-lg text-sm font-bold bg-blue-600">1. الداتا شيت</button>
         <button onclick="switchTab('upload')" id="tabBtn-upload" class="px-4 py-2 rounded-lg text-sm font-bold bg-slate-700 hover:bg-slate-600">2. رفع ومطابقة الملفات</button>
         <button onclick="switchTab('analysis')" id="tabBtn-analysis" class="px-4 py-2 rounded-lg text-sm font-bold bg-slate-700 hover:bg-slate-600">3. التحليل وتصدير الإكسيل</button>
+        <button id="headerCompleteBtn" onclick="toggleCurrentProjectComplete()"
+          class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+          ✓ إنهاء الدراسة
+        </button>
       </div>
     </header>
 
@@ -219,15 +271,15 @@
         <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h3 class="font-extrabold text-base text-slate-800">رفع ملفات الإكسيل المستخرجة من الداتا لوجرز</h3>
-            <p class="text-xs text-slate-500 mt-1">يدعم تلقائياً كل أنواع الداتا لوجرز (شيتات متعددة، عمود وقت مدمج أو منفصل، أو صفوف بيانات تبدأ من أي سطر).</p>
+            <p class="text-xs text-slate-500 mt-1">يتعرف تلقائياً على كل ملف على حدة — حتى لو الدراسة الواحدة فيها أكتر من نوع داتا لوجر بأعمدة مختلفة.</p>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
             <label class="bg-blue-600 hover:bg-blue-700 cursor-pointer text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow transition">
               اختيار ملفات الإكسيل
               <input type="file" id="loggerFilesInput" multiple accept=".xlsx,.xls,.csv" class="hidden" onchange="handleLoggerFilesUpload(event)" />
             </label>
-            <button onclick="openLoggerMapperModal()" id="editLoggerMappingBtn" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-4 py-2.5 rounded-xl text-sm shadow transition">
-              ضبط أعمدة الملفات يدوياً
+            <button onclick="openLoggerMapperModal(null)" id="editLoggerMappingBtn" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-4 py-2.5 rounded-xl text-sm shadow transition">
+              ضبط أعمدة الملفات
             </button>
             <button onclick="processAndGoToAnalysis()" id="proceedAnalysisBtn" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow transition">
               دمج البيانات وحساب النتائج ←
@@ -235,11 +287,10 @@
           </div>
         </div>
 
-        <!-- ملخص التعرف التلقائي على أعمدة ملفات اللوجرز -->
         <div id="loggerAutoDetectBanner" class="hidden bg-indigo-50 border border-indigo-200 text-indigo-950 p-3.5 rounded-xl flex flex-wrap items-center justify-between gap-3 text-xs">
           <div id="loggerAutoDetectInfo" class="font-bold"></div>
-          <button onclick="openLoggerMapperModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3 py-1.5 rounded-lg">
-            تغيير الأعمدة إذا لزم
+          <button onclick="openLoggerMapperModal(null)" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3 py-1.5 rounded-lg">
+            تعديل الأعمدة / القوالب
           </button>
         </div>
 
@@ -280,6 +331,7 @@
                     <th class="p-2.5">الملف المربوط</th>
                     <th class="p-2.5">القراءات</th>
                     <th class="p-2.5">الحالة</th>
+                    <th class="p-2.5">ضبط</th>
                   </tr>
                 </thead>
                 <tbody id="matchTableBody" class="divide-y"></tbody>
@@ -467,34 +519,46 @@
     </div>
   </div>
 
-  <!-- ==================== مودال ضبط أعمدة ملفات اللوجرز (اختياري لأي تنسيق مخصص) ==================== -->
+  <!-- ==================== مودال ضبط أعمدة ملفات اللوجرز (يدعم الأعمدة المدمجة والمنفصلة وتعدد القوالب) ==================== -->
   <div id="loggerMapperModal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
         <div>
-          <h3 class="text-base font-extrabold">ضبط أعمدة ملفات الداتا لوجر</h3>
-          <p class="text-xs text-slate-300">يُحفظ هذا الإعداد تلقائياً للشركة ويُطبّق على كل الملفات دفعة واحدة</p>
+          <h3 id="loggerMapperTitle" class="text-base font-extrabold">ضبط أعمدة ملفات الداتا لوجر</h3>
+          <p class="text-xs text-slate-300">يدعم التاريخ والوقت في عمود واحد أو منفصلين، ويحفظ القالب تلقائياً للشركة بدون الحاجة لإعادته كل مرة</p>
         </div>
         <button onclick="closeLoggerMapperModal()" class="bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded-lg text-xs font-bold">إغلاق ✕</button>
       </div>
 
       <div class="p-5 space-y-4 overflow-y-auto flex-1">
+        <!-- اختيار ملف للمعاينة + القوالب المحفوظة -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-blue-50/70 border border-blue-200 p-3 rounded-xl text-xs">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-extrabold text-slate-700">معاينة على ملف:</span>
+            <select id="lgMapSampleFileSel" onchange="onLoggerMapSampleFileChange()" class="px-2.5 py-1.5 border rounded-lg font-bold bg-white"></select>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="savedProfilesCountBadge" class="bg-indigo-100 text-indigo-800 font-bold px-2.5 py-1 rounded-lg">القوالب المحفوظة: 0</span>
+            <button onclick="clearSavedLoggerProfiles()" class="text-red-600 hover:underline font-bold">مسح القوالب المحفوظة</button>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1">ورقة القراءات (Sheet)</label>
-            <select id="lgMapSheetSel" onchange="onLoggerMapSheetChange()" class="w-full px-2.5 py-2 border rounded-lg text-xs font-bold bg-white"></select>
+            <select id="lgMapSheetSel" onchange="onLoggerMapSheetChange(false)" class="w-full px-2.5 py-2 border rounded-lg text-xs font-bold bg-white"></select>
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1">صف العناوين (Header Row)</label>
-            <select id="lgMapHeaderSel" onchange="refreshLoggerMapColumns()" class="w-full px-2.5 py-2 border rounded-lg text-xs font-bold bg-white"></select>
+            <select id="lgMapHeaderSel" onchange="refreshLoggerMapColumns(false)" class="w-full px-2.5 py-2 border rounded-lg text-xs font-bold bg-white"></select>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-blue-700 mb-1">عمود التاريخ / الوقت*</label>
+            <label class="block text-[11px] font-bold text-blue-700 mb-1">عمود التاريخ (أو التاريخ والوقت المدمج)</label>
             <select id="lgMapDateColSel" onchange="renderLoggerMapPreview()" class="w-full px-2.5 py-2 border-2 border-blue-500 rounded-lg text-xs font-bold bg-blue-50"></select>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">عمود الوقت المنفصل (إن وجد)</label>
-            <select id="lgMapTimeColSel" onchange="renderLoggerMapPreview()" class="w-full px-2.5 py-2 border rounded-lg text-xs bg-white"></select>
+            <label class="block text-[11px] font-bold text-indigo-700 mb-1">عمود الوقت المنفصل (اختره لو الوقت لوحده)</label>
+            <select id="lgMapTimeColSel" onchange="renderLoggerMapPreview()" class="w-full px-2.5 py-2 border border-indigo-300 rounded-lg text-xs font-bold bg-white"></select>
           </div>
           <div>
             <label class="block text-[11px] font-bold text-orange-700 mb-1">عمود الحرارة (Temperature)*</label>
@@ -524,9 +588,12 @@
         </div>
       </div>
 
-      <div class="bg-slate-50 px-6 py-3.5 border-t flex justify-end gap-2">
+      <div class="bg-slate-50 px-6 py-3.5 border-t flex flex-wrap justify-end gap-2">
         <button onclick="closeLoggerMapperModal()" class="px-4 py-2 rounded-lg text-xs font-bold bg-slate-200">إلغاء</button>
-        <button onclick="applyLoggerMappingToAllFiles()" class="px-6 py-2 rounded-lg text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white shadow">
+        <button onclick="applyLoggerMappingToTarget(false)" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white shadow">
+          حفظ كقالب وتطبيق على الملفات المتوافقة معه
+        </button>
+        <button onclick="applyLoggerMappingToTarget(true)" class="px-5 py-2 rounded-lg text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white shadow">
           تطبيق على كل الملفات وحفظ للشركة
         </button>
       </div>
@@ -696,14 +763,16 @@ if ('serviceWorker' in navigator) {
 let isAdminSession = false;
 let adminCompaniesList = [];
 let dashboardProjectsList = [];
+let projectStatusFallbackMap = {}; // احتياطي لحفظ حالة المشاريع على السحابة حتى لو لم يُضف عمود status بعد
+let activeProjectFilter = 'working'; // 'working' | 'completed' | 'deleted'
 let currentCompany = null;
 let masterDevices = [];
 let currentProject = null;
 let datasheetRows = [];
-let rawUploadedWorkbooks = []; // يحتفظ بالملفات المرفوعة في الذاكرة لإعادة قراءتها إذا تم تعديل الأعمدة
+let rawUploadedWorkbooks = []; // [{ fileName, wb, customProfile }]
 let uploadedFilesMap = {};
 let unmatchedFiles = [];
-let companySavedLoggerProfile = null;
+let companySavedLoggerProfiles = []; // مصفوفة قوالب الأعمدة المحفوظة للشركة
 let lastDetectedLoggerProfile = null;
 let mergedData = null;
 let currentStats = null;
@@ -771,11 +840,17 @@ async function enterCompanyDashboard() {
   document.getElementById('backToAdminBtn').classList.toggle('hidden', !isAdminSession);
   document.getElementById('companyHeaderInfo').textContent = `${currentCompany.company_name} (${currentCompany.company_code})`;
 
-  // تحميل إعدادات الأعمدة المحفوظة للشركة إن وجدت
-  companySavedLoggerProfile = null;
+  // تحميل قوالب الداتا لوجرز المحفوظة للشركة
+  companySavedLoggerProfiles = [];
   try {
-    const { data } = await sb.from('app_settings').select('value').eq('key', `logger_profile_${currentCompany.id}`).maybeSingle();
-    if (data && data.value) companySavedLoggerProfile = JSON.parse(data.value);
+    const { data } = await sb.from('app_settings').select('value').eq('key', `logger_profiles_${currentCompany.id}`).maybeSingle();
+    if (data && data.value) {
+      const parsed = JSON.parse(data.value);
+      companySavedLoggerProfiles = Array.isArray(parsed) ? parsed : [parsed];
+    } else {
+      const { data: oldData } = await sb.from('app_settings').select('value').eq('key', `logger_profile_${currentCompany.id}`).maybeSingle();
+      if (oldData && oldData.value) companySavedLoggerProfiles = [JSON.parse(oldData.value)];
+    }
   } catch (e) {}
 
   loadDashboardData();
@@ -924,43 +999,239 @@ async function saveNewAdminPassword() {
   alert("تم تغيير باسورد الأدمن بنجاح وحفظه على السحابة!");
 }
 
-// ==================== 2. لوحة التحكم + الاستيراد الذكي للـ Master Sheet ====================
+// ==================== 2. لوحة التحكم + تصنيف المشاريع (العمل / منتهي / المحذوفات) ====================
+function normalizeProjectStatus(proj) {
+  const raw = (proj.status || projectStatusFallbackMap[proj.id] || 'working').toLowerCase();
+  if (raw === 'closed' || raw === 'completed' || raw === 'finished') return 'completed';
+  if (raw === 'deleted' || raw === 'trash') return 'deleted';
+  return 'working';
+}
+
+function setProjectFilter(filterKey) {
+  activeProjectFilter = filterKey;
+  ['working', 'completed', 'deleted'].forEach(k => {
+    const btn = document.getElementById(`filterBtn-${k}`);
+    if (k === filterKey) {
+      const bg = k === 'working' ? 'bg-blue-600' : k === 'completed' ? 'bg-emerald-600' : 'bg-red-600';
+      btn.className = `w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold ${bg} text-white transition`;
+    } else {
+      btn.className = "w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100 transition";
+    }
+  });
+  renderProjectsList();
+}
+
 async function loadDashboardData() {
   const { data: devs } = await sb.from('master_devices').select('*').eq('company_id', currentCompany.id).order('serial_number', { ascending: true });
   masterDevices = devs || [];
   document.getElementById('masterCountBadge').textContent = `الأجهزة بالـ Master: ${masterDevices.length}`;
 
+  try {
+    const { data: stRow } = await sb.from('app_settings').select('value').eq('key', `project_statuses_${currentCompany.id}`).maybeSingle();
+    projectStatusFallbackMap = stRow && stRow.value ? JSON.parse(stRow.value) : {};
+  } catch (e) {}
+
   const { data: projs } = await sb.from('projects').select('*').eq('company_id', currentCompany.id).order('created_at', { ascending: false });
   dashboardProjectsList = projs || [];
+  renderProjectsList();
+}
+
+function renderProjectsList() {
+  const workingList = dashboardProjectsList.filter(p => normalizeProjectStatus(p) === 'working');
+  const completedList = dashboardProjectsList.filter(p => normalizeProjectStatus(p) === 'completed');
+  const deletedList = dashboardProjectsList.filter(p => normalizeProjectStatus(p) === 'deleted');
+
+  document.getElementById('countWorkingBadge').textContent = workingList.length;
+  document.getElementById('countCompletedBadge').textContent = completedList.length;
+  document.getElementById('countDeletedBadge').textContent = deletedList.length;
+
+  const emptyTrashBtn = document.getElementById('emptyTrashBtn');
+  emptyTrashBtn.classList.toggle('hidden', !(activeProjectFilter === 'deleted' && deletedList.length > 0));
+
+  let visible = workingList;
+  let titleText = "1. مشاريع العمل الجارية";
+  if (activeProjectFilter === 'completed') {
+    visible = completedList;
+    titleText = "2. المشاريع المنتهية";
+  } else if (activeProjectFilter === 'deleted') {
+    visible = deletedList;
+    titleText = "3. المحذوفات";
+  }
+  document.getElementById('projectsSectionTitle').textContent = titleText;
+
   const listEl = document.getElementById('projectsList');
   listEl.innerHTML = '';
 
-  if (!dashboardProjectsList.length) {
-    listEl.innerHTML = `<div class="col-span-full text-center py-16 text-slate-400 font-bold">لا توجد مشاريع حالياً. اضغط (+ مشروع جديد) للبدء.</div>`;
+  if (!visible.length) {
+    const emptyMsg = activeProjectFilter === 'working'
+      ? "لا توجد مشاريع قيد العمل حالياً. اضغط (+ مشروع جديد) للبدء."
+      : activeProjectFilter === 'completed'
+      ? "لا توجد مشاريع منتهية بعد."
+      : "سلة المحذوفات فارغة.";
+    listEl.innerHTML = `<div class="col-span-full bg-white rounded-xl border border-slate-200 text-center py-16 text-slate-400 font-bold">${emptyMsg}</div>`;
     return;
   }
 
-  dashboardProjectsList.forEach((p, idx) => {
+  visible.forEach((p) => {
+    const realIdx = dashboardProjectsList.findIndex(item => item.id === p.id);
+    const st = normalizeProjectStatus(p);
     const card = document.createElement('div');
     card.className = "bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between gap-4 hover:shadow-md transition";
+
+    let actionButtonsHtml = '';
+    if (st === 'working') {
+      actionButtonsHtml = `
+        <div class="flex items-center gap-2">
+          <button onclick="openProjectByIndex(${realIdx})"
+            class="flex-1 bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold py-2 rounded-lg transition">
+            فتح واستكمال ←
+          </button>
+          <button onclick="changeProjectStatus('${p.id}', 'completed')" title="إنهاء المشروع ونقله إلى منتهي"
+            class="bg-emerald-100 hover:bg-emerald-600 text-emerald-800 hover:text-white font-extrabold px-3 py-2 rounded-lg text-sm transition">
+            ✓
+          </button>
+          <button onclick="changeProjectStatus('${p.id}', 'deleted')" title="نقل إلى المحذوفات"
+            class="bg-red-100 hover:bg-red-600 text-red-700 hover:text-white font-extrabold px-3 py-2 rounded-lg text-sm transition">
+            🗑
+          </button>
+        </div>
+      `;
+    } else if (st === 'completed') {
+      actionButtonsHtml = `
+        <div class="flex items-center gap-2">
+          <button onclick="openProjectByIndex(${realIdx})"
+            class="flex-1 bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold py-2 rounded-lg transition">
+            عرض المشروع ←
+          </button>
+          <button onclick="changeProjectStatus('${p.id}', 'working')" title="إعادة إلى العمل"
+            class="bg-blue-100 hover:bg-blue-600 text-blue-800 hover:text-white font-bold px-3 py-2 rounded-lg text-xs transition">
+            إعادة للعمل
+          </button>
+          <button onclick="changeProjectStatus('${p.id}', 'deleted')" title="نقل إلى المحذوفات"
+            class="bg-red-100 hover:bg-red-600 text-red-700 hover:text-white font-extrabold px-3 py-2 rounded-lg text-sm transition">
+            🗑
+          </button>
+        </div>
+      `;
+    } else {
+      actionButtonsHtml = `
+        <div class="flex items-center gap-2">
+          <button onclick="changeProjectStatus('${p.id}', 'working')"
+            class="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2 rounded-lg transition">
+            استعادة للعمل ↩
+          </button>
+          <button onclick="permanentlyDeleteProject('${p.id}', '${String(p.project_name).replace(/'/g, "\\'")}')"
+            class="bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold px-3.5 py-2 rounded-lg transition">
+            حذف نهائي ✕
+          </button>
+        </div>
+      `;
+    }
+
     card.innerHTML = `
       <div>
         <div class="flex justify-between items-start gap-2">
           <h3 class="font-extrabold text-slate-900 text-base">${p.project_name}</h3>
-          <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">${p.study_type}</span>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800 shrink-0">${p.study_type}</span>
         </div>
         <p class="text-xs text-slate-500 mt-1">العميل: ${p.client_name || '-'}</p>
         <p class="text-[11px] text-slate-400 mt-1">تاريخ الإنشاء: ${new Date(p.created_at).toLocaleDateString('ar-EG')}</p>
       </div>
-      <button onclick="openProjectByIndex(${idx})"
-        class="w-full bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold py-2 rounded-lg transition">
-        فتح واستكمال المشروع ←
-      </button>
+      ${actionButtonsHtml}
     `;
     listEl.appendChild(card);
   });
 }
 
+async function changeProjectStatus(projectId, newStatus) {
+  projectStatusFallbackMap[projectId] = newStatus;
+  const target = dashboardProjectsList.find(p => p.id === projectId);
+  if (target) target.status = newStatus;
+  if (currentProject && currentProject.id === projectId) {
+    currentProject.status = newStatus;
+    updateProjectHeaderStatusUI();
+  }
+  renderProjectsList();
+
+  // حفظ في عمود status بجدول projects + حفظ احتياطي في app_settings
+  try {
+    await sb.from('projects').update({ status: newStatus }).eq('id', projectId);
+  } catch (e) {}
+  try {
+    await sb.from('app_settings').upsert({
+      key: `project_statuses_${currentCompany.id}`,
+      value: JSON.stringify(projectStatusFallbackMap),
+      updated_at: new Date().toISOString()
+    });
+  } catch (e) {}
+}
+
+async function permanentlyDeleteProject(projectId, projectName) {
+  if (!confirm(`تحذير: سيتم حذف مشروع "${projectName}" وبياناته نهائياً ولن يمكن استرجاعه. هل أنت متأكد؟`)) return;
+  try {
+    await sb.from('project_datasheet').delete().eq('project_id', projectId);
+    const { error } = await sb.from('projects').delete().eq('id', projectId);
+    if (error) throw error;
+    delete projectStatusFallbackMap[projectId];
+    await sb.from('app_settings').upsert({
+      key: `project_statuses_${currentCompany.id}`,
+      value: JSON.stringify(projectStatusFallbackMap),
+      updated_at: new Date().toISOString()
+    });
+    await loadDashboardData();
+  } catch (err) {
+    alert("حدث خطأ أثناء الحذف النهائي: " + err.message);
+  }
+}
+
+async function permanentlyDeleteAllTrash() {
+  const deletedList = dashboardProjectsList.filter(p => normalizeProjectStatus(p) === 'deleted');
+  if (!deletedList.length) return;
+  if (!confirm(`تحذير: سيتم حذف جميع المشاريع في المحذوفات (${deletedList.length} مشروع) نهائياً. هل أنت متأكد؟`)) return;
+
+  try {
+    for (const p of deletedList) {
+      await sb.from('project_datasheet').delete().eq('project_id', p.id);
+      await sb.from('projects').delete().eq('id', p.id);
+      delete projectStatusFallbackMap[p.id];
+    }
+    await sb.from('app_settings').upsert({
+      key: `project_statuses_${currentCompany.id}`,
+      value: JSON.stringify(projectStatusFallbackMap),
+      updated_at: new Date().toISOString()
+    });
+    await loadDashboardData();
+    alert("تم تفريغ المحذوفات نهائياً.");
+  } catch (err) {
+    alert("حدث خطأ أثناء تفريغ المحذوفات: " + err.message);
+  }
+}
+
+function updateProjectHeaderStatusUI() {
+  if (!currentProject) return;
+  const st = normalizeProjectStatus(currentProject);
+  const badge = document.getElementById('projStatusBadge');
+  const btn = document.getElementById('headerCompleteBtn');
+  if (st === 'completed') {
+    badge.textContent = 'منتهي';
+    badge.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300";
+    btn.textContent = '↩ إعادة للعمل';
+    btn.className = "px-3.5 py-2 rounded-lg text-xs font-extrabold bg-blue-600 hover:bg-blue-500 text-white transition";
+  } else {
+    badge.textContent = 'العمل';
+    badge.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300";
+    btn.textContent = '✓ إنهاء الدراسة';
+    btn.className = "px-3.5 py-2 rounded-lg text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition";
+  }
+}
+
+async function toggleCurrentProjectComplete() {
+  if (!currentProject) return;
+  const st = normalizeProjectStatus(currentProject);
+  await changeProjectStatus(currentProject.id, st === 'completed' ? 'working' : 'completed');
+}
+
+// ==================== الاستيراد الذكي للـ Master Sheet ====================
 let pendingMasterWorkbook = null;
 let pendingMasterAoa = [];
 
@@ -996,7 +1267,6 @@ function onMasterImportSheetChange() {
   const sheet = pendingMasterWorkbook.Sheets[sheetName];
   pendingMasterAoa = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: false, defval: '' });
 
-  // اكتشاف صف العناوين تلقائياً في أول 15 صف
   let bestHeaderIdx = 0;
   for (let r = 0; r < Math.min(15, pendingMasterAoa.length); r++) {
     const rowStr = pendingMasterAoa[r].join(' ').toLowerCase();
@@ -1048,7 +1318,6 @@ function refreshMasterImportColumns() {
     idSel.add(new Option(o.title, String(o.idx)));
   });
 
-  // تخمين ذكي لعمود السيريال: يبحث عن اسم العمود أولاً، ويتجنب أعمدة الترقيم التسلسلي (1, 2, 3...)
   let guessedSerial = colOptions.find(o => /serial|s\/n|\bsn\b|سيريال|logger/i.test(o.headerLabel));
   if (!guessedSerial) {
     guessedSerial = colOptions.find(o => {
@@ -1299,6 +1568,7 @@ async function createNewProject() {
   closeNewProjectModal();
   document.getElementById('newProjName').value = '';
   document.getElementById('newProjClient').value = '';
+  setProjectFilter('working');
   await loadDashboardData();
 }
 
@@ -1322,6 +1592,7 @@ async function openProject(project) {
   document.getElementById('includeTestsCheck').checked = project.study_type.includes('مخزن');
   document.getElementById('loggerAutoDetectBanner').classList.add('hidden');
   document.getElementById('editLoggerMappingBtn').classList.add('hidden');
+  updateProjectHeaderStatusUI();
 
   const { data } = await sb.from('project_datasheet').select('*').eq('project_id', project.id).order('point_order', { ascending: true });
   datasheetRows = (data || []).map(r => ({
@@ -1500,28 +1771,29 @@ async function saveDatasheetToCloud() {
   alert(`تم حفظ ${payload.length} جهاز في الداتا شيت على السحابة بنجاح!`);
 }
 
-// ==================== 4. القارئ الذكي الشامل لكل أنواع ملفات الداتا لوجرز ====================
+// ==================== 4. القارئ الذكي الشامل + تعدد القوالب في نفس الدراسة ====================
 function parseNumericCell(val) {
   if (val === null || val === undefined || val === '') return NaN;
   if (typeof val === 'number') return val;
-  // إزالة الوحدات النصية مثل "23.5 °C" أو "55.0 %RH" وتحويل الفاصلة العشرية
   const cleaned = String(val).replace(/,/g, '.').replace(/[^0-9.+-]/g, '');
   if (!cleaned || cleaned === '.' || cleaned === '-' || cleaned === '+') return NaN;
   return parseFloat(cleaned);
 }
 
-function formatExcelTimestamp(dateCell, timeCell) {
+function formatExcelTimestamp(dateCell, timeCell, fallbackRowNum) {
   let datePart = '';
-  if (typeof dateCell === 'number' && dateCell > 20000 && dateCell < 90000) {
-    const d = XLSX.SSF.parse_date_code(dateCell);
-    if (d) {
-      datePart = `${d.y}/${String(d.m).padStart(2,'0')}/${String(d.d).padStart(2,'0')}`;
-      if (d.H || d.M || d.S) {
-        datePart += ` ${String(d.H).padStart(2,'0')}:${String(d.M).padStart(2,'0')}:${String(Math.floor(d.S)).padStart(2,'0')}`;
+  if (dateCell !== null && dateCell !== undefined && dateCell !== '') {
+    if (typeof dateCell === 'number' && dateCell > 20000 && dateCell < 90000) {
+      const d = XLSX.SSF.parse_date_code(dateCell);
+      if (d) {
+        datePart = `${d.y}/${String(d.m).padStart(2,'0')}/${String(d.d).padStart(2,'0')}`;
+        if (d.H || d.M || d.S) {
+          datePart += ` ${String(d.H).padStart(2,'0')}:${String(d.M).padStart(2,'0')}:${String(Math.floor(d.S)).padStart(2,'0')}`;
+        }
       }
+    } else {
+      datePart = String(dateCell).trim();
     }
-  } else if (dateCell !== null && dateCell !== undefined) {
-    datePart = String(dateCell).trim();
   }
 
   let timePart = '';
@@ -1537,17 +1809,63 @@ function formatExcelTimestamp(dateCell, timeCell) {
     }
   }
 
-  return timePart && !datePart.includes(timePart) ? `${datePart} ${timePart}`.trim() : datePart;
+  if (datePart && timePart) {
+    return datePart.includes(timePart) ? datePart : `${datePart} ${timePart}`.trim();
+  }
+  if (datePart) return datePart;
+  if (timePart) return timePart;
+  return `Sample #${fallbackRowNum}`;
 }
 
-function autoDetectLoggerLayout(wb, preferredProfile = null) {
-  // إذا كان للشركة إعداد محفوظ ويتطابق مع الشيت، نختبره أولاً
-  if (preferredProfile) {
-    const sName = wb.SheetNames.includes(preferredProfile.sheetName) ? preferredProfile.sheetName : wb.SheetNames[0];
+function extractLoggerSeriesWithProfile(aoa, profile) {
+  const startRow = (profile.headerIdx ?? 0) + 1;
+  const timestamps = [], temps = [], rhs = [];
+
+  for (let r = startRow; r < aoa.length; r++) {
+    const row = aoa[r];
+    if (!row) continue;
+    const tVal = parseNumericCell(row[profile.tempCol]);
+    if (isNaN(tVal)) continue;
+
+    const dateVal = (profile.dateCol !== undefined && profile.dateCol >= 0) ? row[profile.dateCol] : null;
+    const timeVal = (profile.timeCol !== undefined && profile.timeCol >= 0) ? row[profile.timeCol] : null;
+    if ((profile.dateCol >= 0 || profile.timeCol >= 0) && (dateVal === '' || dateVal === undefined) && (timeVal === '' || timeVal === undefined)) {
+      continue;
+    }
+
+    const ts = formatExcelTimestamp(dateVal, timeVal, timestamps.length + 1);
+    timestamps.push(ts);
+    temps.push(tVal);
+    if (profile.rhCol !== undefined && profile.rhCol >= 0) {
+      const rhVal = parseNumericCell(row[profile.rhCol]);
+      rhs.push(isNaN(rhVal) ? null : rhVal);
+    }
+  }
+  return { timestamps, temps, rhs: (profile.rhCol !== undefined && profile.rhCol >= 0) ? rhs : null };
+}
+
+function autoDetectLoggerLayout(wb, savedProfilesList = []) {
+  // 1. اختبار كل القوالب المحفوظة للشركة لاختيار أنسب قالب يتطابق مع بنية هذا الملف تحديداً
+  for (const prof of savedProfilesList) {
+    if (!prof) continue;
+    const sName = wb.SheetNames.includes(prof.sheetName) ? prof.sheetName : wb.SheetNames[0];
     const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sName], { header: 1, raw: true, defval: '' });
-    const test = extractLoggerSeriesWithProfile(aoa, preferredProfile);
-    if (test.timestamps.length >= 2) {
-      return { ...preferredProfile, sheetName: sName };
+    // تحقق أن صف العناوين متطابق إن وجد
+    if (prof.headerSignature && prof.headerIdx >= 0 && aoa[prof.headerIdx]) {
+      const sig = aoa[prof.headerIdx].map(c => String(c || '').trim().toLowerCase()).join('|');
+      if (sig === prof.headerSignature) {
+        const test = extractLoggerSeriesWithProfile(aoa, { ...prof, sheetName: sName });
+        if (test.timestamps.length >= 2) return { ...prof, sheetName: sName };
+      }
+    }
+  }
+  for (const prof of savedProfilesList) {
+    if (!prof) continue;
+    const sName = wb.SheetNames.includes(prof.sheetName) ? prof.sheetName : wb.SheetNames[0];
+    const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sName], { header: 1, raw: true, defval: '' });
+    const test = extractLoggerSeriesWithProfile(aoa, { ...prof, sheetName: sName });
+    if (test.timestamps.length >= 5) {
+      return { ...prof, sheetName: sName };
     }
   }
 
@@ -1558,19 +1876,19 @@ function autoDetectLoggerLayout(wb, preferredProfile = null) {
     const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sName], { header: 1, raw: true, defval: '' });
     if (!aoa || aoa.length < 3) continue;
 
-    // 1. البحث عن صف العناوين في أول 60 صف
+    // 2. البحث الذكي عن صف العناوين (يدعم التاريخ والوقت معاً أو منفصلين في أي عمودين)
     for (let r = 0; r < Math.min(60, aoa.length); r++) {
       const row = (aoa[r] || []).map(c => String(c || '').trim().toLowerCase());
-      const dateIdx = row.findIndex(c => /date|time|تاريخ|وقت|timestamp/.test(c));
-      const tempIdx = row.findIndex((c, idx) => idx !== dateIdx && (/temp|°c|درجة|حرارة|\bt\b/.test(c) && !/time|humid|rh|dew|point|limit|alarm/.test(c)));
-      if (dateIdx !== -1 && tempIdx !== -1) {
-        let timeIdx = -1;
-        if (row[dateIdx].includes('date') && !row[dateIdx].includes('time')) {
-          const nextCell = row[dateIdx + 1] || '';
-          if (nextCell.includes('time') || nextCell.includes('وقت')) timeIdx = dateIdx + 1;
-        }
-        const rhIdx = row.findIndex((c, idx) => idx !== dateIdx && idx !== timeIdx && idx !== tempIdx && /humid|%rh|\brh\b|رطوبة/.test(c));
-        const profile = { sheetName: sName, headerIdx: r, dateCol: dateIdx, timeCol: timeIdx, tempCol: tempIdx, rhCol: rhIdx };
+      const dateIdx = row.findIndex(c => /date|تاريخ|timestamp/.test(c));
+      const pureTimeIdx = row.findIndex((c, idx) => idx !== dateIdx && (/^time$|وقت|الوقت|time\s*\(/.test(c) && !/date|temp|humid/.test(c)));
+      const combinedIdx = dateIdx !== -1 ? dateIdx : pureTimeIdx;
+
+      const tempIdx = row.findIndex((c, idx) => idx !== dateIdx && idx !== pureTimeIdx && (/temp|°c|درجة|حرارة|\bt\b/.test(c) && !/time|date|humid|rh|dew|point|limit|alarm/.test(c)));
+      if ((combinedIdx !== -1 || pureTimeIdx !== -1) && tempIdx !== -1) {
+        const effectiveDateCol = dateIdx !== -1 ? dateIdx : -1;
+        const effectiveTimeCol = dateIdx !== -1 ? pureTimeIdx : pureTimeIdx;
+        const rhIdx = row.findIndex((c, idx) => idx !== dateIdx && idx !== pureTimeIdx && idx !== tempIdx && /humid|%rh|\brh\b|رطوبة/.test(c));
+        const profile = { sheetName: sName, headerIdx: r, dateCol: effectiveDateCol, timeCol: effectiveTimeCol, tempCol: tempIdx, rhCol: rhIdx };
         const extracted = extractLoggerSeriesWithProfile(aoa, profile);
         const score = extracted.timestamps.length * 10 + (rhIdx !== -1 ? 5 : 0);
         if (extracted.timestamps.length >= 2 && score > bestScore) {
@@ -1580,7 +1898,7 @@ function autoDetectLoggerLayout(wb, preferredProfile = null) {
       }
     }
 
-    // 2. خطة بديلة ذكية: اكتشاف صفوف البيانات الرقمية مباشرة حتى لو العناوين بلغة أو صيغة غير معتادة
+    // 3. خطة بديلة: اكتشاف أعمدة التاريخ / الوقت / الحرارة من شكل القيم مباشرة
     if (!bestCandidate || bestScore < 20) {
       for (let r = 0; r < Math.min(60, aoa.length - 3); r++) {
         const sampleRows = aoa.slice(r, r + 5);
@@ -1596,12 +1914,12 @@ function autoDetectLoggerLayout(wb, preferredProfile = null) {
           const looksLikeTemp = !looksLikeDate && !looksLikeTimeOnly && !isSeqIndex && nums.every(n => !isNaN(n) && n >= -90 && n <= 150);
 
           if (looksLikeDate && dateCol === -1) dateCol = c;
-          else if (looksLikeTimeOnly && dateCol !== -1 && timeCol === -1) timeCol = c;
+          else if (looksLikeTimeOnly && timeCol === -1) timeCol = c;
           else if (looksLikeTemp && tempCol === -1) tempCol = c;
           else if (looksLikeTemp && tempCol !== -1 && rhCol === -1) rhCol = c;
         }
 
-        if (dateCol !== -1 && tempCol !== -1) {
+        if ((dateCol !== -1 || timeCol !== -1) && tempCol !== -1) {
           const profile = { sheetName: sName, headerIdx: r - 1, dateCol, timeCol, tempCol, rhCol };
           const extracted = extractLoggerSeriesWithProfile(aoa, profile);
           if (extracted.timestamps.length >= 2 && extracted.timestamps.length > bestScore) {
@@ -1615,29 +1933,6 @@ function autoDetectLoggerLayout(wb, preferredProfile = null) {
   }
 
   return bestCandidate || { sheetName: wb.SheetNames[0], headerIdx: 0, dateCol: 1, timeCol: -1, tempCol: 2, rhCol: -1 };
-}
-
-function extractLoggerSeriesWithProfile(aoa, profile) {
-  const startRow = (profile.headerIdx ?? 0) + 1;
-  const timestamps = [], temps = [], rhs = [];
-
-  for (let r = startRow; r < aoa.length; r++) {
-    const row = aoa[r];
-    if (!row) continue;
-    const tVal = parseNumericCell(row[profile.tempCol]);
-    if (isNaN(tVal)) continue;
-
-    const ts = formatExcelTimestamp(row[profile.dateCol], profile.timeCol >= 0 ? row[profile.timeCol] : null);
-    if (!ts) continue;
-
-    timestamps.push(ts);
-    temps.push(tVal);
-    if (profile.rhCol >= 0) {
-      const rhVal = parseNumericCell(row[profile.rhCol]);
-      rhs.push(isNaN(rhVal) ? null : rhVal);
-    }
-  }
-  return { timestamps, temps, rhs: profile.rhCol >= 0 ? rhs : null };
 }
 
 async function handleLoggerFilesUpload(e) {
@@ -1666,34 +1961,42 @@ async function handleLoggerFilesUpload(e) {
     try {
       const buf = await file.arrayBuffer();
       const wb = XLSX.read(buf, { type: 'array', cellDates: false });
-      rawUploadedWorkbooks.push({ fileName: file.name, wb });
+      rawUploadedWorkbooks.push({ fileName: file.name, wb, customProfile: null });
     } catch (err) {
       console.error("فشل قراءة الملف:", file.name, err);
     }
   }
 
-  parseAllWorkbooksWithProfile(companySavedLoggerProfile);
+  parseAllWorkbooksSmart();
   progText.textContent = `تمت قراءة ${rawUploadedWorkbooks.length} ملف بنجاح!`;
   e.target.value = '';
 }
 
-function parseAllWorkbooksWithProfile(forcedProfile = null) {
+function parseAllWorkbooksSmart(forceAllProfile = null) {
   uploadedFilesMap = {};
   unmatchedFiles = [];
   mergedData = null;
 
   if (!rawUploadedWorkbooks.length) return;
 
-  const detectedProfile = forcedProfile || autoDetectLoggerLayout(rawUploadedWorkbooks[0].wb, companySavedLoggerProfile);
-  lastDetectedLoggerProfile = detectedProfile;
+  const usedProfilesSummary = new Set();
 
-  rawUploadedWorkbooks.forEach(({ fileName, wb }) => {
-    const profileToUse = forcedProfile ? forcedProfile : autoDetectLoggerLayout(wb, detectedProfile);
-    const sName = wb.SheetNames.includes(profileToUse.sheetName) ? profileToUse.sheetName : wb.SheetNames[0];
-    const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sName], { header: 1, raw: true, defval: '' });
+  rawUploadedWorkbooks.forEach((item, wbIdx) => {
+    if (forceAllProfile) {
+      item.customProfile = forceAllProfile;
+    }
+    const profileToUse = item.customProfile || autoDetectLoggerLayout(item.wb, companySavedLoggerProfiles);
+    if (wbIdx === 0) lastDetectedLoggerProfile = profileToUse;
+
+    const sName = item.wb.SheetNames.includes(profileToUse.sheetName) ? profileToUse.sheetName : item.wb.SheetNames[0];
+    const aoa = XLSX.utils.sheet_to_json(item.wb.Sheets[sName], { header: 1, raw: true, defval: '' });
     const parsed = extractLoggerSeriesWithProfile(aoa, profileToUse);
 
-    const baseName = fileName.replace(/\.[^/.]+$/, '').trim().toLowerCase();
+    const dLbl = profileToUse.dateCol >= 0 ? colToLetter(profileToUse.dateCol + 1) : 'بدون';
+    const tLbl = profileToUse.timeCol >= 0 ? colToLetter(profileToUse.timeCol + 1) : 'مدمج';
+    usedProfilesSummary.add(`${sName} [تاريخ:${dLbl} | وقت:${tLbl} | حرارة:${colToLetter(profileToUse.tempCol + 1)}]`);
+
+    const baseName = item.fileName.replace(/\.[^/.]+$/, '').trim().toLowerCase();
     const matchedRow = datasheetRows.find(r => {
       if (!r.serial_number) return false;
       const s = r.serial_number.toLowerCase();
@@ -1702,47 +2005,62 @@ function parseAllWorkbooksWithProfile(forcedProfile = null) {
     });
 
     if (matchedRow) {
-      uploadedFilesMap[matchedRow.serial_number] = { fileName, ...parsed };
+      uploadedFilesMap[matchedRow.serial_number] = { fileName: item.fileName, wbIdx, ...parsed };
     } else {
-      unmatchedFiles.push({ fileName, ...parsed });
+      unmatchedFiles.push({ fileName: item.fileName, wbIdx, ...parsed });
     }
   });
 
-  // عرض ملخص الأعمدة المكتشفة
   const banner = document.getElementById('loggerAutoDetectBanner');
   const infoEl = document.getElementById('loggerAutoDetectInfo');
-  const dtCols = detectedProfile.timeCol >= 0
-    ? `${colToLetter(detectedProfile.dateCol + 1)} + ${colToLetter(detectedProfile.timeCol + 1)}`
-    : colToLetter(detectedProfile.dateCol + 1);
-  const rhTxt = detectedProfile.rhCol >= 0 ? ` | الرطوبة: عمود ${colToLetter(detectedProfile.rhCol + 1)}` : ' | بدون رطوبة';
-  infoEl.textContent = `التعرف التلقائي: الشيت (${detectedProfile.sheetName}) | صف البداية: ${detectedProfile.headerIdx + 2} | الوقت: عمود ${dtCols} | الحرارة: عمود ${colToLetter(detectedProfile.tempCol + 1)}${rhTxt}`;
+  infoEl.textContent = `التعرف التلقائي لكل ملف: ${Array.from(usedProfilesSummary).join('  +  ')}`;
   banner.classList.remove('hidden');
   document.getElementById('editLoggerMappingBtn').classList.remove('hidden');
 
   renderMatchingUI();
 }
 
-// ==================== 4.5 مودال ضبط أعمدة ملفات اللوجرز لأي مكتب ====================
-function openLoggerMapperModal() {
-  if (!rawUploadedWorkbooks.length) return alert("ارفع ملفات اللوجرز أولاً.");
-  const sampleWb = rawUploadedWorkbooks[0].wb;
-  const sheetSel = document.getElementById('lgMapSheetSel');
-  sheetSel.innerHTML = '';
-  sampleWb.SheetNames.forEach(s => sheetSel.add(new Option(s, s)));
+// ==================== 4.5 مودال ضبط أعمدة ملفات اللوجرز (يدعم منفصل + مدمج + قوالب متعددة) ====================
+let modalTargetWbIndex = 0;
 
-  if (lastDetectedLoggerProfile && sampleWb.SheetNames.includes(lastDetectedLoggerProfile.sheetName)) {
-    sheetSel.value = lastDetectedLoggerProfile.sheetName;
-  }
+function openLoggerMapperModal(specificWbIdx = null) {
+  if (!rawUploadedWorkbooks.length) return alert("ارفع ملفات اللوجرز أولاً.");
+  modalTargetWbIndex = specificWbIdx !== null ? specificWbIdx : 0;
+
+  const fileSel = document.getElementById('lgMapSampleFileSel');
+  fileSel.innerHTML = '';
+  rawUploadedWorkbooks.forEach((item, idx) => {
+    fileSel.add(new Option(`${idx + 1}) ${item.fileName}`, String(idx)));
+  });
+  fileSel.value = String(modalTargetWbIndex);
+
+  document.getElementById('savedProfilesCountBadge').textContent = `القوالب المحفوظة: ${companySavedLoggerProfiles.length}`;
   document.getElementById('loggerMapperModal').classList.remove('hidden');
-  onLoggerMapSheetChange(true);
+  onLoggerMapSampleFileChange();
 }
 
 function closeLoggerMapperModal() {
   document.getElementById('loggerMapperModal').classList.add('hidden');
 }
 
+function onLoggerMapSampleFileChange() {
+  modalTargetWbIndex = parseInt(document.getElementById('lgMapSampleFileSel').value) || 0;
+  const item = rawUploadedWorkbooks[modalTargetWbIndex];
+  const sampleWb = item.wb;
+  const activeProf = item.customProfile || autoDetectLoggerLayout(sampleWb, companySavedLoggerProfiles);
+  lastDetectedLoggerProfile = activeProf;
+
+  const sheetSel = document.getElementById('lgMapSheetSel');
+  sheetSel.innerHTML = '';
+  sampleWb.SheetNames.forEach(s => sheetSel.add(new Option(s, s)));
+  if (activeProf && sampleWb.SheetNames.includes(activeProf.sheetName)) {
+    sheetSel.value = activeProf.sheetName;
+  }
+  onLoggerMapSheetChange(true);
+}
+
 function onLoggerMapSheetChange(useDetected = false) {
-  const sampleWb = rawUploadedWorkbooks[0].wb;
+  const sampleWb = rawUploadedWorkbooks[modalTargetWbIndex].wb;
   const sName = document.getElementById('lgMapSheetSel').value;
   const aoa = XLSX.utils.sheet_to_json(sampleWb.Sheets[sName], { header: 1, raw: true, defval: '' });
 
@@ -1761,7 +2079,7 @@ function onLoggerMapSheetChange(useDetected = false) {
 }
 
 function refreshLoggerMapColumns(useDetected = false) {
-  const sampleWb = rawUploadedWorkbooks[0].wb;
+  const sampleWb = rawUploadedWorkbooks[modalTargetWbIndex].wb;
   const sName = document.getElementById('lgMapSheetSel').value;
   const aoa = XLSX.utils.sheet_to_json(sampleWb.Sheets[sName], { header: 1, raw: true, defval: '' });
   const headerIdx = parseInt(document.getElementById('lgMapHeaderSel').value);
@@ -1773,8 +2091,8 @@ function refreshLoggerMapColumns(useDetected = false) {
   const tempSel = document.getElementById('lgMapTempColSel');
   const rhSel = document.getElementById('lgMapRhColSel');
 
-  dateSel.innerHTML = '';
-  timeSel.innerHTML = '<option value="-1">لا يوجد (الوقت مدمج في نفس العمود)</option>';
+  dateSel.innerHTML = '<option value="-1">لا يوجد (منفصل — الاعتماد على عمود الوقت فقط)</option>';
+  timeSel.innerHTML = '<option value="-1">لا يوجد (الوقت مدمج في عمود التاريخ)</option>';
   tempSel.innerHTML = '';
   rhSel.innerHTML = '<option value="-1">لا يوجد (دراسة حرارة فقط)</option>';
 
@@ -1791,18 +2109,27 @@ function refreshLoggerMapColumns(useDetected = false) {
   }
 
   if (useDetected && lastDetectedLoggerProfile) {
-    dateSel.value = String(lastDetectedLoggerProfile.dateCol);
+    dateSel.value = String(lastDetectedLoggerProfile.dateCol ?? -1);
     timeSel.value = String(lastDetectedLoggerProfile.timeCol ?? -1);
-    tempSel.value = String(lastDetectedLoggerProfile.tempCol);
+    tempSel.value = String(lastDetectedLoggerProfile.tempCol ?? 0);
     rhSel.value = String(lastDetectedLoggerProfile.rhCol ?? -1);
   }
   renderLoggerMapPreview();
 }
 
 function getLoggerProfileFromModal() {
+  const sampleWb = rawUploadedWorkbooks[modalTargetWbIndex].wb;
+  const sName = document.getElementById('lgMapSheetSel').value;
+  const headerIdx = parseInt(document.getElementById('lgMapHeaderSel').value);
+  const aoa = XLSX.utils.sheet_to_json(sampleWb.Sheets[sName], { header: 1, raw: true, defval: '' });
+  const headerSignature = (headerIdx >= 0 && aoa[headerIdx])
+    ? aoa[headerIdx].map(c => String(c || '').trim().toLowerCase()).join('|')
+    : '';
+
   return {
-    sheetName: document.getElementById('lgMapSheetSel').value,
-    headerIdx: parseInt(document.getElementById('lgMapHeaderSel').value),
+    sheetName: sName,
+    headerIdx,
+    headerSignature,
     dateCol: parseInt(document.getElementById('lgMapDateColSel').value),
     timeCol: parseInt(document.getElementById('lgMapTimeColSel').value),
     tempCol: parseInt(document.getElementById('lgMapTempColSel').value),
@@ -1811,12 +2138,12 @@ function getLoggerProfileFromModal() {
 }
 
 function renderLoggerMapPreview() {
-  const sampleWb = rawUploadedWorkbooks[0].wb;
+  const sampleWb = rawUploadedWorkbooks[modalTargetWbIndex].wb;
   const profile = getLoggerProfileFromModal();
   const aoa = XLSX.utils.sheet_to_json(sampleWb.Sheets[profile.sheetName], { header: 1, raw: true, defval: '' });
   const extracted = extractLoggerSeriesWithProfile(aoa, profile);
 
-  document.getElementById('lgMapPreviewSummary').textContent = `عدد القراءات المقروءة بنجاح من الملف الأول: ${extracted.timestamps.length} قراءة`;
+  document.getElementById('lgMapPreviewSummary').textContent = `عدد القراءات المقروءة بنجاح من هذا الملف: ${extracted.timestamps.length} قراءة`;
   const tbody = document.getElementById('lgMapPreviewBody');
   tbody.innerHTML = extracted.timestamps.slice(0, 6).map((ts, i) => `
     <tr>
@@ -1828,19 +2155,46 @@ function renderLoggerMapPreview() {
   `).join('') || `<tr><td colspan="4" class="p-4 text-red-600 font-bold">لم يتم العثور على قراءات صالحة بالأعمدة المختارة</td></tr>`;
 }
 
-async function applyLoggerMappingToAllFiles() {
+async function applyLoggerMappingToTarget(applyToAllFiles) {
   const profile = getLoggerProfileFromModal();
-  companySavedLoggerProfile = profile;
+  if (profile.dateCol === -1 && profile.timeCol === -1) {
+    if (!confirm("لم تختر عمود التاريخ ولا عمود الوقت — سيتم ترقيم القراءات تلقائياً (Sample #1, #2...). هل تريد المتابعة؟")) return;
+  }
+
+  // إضافة القالب إلى قائمة قوالب الشركة المحفوظة (بدون تكرار)
+  const keyStr = `${profile.sheetName}|${profile.headerIdx}|${profile.dateCol}|${profile.timeCol}|${profile.tempCol}|${profile.rhCol}`;
+  companySavedLoggerProfiles = companySavedLoggerProfiles.filter(p =>
+    `${p.sheetName}|${p.headerIdx}|${p.dateCol}|${p.timeCol}|${p.tempCol}|${p.rhCol}` !== keyStr
+  );
+  companySavedLoggerProfiles.unshift(profile);
+
   try {
     await sb.from('app_settings').upsert({
-      key: `logger_profile_${currentCompany.id}`,
-      value: JSON.stringify(profile),
+      key: `logger_profiles_${currentCompany.id}`,
+      value: JSON.stringify(companySavedLoggerProfiles),
       updated_at: new Date().toISOString()
     });
   } catch (e) {}
 
-  parseAllWorkbooksWithProfile(profile);
+  if (applyToAllFiles) {
+    parseAllWorkbooksSmart(profile);
+  } else {
+    // تطبيق القالب على الملف المحدد وعلى كل الملفات المشابهة له في البنية فقط
+    rawUploadedWorkbooks[modalTargetWbIndex].customProfile = profile;
+    parseAllWorkbooksSmart(null);
+  }
   closeLoggerMapperModal();
+}
+
+async function clearSavedLoggerProfiles() {
+  companySavedLoggerProfiles = [];
+  rawUploadedWorkbooks.forEach(item => item.customProfile = null);
+  try {
+    await sb.from('app_settings').delete().eq('key', `logger_profiles_${currentCompany.id}`);
+  } catch (e) {}
+  document.getElementById('savedProfilesCountBadge').textContent = `القوالب المحفوظة: 0`;
+  parseAllWorkbooksSmart(null);
+  alert("تم مسح القوالب المحفوظة والعودة للتعرف التلقائي.");
 }
 
 function renderMatchingUI() {
@@ -1861,6 +2215,7 @@ function renderMatchingUI() {
       <td class="p-2 text-slate-600">${f ? f.fileName : '—'}</td>
       <td class="p-2 font-bold">${f ? rowsCount : '—'}</td>
       <td class="p-2 font-bold">${!f ? '<span class="text-red-600">✕ ناقص</span>' : rowsCount > 0 ? '<span class="text-emerald-600">✓ جاهز</span>' : '<span class="text-amber-600">⚠ 0 قراءات</span>'}</td>
+      <td class="p-2">${f ? `<button onclick="openLoggerMapperModal(${f.wbIdx})" class="bg-slate-100 hover:bg-indigo-100 text-indigo-700 font-bold px-2 py-1 rounded">أعمدة</button>` : '—'}</td>
     `;
     tbody.appendChild(tr);
   });
@@ -1902,7 +2257,19 @@ function assignUnmatched(idx) {
   renderMatchingUI();
 }
 
-// ==================== 5. الدمج + الحسابات ====================
+// ==================== 5. الدمج + الحسابات + ضمان ظهور اختبارات المخزن ====================
+function inferStepMilliseconds(timestamps) {
+  if (timestamps.length < 2) return 15 * 60 * 1000;
+  const d1 = new Date(timestamps[0].replace(/\//g, '-'));
+  const d2 = new Date(timestamps[1].replace(/\//g, '-'));
+  const diff = d2.getTime() - d1.getTime();
+  return (!isNaN(diff) && diff > 0 && diff <= 24 * 3600 * 1000) ? diff : 15 * 60 * 1000;
+}
+
+function formatDateObj(d) {
+  return `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
+}
+
 function processAndGoToAnalysis() {
   const activeRows = datasheetRows.filter(r => r.serial_number && uploadedFilesMap[r.serial_number]);
   if (!activeRows.length) return alert("لا توجد ملفات مطابقة.");
@@ -1910,7 +2277,7 @@ function processAndGoToAnalysis() {
   const emptyFiles = activeRows.filter(r => !uploadedFilesMap[r.serial_number].timestamps.length);
   if (emptyFiles.length) {
     alert(`تنبيه: لم يتمكن البرنامج من قراءة صفوف البيانات في ${emptyFiles.length} ملف (مثال: ${uploadedFilesMap[emptyFiles[0].serial_number].fileName}).\nسيتم فتح شاشة تحديد الأعمدة لاختيار عمود الوقت والحرارة.`);
-    openLoggerMapperModal();
+    openLoggerMapperModal(uploadedFilesMap[emptyFiles[0].serial_number].wbIdx);
     return;
   }
 
@@ -1981,13 +2348,63 @@ function calcStdev(arr) {
   return Math.sqrt(variance);
 }
 
+// تجهيز مصفوفة الصفوف للتصدير والمعاينة بحيث تظهر اختبارات المخزن (Door open / Power cut off) دائماً حتى لو نهاية الدراسة هي آخر صف في الملف
+function buildExportSeries() {
+  const startIdx = parseInt(document.getElementById('startRowSelect').value) || 0;
+  const endIdx = parseInt(document.getElementById('endRowSelect').value) || 0;
+  const includeTests = document.getElementById('includeTestsCheck').checked;
+  const desiredLastIdx = includeTests ? (endIdx + 5) : endIdx;
+
+  const timestamps = [];
+  const loggerTemps = mergedData.loggers.map(() => []);
+  const loggerRhs = mergedData.loggers.map(lg => lg.rhs ? [] : null);
+
+  const existingLimit = Math.min(desiredLastIdx, mergedData.timestamps.length - 1);
+  for (let i = 0; i <= existingLimit; i++) {
+    timestamps.push(mergedData.timestamps[i]);
+    mergedData.loggers.forEach((lg, idx) => {
+      loggerTemps[idx].push(lg.temps[i]);
+      if (loggerRhs[idx]) loggerRhs[idx].push(lg.rhs[i]);
+    });
+  }
+
+  // إذا كان صف النهاية في آخر الملف أو لم يتبقَّ 5 صفوف بعده، نولّد الصفوف التكميلية للاختبارات تلقائياً
+  if (includeTests && desiredLastIdx > existingLimit) {
+    const stepMs = inferStepMilliseconds(mergedData.timestamps);
+    const lastTsStr = timestamps[timestamps.length - 1];
+    const parsedLast = new Date(lastTsStr.replace(/\//g, '-'));
+    const validDate = !isNaN(parsedLast.getTime());
+
+    for (let i = existingLimit + 1; i <= desiredLastIdx; i++) {
+      const extraStep = i - existingLimit;
+      const newTs = validDate
+        ? formatDateObj(new Date(parsedLast.getTime() + extraStep * stepMs))
+        : `${lastTsStr} (+${extraStep})`;
+      timestamps.push(newTs);
+      mergedData.loggers.forEach((lg, idx) => {
+        loggerTemps[idx].push(null);
+        if (loggerRhs[idx]) loggerRhs[idx].push(null);
+      });
+    }
+  }
+
+  const testLabels = {};
+  if (includeTests) {
+    testLabels[endIdx + 1] = 'Door open';
+    testLabels[endIdx + 2] = 'Door close';
+    testLabels[endIdx + 4] = 'Power cut off';
+    testLabels[endIdx + 5] = 'Cycle finish';
+  }
+
+  return { startIdx, endIdx, trimEndIdx: timestamps.length - 1, includeTests, timestamps, loggerTemps, loggerRhs, testLabels };
+}
+
 function recalculateStats() {
   const startIdx = parseInt(document.getElementById('startRowSelect').value) || 0;
   const endIdx = parseInt(document.getElementById('endRowSelect').value) || 0;
   if (endIdx <= startIdx) return;
 
-  const includeTests = document.getElementById('includeTestsCheck').checked;
-  const trimEndIdx = includeTests ? Math.min(endIdx + 5, mergedData.timestamps.length - 1) : endIdx;
+  const series = buildExportSeries();
 
   let allTemps = [];
   let allRhs = [];
@@ -2020,7 +2437,7 @@ function recalculateStats() {
   const sortedHot = [...loggerStats].sort((a, b) => b.tMean - a.tMean);
   const sortedCold = [...loggerStats].sort((a, b) => a.tMean - b.tMean);
 
-  currentStats = { startIdx, endIdx, trimEndIdx, includeTests, loggerStats, overallTempAvg, overallRhAvg };
+  currentStats = { ...series, loggerStats, overallTempAvg, overallRhAvg };
 
   document.getElementById('cardAvgTemp').textContent = `${overallTempAvg.toFixed(2)} °C`;
   document.getElementById('cardAvgRh').textContent = overallRhAvg !== null ? `${overallRhAvg.toFixed(2)} %` : 'غير متاح';
@@ -2061,9 +2478,10 @@ function recalculateStats() {
 }
 
 function renderPreviewTable() {
-  const { startIdx, endIdx, trimEndIdx, includeTests } = currentStats;
+  const { startIdx, endIdx, trimEndIdx, timestamps, loggerTemps, testLabels } = currentStats;
   const maxPreviewLoggers = Math.min(8, mergedData.loggers.length);
-  document.getElementById('previewRowsInfo').textContent = `إجمالي الصفوف المصدرة: ${trimEndIdx + 1} صف (تم قص ${mergedData.timestamps.length - 1 - trimEndIdx} صف زائد)`;
+  const trimmedCount = Math.max(0, mergedData.timestamps.length - 1 - trimEndIdx);
+  document.getElementById('previewRowsInfo').textContent = `إجمالي الصفوف المصدرة: ${trimEndIdx + 1} صف (تم قص ${trimmedCount} صف زائد)`;
 
   document.getElementById('previewHead').innerHTML = `
     <tr>
@@ -2078,14 +2496,6 @@ function renderPreviewTable() {
   for (let i = 0; i <= Math.min(startIdx + 5, trimEndIdx); i++) indicesToShow.add(i);
   for (let i = Math.max(0, endIdx - 3); i <= trimEndIdx; i++) indicesToShow.add(i);
 
-  const testLabels = {};
-  if (includeTests) {
-    testLabels[endIdx + 1] = 'Door open';
-    testLabels[endIdx + 2] = 'Door close';
-    testLabels[endIdx + 4] = 'Power cut off';
-    testLabels[endIdx + 5] = 'Cycle finish';
-  }
-
   const sortedIndices = Array.from(indicesToShow).sort((a, b) => a - b);
   let html = '';
   let prev = -1;
@@ -2099,9 +2509,12 @@ function renderPreviewTable() {
     html += `
       <tr class="${rowClass}">
         <td class="p-1.5">${i + 1}</td>
-        <td class="p-1.5 font-mono">${mergedData.timestamps[i]}</td>
+        <td class="p-1.5 font-mono">${timestamps[i]}</td>
         <td class="p-1.5">${label}</td>
-        ${mergedData.loggers.slice(0, maxPreviewLoggers).map(l => `<td class="p-1.5">${l.temps[i]?.toFixed(1) ?? ''}</td>`).join('')}
+        ${mergedData.loggers.slice(0, maxPreviewLoggers).map((_, idx) => {
+          const v = loggerTemps[idx][i];
+          return `<td class="p-1.5">${v !== null && v !== undefined ? v.toFixed(1) : '—'}</td>`;
+        }).join('')}
       </tr>
     `;
     prev = i;
@@ -2122,7 +2535,7 @@ function colToLetter(col) {
 
 async function exportMasterExcel() {
   if (!currentStats) return;
-  const { startIdx, endIdx, trimEndIdx, includeTests, loggerStats } = currentStats;
+  const { startIdx, endIdx, trimEndIdx, timestamps, loggerTemps, loggerRhs, testLabels, loggerStats } = currentStats;
   const n = loggerStats.length;
   const hasRH = mergedData.hasRH;
 
@@ -2168,14 +2581,6 @@ async function exportMasterExcel() {
     }
   }
 
-  const testLabels = {};
-  if (includeTests) {
-    testLabels[endIdx + 1] = 'Door open';
-    testLabels[endIdx + 2] = 'Door close';
-    testLabels[endIdx + 4] = 'Power cut off';
-    testLabels[endIdx + 5] = 'Cycle finish';
-  }
-
   const firstDataExcelRow = 7;
   const excelStartRow = firstDataExcelRow + startIdx;
   const excelEndRow = firstDataExcelRow + endIdx;
@@ -2186,17 +2591,23 @@ async function exportMasterExcel() {
     const excelRow = firstDataExcelRow + i;
     const rowObj = ws.getRow(excelRow);
     rowObj.getCell(1).value = i + 1;
-    rowObj.getCell(2).value = mergedData.timestamps[i];
+    rowObj.getCell(2).value = timestamps[i];
 
     loggerStats.forEach((lg, idx) => {
-      const cT = rowObj.getCell(3 + idx);
-      cT.value = lg.temps[i];
-      cT.numFmt = '0.0';
+      const tVal = loggerTemps[idx][i];
+      if (tVal !== null && tVal !== undefined) {
+        const cT = rowObj.getCell(3 + idx);
+        cT.value = tVal;
+        cT.numFmt = '0.0';
+      }
 
-      if (hasRH && lg.rhs) {
-        const cR = rowObj.getCell(rhStartCol + idx);
-        cR.value = lg.rhs[i];
-        cR.numFmt = '0.0';
+      if (hasRH && loggerRhs[idx]) {
+        const rVal = loggerRhs[idx][i];
+        if (rVal !== null && rVal !== undefined) {
+          const cR = rowObj.getCell(rhStartCol + idx);
+          cR.value = rVal;
+          cR.numFmt = '0.0';
+        }
       }
     });
 
@@ -2216,7 +2627,7 @@ async function exportMasterExcel() {
 
   const lastTempLetter = colToLetter(2 + n);
   ws.addConditionalFormatting({
-    ref: `C${firstDataExcelRow}:${lastTempLetter}${lastDataExcelRow}`,
+    ref: `C${firstDataExcelRow}:${lastTempLetter}${excelEndRow}`,
     rules: [{
       type: 'colorScale',
       cfvo: [{ type: 'min' }, { type: 'percentile', value: 50 }, { type: 'max' }],
@@ -2228,7 +2639,7 @@ async function exportMasterExcel() {
     const firstRhLetter = colToLetter(rhStartCol);
     const lastRhLetter = colToLetter(rhStartCol + n - 1);
     ws.addConditionalFormatting({
-      ref: `${firstRhLetter}${firstDataExcelRow}:${lastRhLetter}${lastDataExcelRow}`,
+      ref: `${firstRhLetter}${firstDataExcelRow}:${lastRhLetter}${excelEndRow}`,
       rules: [{
         type: 'colorScale',
         cfvo: [{ type: 'min' }, { type: 'percentile', value: 50 }, { type: 'max' }],
@@ -2328,6 +2739,7 @@ async function exportMasterExcel() {
 
   ws.getColumn(1).width = 16;
   ws.getColumn(2).width = 24;
+  ws.getColumn(noteCol).width = 18;
   ws.getColumn(boxCol).width = 26;
   ws.getColumn(boxCol + 1).width = 28;
 
