@@ -7,7 +7,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
-  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=QfrccDhJLYAAM_Eea6jmINsPef23yUdonFK_i6_GFnb9sxf-fWm7W6BI2t1SC7rtfirSwlkqNS7ONlavUEd9VTDLTiw4aHfzwQw_xOaCDW7TrBnAKyzRteFJ7WxDHfdHD4ng4Tms7oWkZi_QZeMVfzuu0EY32sp8MB82S-QS-m-qCCTDrq5ZWu4YnSXvme52dUIJSHDStHkXROfotgmV42m7-O8OvVycNcqzVVm8MtKgSr0qw9B3d4ABg5hGtDbpl5jZO_8qVIrk3lNH_3BMfUohgL9bai4ql9otNLlPBq8xLrdEQfHziXg04dB3IYzc" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCbU1XVTVNMlE0WVRGbE5ETXlaRGM1TURBd05qWXhPVFkxTW1RNU16WXhPREF4TnpVd05UZ3lNMkl5TjJOak1Ua1NDeElIRUtpTHk4dkdFQmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><script src="https://cdn.tailwindcss.com"></script>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=3KKwg1h2SWCXKLcOS54Rr6e9H_IDwji8kUohxxCdwUmQBwX8keoPWptZ9UAlmDIWT6cmyG1huVq1qEVBK9TL7RTIjRodGt1MPXG2KuQQUi6XAcImM2p7ARGQjASTURz_yAC-EJtPsvHqyHXUaJRZtB7Grn_BOhy7J_7zcrfa35Z1nFIROsmqMid1qygTIIpkcF0V0hSU14oUGoXQUuAQikdXgJdBOyzQubQvJnE234tTNk2FVFP96y7QEQIQxWcHccChn6tZxpSvcaQq2yEegA-MdrENDHnjO0eYykJ_uzPsjlFTsdRMQH9tOkWEnVOs" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCbVpURTVOREZtTTJJek5HUTRaVFV6TURBd05qWXhZVGN3WWpJNU1EVXlNREEwWVRRME1UUTROalV5TmpFeU1qa1NDeElIRUtpTHk4dkdFQmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
@@ -15,7 +15,7 @@
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
     body { font-family: 'Cairo', sans-serif; }
     .yellow-row { background-color: #fef08a !important; font-weight: 700; }
-    .test-row { background-color: #e0f2fe !important; }
+    .test-row { background-color: #dbeafe !important; font-weight: 700; color: #1e3a8a; }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen">
@@ -48,8 +48,8 @@
   <section id="adminView" class="hidden min-h-screen flex flex-col">
     <header class="bg-slate-950 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4 shadow">
       <div>
-        <h1 class="text-xl font-extrabold text-amber-400">لوحة تحكم الأدمن — إدارة الشركات</h1>
-        <p class="text-xs text-slate-300">إضافة الأكواد، التحكم في الاشتراكات، وإيقاف/تفعيل أي شركة عن بُعد</p>
+        <h1 class="text-xl font-extrabold text-amber-400">لوحة تحكم الأدمن — إدارة الشركات والمساحة</h1>
+        <p class="text-xs text-slate-300">إضافة الأكواد، التحكم في الاشتراكات، ومراقبة مساحة الدراسات السحابية لكل شركة</p>
       </div>
       <div class="flex items-center gap-3">
         <button onclick="openChangeAdminPassModal()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 text-sm font-extrabold px-4 py-2 rounded-lg transition">
@@ -95,6 +95,7 @@
                 <th class="p-3">اسم الشركة</th>
                 <th class="p-3">كود الدخول</th>
                 <th class="p-3">تاريخ الانتهاء</th>
+                <th class="p-3">مساحة الدراسات</th>
                 <th class="p-3">الحالة</th>
                 <th class="p-3 text-center">التحكم</th>
               </tr>
@@ -106,7 +107,7 @@
     </main>
   </section>
 
-  <!-- ==================== 2. لوحة التحكم الرئيسية للشركة + القائمة الجانبية (العمل / منتهي / المحذوفات) ==================== -->
+  <!-- ==================== 2. لوحة التحكم الرئيسية للشركة + القائمة الجانبية ==================== -->
   <section id="dashboardView" class="hidden min-h-screen flex flex-col">
     <header class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4 shadow">
       <div class="flex items-center gap-3">
@@ -130,62 +131,76 @@
           استيراد Master من Excel
           <input type="file" id="masterSheetInput" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleUploadMasterSheet(event)" />
         </label>
+        <label class="bg-amber-500 hover:bg-amber-600 cursor-pointer text-slate-950 text-xs font-extrabold px-3.5 py-2 rounded-lg transition">
+          فتح أرشيف (.tvpro)
+          <input type="file" id="openArchiveInput" accept=".tvpro,.json" class="hidden" onchange="handleOpenTvproArchive(event)" />
+        </label>
         <button onclick="openNewProjectModal()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">+ مشروع جديد</button>
         <button onclick="logout()" class="bg-red-600 hover:bg-red-500 text-white text-xs font-bold px-3 py-2 rounded-lg transition">خروج</button>
       </div>
     </header>
 
-    <div class="max-w-7xl w-full mx-auto p-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <!-- القائمة الجانبية: 3 قوائم (العمل - منتهي - المحذوفات) -->
-      <aside class="lg:col-span-3 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-2">
-        <h2 class="text-sm font-extrabold text-slate-800 px-2 pb-2 border-b border-slate-100">قوائم المشاريع</h2>
-
-        <button id="filterBtn-working" onclick="setProjectFilter('working')"
-          class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white transition">
-          <span class="flex items-center gap-2">
-            <span>1. العمل</span>
-          </span>
-          <span id="countWorkingBadge" class="bg-white/20 text-xs px-2.5 py-0.5 rounded-full">0</span>
-        </button>
-
-        <button id="filterBtn-completed" onclick="setProjectFilter('completed')"
-          class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100 transition">
-          <span class="flex items-center gap-2">
-            <span>2. منتهي</span>
-          </span>
-          <span id="countCompletedBadge" class="bg-emerald-100 text-emerald-800 text-xs px-2.5 py-0.5 rounded-full">0</span>
-        </button>
-
-        <button id="filterBtn-deleted" onclick="setProjectFilter('deleted')"
-          class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100 transition">
-          <span class="flex items-center gap-2">
-            <span>3. المحذوفات</span>
-          </span>
-          <span id="countDeletedBadge" class="bg-red-100 text-red-700 text-xs px-2.5 py-0.5 rounded-full">0</span>
-        </button>
-
-        <div class="pt-3 mt-3 border-t border-slate-100 text-[11px] text-slate-500 px-2 space-y-1">
-          <p>• اضغط <strong>✓</strong> لنقل المشروع إلى <strong>منتهي</strong>.</p>
-          <p>• اضغط <strong>🗑</strong> لنقله إلى <strong>المحذوفات</strong>.</p>
-        </div>
-      </aside>
-
-      <!-- قائمة المشاريع -->
-      <main class="lg:col-span-9 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="projectsSectionTitle" class="text-lg font-extrabold text-slate-800">مشاريع العمل الجارية</h2>
-          <div class="flex items-center gap-2">
-            <button id="emptyTrashBtn" onclick="permanentlyDeleteAllTrash()"
-              class="hidden bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold px-3.5 py-2 rounded-lg shadow transition">
-              حذف الكل نهائياً 🗑
-            </button>
-            <button onclick="loadDashboardData()" class="text-xs bg-white border border-slate-300 hover:bg-slate-50 px-3 py-2 rounded-lg font-bold">
-              تحديث القائمة
-            </button>
+    <div class="max-w-7xl w-full mx-auto p-6 flex-1 space-y-5">
+      <!-- شريط إشعارات التنبيه بمواعيد الحذف التلقائي على السحابة (30 يوم) -->
+      <div id="cloudRetentionBanner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 shadow-sm">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1.5 flex-1">
+            <div class="flex items-center gap-2 text-amber-900 font-extrabold text-sm">
+              <span>🔔 تنبيهات الاحتفاظ السحابي (30 يوم احتياطي للمشاريع المنتهية)</span>
+            </div>
+            <div id="cloudRetentionList" class="text-xs text-amber-900 space-y-1"></div>
           </div>
+          <button onclick="document.getElementById('cloudRetentionBanner').classList.add('hidden')" class="text-xs font-bold text-amber-800 hover:underline">إخفاء</button>
         </div>
-        <div id="projectsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </main>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- القائمة الجانبية: 3 قوائم -->
+        <aside class="lg:col-span-3 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-2">
+          <h2 class="text-sm font-extrabold text-slate-800 px-2 pb-2 border-b border-slate-100">قوائم المشاريع</h2>
+
+          <button id="filterBtn-working" onclick="setProjectFilter('working')"
+            class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white transition">
+            <span>1. العمل</span>
+            <span id="countWorkingBadge" class="bg-white/20 text-xs px-2.5 py-0.5 rounded-full">0</span>
+          </button>
+
+          <button id="filterBtn-completed" onclick="setProjectFilter('completed')"
+            class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100 transition">
+            <span>2. منتهي</span>
+            <span id="countCompletedBadge" class="bg-emerald-100 text-emerald-800 text-xs px-2.5 py-0.5 rounded-full">0</span>
+          </button>
+
+          <button id="filterBtn-deleted" onclick="setProjectFilter('deleted')"
+            class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100 transition">
+            <span>3. المحذوفات</span>
+            <span id="countDeletedBadge" class="bg-red-100 text-red-700 text-xs px-2.5 py-0.5 rounded-full">0</span>
+          </button>
+
+          <div class="pt-3 mt-3 border-t border-slate-100 text-[11px] text-slate-500 px-2 space-y-1">
+            <p>• اضغط <strong>✓</strong> لنقل المشروع إلى <strong>منتهي</strong> (يبقى 30 يوم احتياطي على السحابة).</p>
+            <p>• اضغط <strong>💾 أرشيف</strong> لحفظ ملف <code>.tvpro</code> في المكان الذي تختاره على جهازك.</p>
+            <p>• اضغط <strong>🗑</strong> لنقله إلى <strong>المحذوفات</strong>.</p>
+          </div>
+        </aside>
+
+        <!-- قائمة المشاريع -->
+        <main class="lg:col-span-9 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="projectsSectionTitle" class="text-lg font-extrabold text-slate-800">1. مشاريع العمل الجارية</h2>
+            <div class="flex items-center gap-2">
+              <button id="emptyTrashBtn" onclick="permanentlyDeleteAllTrash()"
+                class="hidden bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold px-3.5 py-2 rounded-lg shadow transition">
+                حذف الكل نهائياً 🗑
+              </button>
+              <button onclick="loadDashboardData()" class="text-xs bg-white border border-slate-300 hover:bg-slate-50 px-3 py-2 rounded-lg font-bold">
+                تحديث القائمة
+              </button>
+            </div>
+          </div>
+          <div id="projectsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </main>
+      </div>
     </div>
   </section>
 
@@ -195,9 +210,10 @@
       <div class="flex items-center gap-3">
         <button onclick="backToDashboard()" class="bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded-lg text-sm font-bold">→ المشاريع</button>
         <div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
             <h2 id="projTitleHeader" class="font-extrabold text-lg"></h2>
             <span id="projStatusBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300">العمل</span>
+            <span id="projArchiveModeBadge" class="hidden text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">وضع الأرشيف المحلي (.tvpro)</span>
           </div>
           <p id="projMetaHeader" class="text-xs text-slate-300"></p>
         </div>
@@ -213,14 +229,17 @@
       </div>
     </header>
 
-    <main class="max-w-7xl w-full mx-auto p-5 flex-1">
+    <main class="max-w-7xl w-full mx-auto p-5 flex-1 space-y-4">
+
+      <!-- شريط حالة البيانات المحفوظة للمشروع -->
+      <div id="projectCloudStateBanner" class="hidden p-3.5 rounded-xl border text-xs font-bold flex flex-wrap items-center justify-between gap-2"></div>
 
       <!-- تبويب 1: الداتا شيت -->
       <div id="tab-datasheet" class="space-y-4">
         <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex flex-wrap items-end gap-4">
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">عدد النقط / الأجهزة</label>
-            <input id="genCount" type="number" min="1" max="300" value="10" class="w-28 px-3 py-2 border rounded-lg text-sm font-bold" />
+            <input id="genCount" type="number" min="1" max="300" value="10" class="w-24 px-3 py-2 border rounded-lg text-sm font-bold" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">نظام التوزيع</label>
@@ -233,12 +252,17 @@
           </div>
           <button onclick="generateDatasheetRows()" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-lg text-sm font-bold">توليد الصفوف</button>
           <button onclick="addSingleRow()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-3 py-2 rounded-lg text-sm font-bold">+ صف إضافي</button>
+
           <div class="mr-auto flex items-end gap-3 flex-wrap">
             <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">وقت انتهاء التوزيع (اختياري)</label>
-              <input id="distEndTimeInput" type="text" placeholder="مثال: 2026/02/18 11:30" class="w-48 px-3 py-2 border rounded-lg text-sm" />
+              <label class="block text-xs font-bold text-blue-800 mb-1">تاريخ انتهاء التوزيع (نتيجة)</label>
+              <input id="distEndDateInput" type="date" onchange="syncDistDateTime('datasheet')" class="px-3 py-2 border border-blue-300 bg-blue-50/50 rounded-lg text-sm font-bold" />
             </div>
-            <button onclick="saveDatasheetToCloud()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-lg text-sm font-bold shadow">حفظ الداتا شيت على السحابة</button>
+            <div>
+              <label class="block text-xs font-bold text-blue-800 mb-1">وقت انتهاء التوزيع (ساعة:دقيقة:ثانية)</label>
+              <input id="distEndTimePicker" type="time" step="1" onchange="syncDistDateTime('datasheet')" class="px-3 py-2 border border-blue-300 bg-blue-50/50 rounded-lg text-sm font-bold font-mono" />
+            </div>
+            <button onclick="saveDatasheetToCloud()" id="saveDatasheetBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-lg text-sm font-bold shadow">حفظ الداتا شيت على السحابة</button>
           </div>
         </div>
 
@@ -350,6 +374,47 @@
 
       <!-- تبويب 3: التحليل وتصدير الشيت المجمع -->
       <div id="tab-analysis" class="hidden space-y-5">
+
+        <!-- لوحة تحديد وقت انتهاء التوزيع والاستقرار الذكي -->
+        <div class="bg-white p-4 rounded-xl shadow-sm border border-blue-200 space-y-3">
+          <div class="flex flex-wrap items-end gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-blue-800 mb-1">تاريخ انتهاء التوزيع</label>
+              <input id="anDistDateInput" type="date" onchange="syncDistDateTime('analysis')" class="px-2.5 py-1.5 border border-blue-300 bg-blue-50/40 rounded-lg text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-blue-800 mb-1">وقت انتهاء التوزيع (بالثانية)</label>
+              <input id="anDistTimeInput" type="time" step="1" onchange="syncDistDateTime('analysis')" class="px-2.5 py-1.5 border border-blue-300 bg-blue-50/40 rounded-lg text-xs font-bold font-mono" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">طريقة تحديد بداية الدراسة</label>
+              <select id="startDetectModeSel" onchange="onStartDetectModeChange()" class="px-2.5 py-1.5 border rounded-lg text-xs font-bold bg-white">
+                <option value="smart">1. الاستقرار الحراري الذكي (لكل الداتا لوجرز معاً)</option>
+                <option value="fixed">2. فترة استقرار ثابتة بعد انتهاء التوزيع</option>
+              </select>
+            </div>
+            <div id="smartDeltaWrap">
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">حد التغير ΔT (°C)</label>
+              <input id="smartDeltaInput" type="number" step="0.1" min="0.1" max="5" value="0.3" class="w-20 px-2.5 py-1.5 border rounded-lg text-xs font-bold text-center" />
+            </div>
+            <div id="fixedBufferWrap" class="hidden">
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">مدة الاستقرار (دقيقة)</label>
+              <select id="fixedBufferMinsSel" class="px-2.5 py-1.5 border rounded-lg text-xs font-bold bg-white">
+                <option value="15">15 دقيقة</option>
+                <option value="30" selected>30 دقيقة</option>
+                <option value="45">45 دقيقة</option>
+                <option value="60">60 دقيقة (ساعة)</option>
+                <option value="120">120 دقيقة (ساعتين)</option>
+              </select>
+            </div>
+            <button onclick="applySmartStartDetection(true)" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-1.5 rounded-lg text-xs shadow transition">
+              تحديد البداية تلقائياً ⚡
+            </button>
+          </div>
+          <div id="startDetectStatusMsg" class="hidden text-xs font-bold px-3 py-2 rounded-lg border"></div>
+        </div>
+
+        <!-- شريط اختيار الصفوف والتصدير والحفظ والأرشفة -->
         <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-wrap items-end justify-between gap-4">
           <div class="flex flex-wrap items-end gap-4">
             <div>
@@ -365,9 +430,17 @@
               إضافة اختبارات المخزن بعد النهاية (Door open / Power cut off)
             </label>
           </div>
-          <button onclick="exportMasterExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-6 py-2.5 rounded-xl text-sm shadow-lg transition">
-            تنزيل الشيت المجمع (Excel)
-          </button>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button onclick="saveStudyAnalysisToCloud(true)" id="saveCloudStudyBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow transition">
+              حفظ على السحابة للمراجعة ☁
+            </button>
+            <button onclick="exportCurrentProjectAsTvpro()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold px-4 py-2.5 rounded-xl text-xs shadow transition">
+              حفظ أرشيف على الجهاز (.tvpro) 💾
+            </button>
+            <button onclick="exportMasterExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs shadow-lg transition">
+              تنزيل الشيت المجمع (Excel)
+            </button>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -428,7 +501,7 @@
 
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
           <div class="bg-slate-100 px-4 py-2.5 flex justify-between items-center">
-            <h3 class="font-extrabold text-sm text-slate-800">معاينة القراءات الزمنية (القص التلقائي بعد النهاية مفعّل)</h3>
+            <h3 class="font-extrabold text-sm text-slate-800">معاينة القراءات الزمنية (البداية والنهاية أصفر — الاختبارات لبني)</h3>
             <span id="previewRowsInfo" class="text-xs font-bold text-slate-600"></span>
           </div>
           <div class="overflow-x-auto max-h-[40vh]">
@@ -443,13 +516,13 @@
     </main>
   </section>
 
-  <!-- ==================== مودال مطابقة أعمدة الـ Master Sheet عند الاستيراد ==================== -->
+  <!-- ==================== مودال مطابقة أعمدة الـ Master Sheet (مع الأعمدة الإضافية المرنة) ==================== -->
   <div id="masterImportMapperModal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+    <div class="bg-white rounded-2xl w-full max-w-5xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
         <div>
-          <h3 class="text-base font-extrabold">تأكيد أعمدة الشيت المجمع (Master Sheet)</h3>
-          <p class="text-xs text-slate-300">اختر عمود السيريال وتأكد من المعاينة قبل الحفظ — يعمل مع أي شكل شيت لأي مكتب</p>
+          <h3 class="text-base font-extrabold">تأكيد أعمدة الشيت المجمع (Master Sheet) والأعمدة الإضافية</h3>
+          <p class="text-xs text-slate-300">يدعم استيراد أي أعمدة إضافية خاصة بالشركة (تغيير البطارية، الموديل، أرقام الشهادات، تاريخ المعايرة...)</p>
         </div>
         <button onclick="closeMasterImportMapper()" class="bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded-lg text-xs font-bold">إلغاء ✕</button>
       </div>
@@ -466,23 +539,32 @@
           </div>
           <div>
             <label class="block text-[11px] font-bold text-blue-700 mb-1">عمود السيريال (Serial Number)*</label>
-            <select id="impMasterSerialColSel" onchange="renderMasterImportPreview()" class="w-full px-2.5 py-2 border-2 border-blue-500 rounded-lg text-xs font-extrabold bg-blue-50"></select>
+            <select id="impMasterSerialColSel" onchange="renderMasterImportExtraCheckboxes(); renderMasterImportPreview();" class="w-full px-2.5 py-2 border-2 border-blue-500 rounded-lg text-xs font-extrabold bg-blue-50"></select>
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1">عمود اسم الجهاز (اختياري)</label>
-            <select id="impMasterNameColSel" onchange="renderMasterImportPreview()" class="w-full px-2.5 py-2 border rounded-lg text-xs bg-white"></select>
+            <select id="impMasterNameColSel" onchange="renderMasterImportExtraCheckboxes(); renderMasterImportPreview();" class="w-full px-2.5 py-2 border rounded-lg text-xs bg-white"></select>
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1">عمود الوصف (اختياري)</label>
-            <select id="impMasterDescColSel" onchange="renderMasterImportPreview()" class="w-full px-2.5 py-2 border rounded-lg text-xs bg-white"></select>
+            <select id="impMasterDescColSel" onchange="renderMasterImportExtraCheckboxes(); renderMasterImportPreview();" class="w-full px-2.5 py-2 border rounded-lg text-xs bg-white"></select>
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1">عمود نوع الجهاز ID (اختياري)</label>
-            <select id="impMasterIdColSel" onchange="renderMasterImportPreview()" class="w-full px-2.5 py-2 border rounded-lg text-xs bg-white"></select>
+            <select id="impMasterIdColSel" onchange="renderMasterImportExtraCheckboxes(); renderMasterImportPreview();" class="w-full px-2.5 py-2 border rounded-lg text-xs bg-white"></select>
           </div>
         </div>
 
-        <div class="flex items-center justify-between">
+        <!-- اختيار الأعمدة الإضافية من ملف الإكسيل -->
+        <div class="bg-indigo-50/60 border border-indigo-200 p-3.5 rounded-xl space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-indigo-900">الأعمدة الإضافية الموجودة في الشيت (اختر ما تريد حفظه وتصديره لاحقاً):</span>
+            <button onclick="toggleAllMasterExtraCols()" class="text-[11px] font-bold text-indigo-700 hover:underline">تحديد / إلغاء الكل</button>
+          </div>
+          <div id="impMasterExtraColsBox" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="flex items-center justify-between flex-wrap gap-2">
           <span id="impMasterPreviewSummary" class="text-xs font-extrabold text-emerald-700"></span>
           <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
             <input type="checkbox" id="impMasterReplaceCheck" />
@@ -494,16 +576,7 @@
           <div class="bg-slate-100 px-3 py-2 text-xs font-bold text-slate-700">معاينة أول 8 أجهزة كما ستُحفظ في النظام:</div>
           <div class="overflow-x-auto">
             <table class="w-full text-xs text-right">
-              <thead class="bg-slate-50 border-b">
-                <tr>
-                  <th class="p-2">#</th>
-                  <th class="p-2 text-blue-800">السيريال الكامل</th>
-                  <th class="p-2 text-emerald-700">آخر 4 أرقام (للبحث السريع)</th>
-                  <th class="p-2">Device Name</th>
-                  <th class="p-2">Description</th>
-                  <th class="p-2">Device ID</th>
-                </tr>
-              </thead>
+              <thead id="impMasterPreviewHead" class="bg-slate-50 border-b"></thead>
               <tbody id="impMasterPreviewBody" class="divide-y"></tbody>
             </table>
           </div>
@@ -513,13 +586,13 @@
       <div class="bg-slate-50 px-6 py-3.5 border-t flex justify-end gap-2">
         <button onclick="closeMasterImportMapper()" class="px-4 py-2 rounded-lg text-xs font-bold bg-slate-200">إلغاء</button>
         <button id="confirmMasterImportBtn" onclick="confirmSaveMasterImport()" class="px-6 py-2 rounded-lg text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow">
-          اعتماد وحفظ الأجهزة على السحابة
+          اعتماد وحفظ الأجهزة والأعمدة على السحابة
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== مودال ضبط أعمدة ملفات اللوجرز (يدعم الأعمدة المدمجة والمنفصلة وتعدد القوالب) ==================== -->
+  <!-- ==================== مودال ضبط أعمدة ملفات اللوجرز ==================== -->
   <div id="loggerMapperModal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
@@ -531,7 +604,6 @@
       </div>
 
       <div class="p-5 space-y-4 overflow-y-auto flex-1">
-        <!-- اختيار ملف للمعاينة + القوالب المحفوظة -->
         <div class="flex flex-wrap items-center justify-between gap-3 bg-blue-50/70 border border-blue-200 p-3 rounded-xl text-xs">
           <div class="flex items-center gap-2 flex-wrap">
             <span class="font-extrabold text-slate-700">معاينة على ملف:</span>
@@ -600,17 +672,20 @@
     </div>
   </div>
 
-  <!-- ==================== مودال عرض وتعديل الشيت المجمع (Master Sheet) ==================== -->
+  <!-- ==================== مودال عرض وتعديل الشيت المجمع (Master Sheet + أعمدة مرنة) ==================== -->
   <div id="masterSheetModal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl w-full max-w-5xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+    <div class="bg-white rounded-2xl w-full max-w-6xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 class="text-lg font-extrabold">إدارة الشيت المجمع للأجهزة (Master Sheet)</h3>
-          <p class="text-xs text-slate-300">عرض الأجهزة المسجلة، إضافة داتا لوجر جديد، تعديل أو حذف، وتنزيل الإكسيل</p>
+          <p class="text-xs text-slate-300">إضافة أعمدة مخصصة للشركة (تاريخ البطارية، المعايرة، الشهادات...) وتعديل الأجهزة وتنزيل الإكسيل بآخر تعديل</p>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="addNewCustomMasterColumn()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold px-3.5 py-2 rounded-lg">
+            + إضافة عمود جديد
+          </button>
           <button onclick="downloadMasterSheetExcel()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2 rounded-lg">
-            تنزيل الجدول (Excel)
+            تنزيل الجدول بآخر تعديل (Excel)
           </button>
           <button onclick="closeMasterSheetModal()" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-3 py-2 rounded-lg">
             إغلاق ✕
@@ -619,34 +694,26 @@
       </div>
 
       <div class="p-5 space-y-4 overflow-y-auto flex-1">
-        <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
-          <h4 class="text-xs font-extrabold text-slate-800 mb-3">+ إضافة داتا لوجر جديد للشركة</h4>
-          <div class="grid grid-cols-1 md:grid-cols-5 gap-3 items-end">
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">السيريال كامل (Serial Number)*</label>
-              <input id="newDevSerial" type="text" placeholder="مثال: E12345678" class="w-full px-3 py-2 border rounded-lg text-xs font-mono font-bold" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Device Name</label>
-              <input id="newDevName" type="text" value="TempRetrieverRH" class="w-full px-3 py-2 border rounded-lg text-xs" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Description</label>
-              <input id="newDevDesc" type="text" value="Temperature and Humidity Recorder" class="w-full px-3 py-2 border rounded-lg text-xs" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Device ID</label>
-              <input id="newDevIdLabel" type="text" value="RHTemp" class="w-full px-3 py-2 border rounded-lg text-xs" />
-            </div>
-            <button onclick="addSingleMasterDevice()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg text-xs transition">
-              إضافة وحفظ
+        <!-- شريط الأعمدة الإضافية المسجلة للشركة -->
+        <div id="masterCustomColsBar" class="hidden bg-indigo-50 border border-indigo-200 p-3 rounded-xl flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-extrabold text-indigo-900">الأعمدة المخصصة للشركة:</span>
+          <div id="masterCustomColsChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- فورم إضافة داتا لوجر جديد (يدعم الأعمدة المخصصة ديناميكياً) -->
+        <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl space-y-3">
+          <h4 class="text-xs font-extrabold text-slate-800">+ إضافة داتا لوجر جديد للشركة</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 items-end" id="addMasterDeviceFieldsGrid"></div>
+          <div class="flex justify-end">
+            <button onclick="addSingleMasterDevice()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-5 rounded-lg text-xs transition">
+              إضافة وحفظ الجهاز
             </button>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <input id="masterSearchInput" type="text" oninput="renderMasterModalTable()" placeholder="ابحث بالسيريال أو آخر 4 أرقام..."
-            class="w-full sm:w-72 px-3 py-2 border border-slate-300 rounded-lg text-xs font-bold outline-none focus:ring-2 focus:ring-blue-500" />
+          <input id="masterSearchInput" type="text" oninput="renderMasterModalTable()" placeholder="ابحث بالسيريال أو آخر 4 أرقام أو أي بيان..."
+            class="w-full sm:w-80 px-3 py-2 border border-slate-300 rounded-lg text-xs font-bold outline-none focus:ring-2 focus:ring-blue-500" />
           <div class="flex items-center gap-3">
             <span id="masterModalCount" class="text-xs font-bold text-slate-600">إجمالي الأجهزة: 0</span>
             <button onclick="clearAllMasterDevices()" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold px-3 py-1.5 rounded-lg">
@@ -658,21 +725,26 @@
         <div class="border border-slate-200 rounded-xl overflow-hidden">
           <div class="overflow-x-auto max-h-[42vh]">
             <table class="w-full text-xs text-right">
-              <thead class="bg-slate-100 text-slate-700 sticky top-0">
-                <tr>
-                  <th class="p-2.5 w-12">#</th>
-                  <th class="p-2.5">السيريال كامل</th>
-                  <th class="p-2.5 w-24">آخر 4 أرقام</th>
-                  <th class="p-2.5">Device Name</th>
-                  <th class="p-2.5">Description</th>
-                  <th class="p-2.5">Device ID</th>
-                  <th class="p-2.5 text-center w-28">تحكم</th>
-                </tr>
-              </thead>
+              <thead id="masterModalHead" class="bg-slate-100 text-slate-700 sticky top-0"></thead>
               <tbody id="masterModalBody" class="divide-y divide-slate-200"></tbody>
             </table>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== مودال تعديل جهاز واحد بالـ Master (يشمل الأعمدة المخصصة) ==================== -->
+  <div id="editMasterDeviceModal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl w-full max-w-lg max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="text-sm font-extrabold">تعديل بيانات الجهاز</h3>
+        <button onclick="document.getElementById('editMasterDeviceModal').classList.add('hidden')" class="text-xs bg-slate-700 px-2.5 py-1 rounded">✕</button>
+      </div>
+      <div id="editMasterDeviceFields" class="p-5 space-y-3 overflow-y-auto flex-1"></div>
+      <div class="bg-slate-50 px-5 py-3 border-t flex justify-end gap-2">
+        <button onclick="document.getElementById('editMasterDeviceModal').classList.add('hidden')" class="px-4 py-2 rounded-lg text-xs font-bold bg-slate-200">إلغاء</button>
+        <button onclick="saveEditedMasterDevice()" class="px-5 py-2 rounded-lg text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white">حفظ التعديلات</button>
       </div>
     </div>
   </div>
@@ -753,6 +825,7 @@
 const SUPABASE_URL = "https://qgwnhzxvainrfecdyeit.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_8EXwaWHREJjNDLIhtgjWvQ_xqI4ai5y";
 const DEFAULT_ADMIN_CODE = "Gg01009914658";
+const RETENTION_DAYS = 30;
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -763,19 +836,61 @@ if ('serviceWorker' in navigator) {
 let isAdminSession = false;
 let adminCompaniesList = [];
 let dashboardProjectsList = [];
-let projectStatusFallbackMap = {}; // احتياطي لحفظ حالة المشاريع على السحابة حتى لو لم يُضف عمود status بعد
-let activeProjectFilter = 'working'; // 'working' | 'completed' | 'deleted'
+let projectStatusFallbackMap = {};
+let companyStudyIndex = {}; // { [projectId]: { savedAt, completedAt, expiresAt, sizeBytes, archived } }
+let activeProjectFilter = 'working';
 let currentCompany = null;
 let masterDevices = [];
+let masterCustomMeta = { columns: [], values: {} }; // الأعمدة الإضافية المرنة للشركة
 let currentProject = null;
+let isLocalArchiveMode = false;
 let datasheetRows = [];
-let rawUploadedWorkbooks = []; // [{ fileName, wb, customProfile }]
+let rawUploadedWorkbooks = [];
 let uploadedFilesMap = {};
 let unmatchedFiles = [];
-let companySavedLoggerProfiles = []; // مصفوفة قوالب الأعمدة المحفوظة للشركة
+let companySavedLoggerProfiles = [];
 let lastDetectedLoggerProfile = null;
 let mergedData = null;
 let currentStats = null;
+
+// ==================== أدوات الضغط Gzip + Base64 ====================
+async function compressJsonToBase64(obj) {
+  const jsonStr = JSON.stringify(obj);
+  if (typeof CompressionStream !== 'undefined') {
+    const stream = new Blob([jsonStr]).stream().pipeThrough(new CompressionStream('gzip'));
+    const buf = await new Response(stream).arrayBuffer();
+    const bytes = new Uint8Array(buf);
+    let bin = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return 'GZ:' + btoa(bin);
+  }
+  return 'RAW:' + btoa(unescape(encodeURIComponent(jsonStr)));
+}
+
+async function decompressBase64ToJson(encodedStr) {
+  if (!encodedStr) return null;
+  if (encodedStr.startsWith('GZ:') && typeof DecompressionStream !== 'undefined') {
+    const bin = atob(encodedStr.slice(3));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    const text = await new Response(stream).text();
+    return JSON.parse(text);
+  }
+  if (encodedStr.startsWith('RAW:')) {
+    return JSON.parse(decodeURIComponent(escape(atob(encodedStr.slice(4)))));
+  }
+  return JSON.parse(encodedStr);
+}
+
+function formatBytes(bytes) {
+  if (!bytes) return '0 KB';
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
 
 // ==================== 1. تسجيل الدخول ====================
 document.getElementById('companyCodeInput').addEventListener('keydown', (e) => {
@@ -840,7 +955,6 @@ async function enterCompanyDashboard() {
   document.getElementById('backToAdminBtn').classList.toggle('hidden', !isAdminSession);
   document.getElementById('companyHeaderInfo').textContent = `${currentCompany.company_name} (${currentCompany.company_code})`;
 
-  // تحميل قوالب الداتا لوجرز المحفوظة للشركة
   companySavedLoggerProfiles = [];
   try {
     const { data } = await sb.from('app_settings').select('value').eq('key', `logger_profiles_${currentCompany.id}`).maybeSingle();
@@ -881,43 +995,89 @@ function logout() {
   document.getElementById('companyCodeInput').value = '';
 }
 
-// ==================== 1.5 وظائف لوحة تحكم الأدمن ====================
+// ==================== 1.5 لوحة تحكم الأدمن + مراقبة المساحة ====================
 async function loadAdminCompanies() {
   const { data, error } = await sb.from('companies').select('*').order('created_at', { ascending: false });
   if (error) return alert("خطأ في تحميل الشركات: " + error.message);
   adminCompaniesList = data || [];
 
+  // حساب المساحة المستخدمة لكل شركة من فهارس الدراسات
+  const storageMap = {};
+  try {
+    const { data: idxRows } = await sb.from('app_settings').select('key,value').like('key', 'study_index_%');
+    (idxRows || []).forEach(r => {
+      const compId = r.key.replace('study_index_', '');
+      try {
+        const idxObj = JSON.parse(r.value || '{}');
+        let total = 0, cnt = 0;
+        Object.values(idxObj).forEach(entry => {
+          if (!entry.archived && entry.sizeBytes) { total += entry.sizeBytes; cnt++; }
+        });
+        storageMap[compId] = { total, cnt };
+      } catch (e) {}
+    });
+  } catch (e) {}
+
   const tbody = document.getElementById('adminCompaniesBody');
   tbody.innerHTML = '';
 
   if (!adminCompaniesList.length) {
-    tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-400">لا توجد شركات مسجلة حالياً.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-400">لا توجد شركات مسجلة حالياً.</td></tr>`;
     return;
   }
 
   adminCompaniesList.forEach((c, idx) => {
+    const stInfo = storageMap[c.id] || { total: 0, cnt: 0 };
     const tr = document.createElement('tr');
     tr.className = "hover:bg-slate-50";
     tr.innerHTML = `
       <td class="p-3 font-bold text-slate-900">${c.company_name}</td>
       <td class="p-3 font-mono font-bold text-blue-700">${c.company_code}</td>
       <td class="p-3 text-slate-600">${c.expires_at || 'مفتوح'}</td>
+      <td class="p-3 text-xs font-bold text-slate-700">${formatBytes(stInfo.total)} (${stInfo.cnt} دراسة)</td>
       <td class="p-3">
         ${c.is_active
           ? '<span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full">نشطة</span>'
           : '<span class="bg-red-100 text-red-800 text-xs font-bold px-2.5 py-1 rounded-full">موقوفة</span>'}
       </td>
-      <td class="p-3 flex items-center justify-center gap-2 flex-wrap">
-        <button onclick="adminPreviewCompany(${idx})" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">دخول</button>
-        <button onclick="openEditCompanyModal(${idx})" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">تعديل</button>
-        <button onclick="adminToggleCompany('${c.id}', ${c.is_active})" class="${c.is_active ? 'bg-amber-500 hover:bg-amber-600 text-slate-950' : 'bg-emerald-600 hover:bg-emerald-700 text-white'} text-xs font-bold px-3 py-1.5 rounded-lg">
+      <td class="p-3 flex items-center justify-center gap-1.5 flex-wrap">
+        <button onclick="adminPreviewCompany(${idx})" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">دخول</button>
+        <button onclick="openEditCompanyModal(${idx})" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">تعديل</button>
+        <button onclick="adminPurgeCompletedCloud('${c.id}', '${c.company_name.replace(/'/g, "\\'")}')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">تنظيف المنتهي</button>
+        <button onclick="adminToggleCompany('${c.id}', ${c.is_active})" class="${c.is_active ? 'bg-amber-500 hover:bg-amber-600 text-slate-950' : 'bg-emerald-600 hover:bg-emerald-700 text-white'} text-xs font-bold px-2.5 py-1.5 rounded-lg">
           ${c.is_active ? 'إيقاف' : 'تفعيل'}
         </button>
-        <button onclick="adminDeleteCompany('${c.id}', '${c.company_name.replace(/'/g, "\\'")}')" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">حذف</button>
+        <button onclick="adminDeleteCompany('${c.id}', '${c.company_name.replace(/'/g, "\\'")}')" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">حذف</button>
       </td>
     `;
     tbody.appendChild(tr);
   });
+}
+
+async function adminPurgeCompletedCloud(compId, compName) {
+  if (!confirm(`هل تريد تفريغ البيانات السحابية الثقيلة للمشاريع المنتهية لشركة "${compName}"؟ (تظل كروت المشاريع محفوظة)`)) return;
+  try {
+    const { data: idxRow } = await sb.from('app_settings').select('value').eq('key', `study_index_${compId}`).maybeSingle();
+    const idxObj = idxRow && idxRow.value ? JSON.parse(idxRow.value) : {};
+    let count = 0;
+    for (const [pid, meta] of Object.entries(idxObj)) {
+      if (meta.completedAt && !meta.archived) {
+        await sb.from('app_settings').delete().eq('key', `study_data_${pid}`);
+        meta.archived = true;
+        meta.sizeBytes = 0;
+        count++;
+      }
+    }
+    await sb.from('app_settings').upsert({
+      key: `study_index_${compId}`,
+      value: JSON.stringify(idxObj),
+      updated_at: new Date().toISOString()
+    });
+    alert(`تم تنظيف بيانات ${count} دراسة منتهية بنجاح.`);
+    loadAdminCompanies();
+  } catch (e) {
+    alert("خطأ أثناء التنظيف: " + e.message);
+  }
 }
 
 async function adminAddCompany() {
@@ -993,13 +1153,13 @@ async function saveNewAdminPassword() {
   const { error } = await sb.from('app_settings').upsert({
     key: 'admin_code', value: p1, updated_at: new Date().toISOString()
   });
-  if (error) return alert("تأكد أولاً من تشغيل كود SQL الخاص بجدول app_settings.\n" + error.message);
+  if (error) return alert("تأكد أولاً من وجود جدول app_settings.\n" + error.message);
 
   document.getElementById('changeAdminPassModal').classList.add('hidden');
   alert("تم تغيير باسورد الأدمن بنجاح وحفظه على السحابة!");
 }
 
-// ==================== 2. لوحة التحكم + تصنيف المشاريع (العمل / منتهي / المحذوفات) ====================
+// ==================== 2. لوحة التحكم + التنظيف التلقائي 30 يوم + الإشعارات ====================
 function normalizeProjectStatus(proj) {
   const raw = (proj.status || projectStatusFallbackMap[proj.id] || 'working').toLowerCase();
   if (raw === 'closed' || raw === 'completed' || raw === 'finished') return 'completed';
@@ -1026,14 +1186,109 @@ async function loadDashboardData() {
   masterDevices = devs || [];
   document.getElementById('masterCountBadge').textContent = `الأجهزة بالـ Master: ${masterDevices.length}`;
 
+  // تحميل الأعمدة الإضافية المرنة للشركة
+  try {
+    const { data: cmRow } = await sb.from('app_settings').select('value').eq('key', `master_custom_cols_${currentCompany.id}`).maybeSingle();
+    masterCustomMeta = (cmRow && cmRow.value) ? JSON.parse(cmRow.value) : { columns: [], values: {} };
+    if (!Array.isArray(masterCustomMeta.columns)) masterCustomMeta.columns = [];
+    if (!masterCustomMeta.values || typeof masterCustomMeta.values !== 'object') masterCustomMeta.values = {};
+  } catch (e) {
+    masterCustomMeta = { columns: [], values: {} };
+  }
+
   try {
     const { data: stRow } = await sb.from('app_settings').select('value').eq('key', `project_statuses_${currentCompany.id}`).maybeSingle();
     projectStatusFallbackMap = stRow && stRow.value ? JSON.parse(stRow.value) : {};
   } catch (e) {}
 
+  try {
+    const { data: idxRow } = await sb.from('app_settings').select('value').eq('key', `study_index_${currentCompany.id}`).maybeSingle();
+    companyStudyIndex = idxRow && idxRow.value ? JSON.parse(idxRow.value) : {};
+  } catch (e) {
+    companyStudyIndex = {};
+  }
+
   const { data: projs } = await sb.from('projects').select('*').eq('company_id', currentCompany.id).order('created_at', { ascending: false });
   dashboardProjectsList = projs || [];
+
+  await runAutoRetentionCleanup();
+  renderRetentionNotifications();
   renderProjectsList();
+}
+
+async function saveStudyIndexToCloud() {
+  try {
+    await sb.from('app_settings').upsert({
+      key: `study_index_${currentCompany.id}`,
+      value: JSON.stringify(companyStudyIndex),
+      updated_at: new Date().toISOString()
+    });
+  } catch (e) {}
+}
+
+async function runAutoRetentionCleanup() {
+  const now = Date.now();
+  let changed = false;
+  for (const p of dashboardProjectsList) {
+    const meta = companyStudyIndex[p.id];
+    if (!meta || meta.archived) continue;
+    const st = normalizeProjectStatus(p);
+    if (st === 'completed' && meta.expiresAt && now > new Date(meta.expiresAt).getTime()) {
+      try {
+        await sb.from('app_settings').delete().eq('key', `study_data_${p.id}`);
+        meta.archived = true;
+        meta.sizeBytes = 0;
+        changed = true;
+      } catch (e) {}
+    }
+  }
+  if (changed) await saveStudyIndexToCloud();
+}
+
+function getDaysRemaining(expiresAtIso) {
+  if (!expiresAtIso) return null;
+  const diffMs = new Date(expiresAtIso).getTime() - Date.now();
+  return Math.max(0, Math.ceil(diffMs / (24 * 3600 * 1000)));
+}
+
+function renderRetentionNotifications() {
+  const banner = document.getElementById('cloudRetentionBanner');
+  const listEl = document.getElementById('cloudRetentionList');
+  const alerts = [];
+
+  dashboardProjectsList.forEach(p => {
+    if (normalizeProjectStatus(p) !== 'completed') return;
+    const meta = companyStudyIndex[p.id];
+    if (!meta || meta.archived || !meta.expiresAt) return;
+    const daysLeft = getDaysRemaining(meta.expiresAt);
+    const expDateStr = new Date(meta.expiresAt).toLocaleDateString('ar-EG');
+    const isUrgent = daysLeft <= 7;
+    alerts.push({
+      id: p.id,
+      name: p.project_name,
+      daysLeft,
+      expDateStr,
+      isUrgent
+    });
+  });
+
+  if (!alerts.length) {
+    banner.classList.add('hidden');
+    return;
+  }
+
+  alerts.sort((a, b) => a.daysLeft - b.daysLeft);
+  listEl.innerHTML = alerts.map(a => `
+    <div class="flex flex-wrap items-center justify-between gap-2 ${a.isUrgent ? 'bg-red-100/80 text-red-900 border-red-200' : 'bg-white/70 text-amber-950 border-amber-200'} border rounded-lg px-3 py-1.5">
+      <span>
+        ${a.isUrgent ? '⚠️' : '⏳'} مشروع <strong>${a.name}</strong>: سيتم حذف بيانات القراءات من السحابة تلقائياً بتاريخ <strong>${a.expDateStr}</strong> (متبقي <strong>${a.daysLeft} يوم</strong>).
+      </span>
+      <button onclick="downloadProjectArchiveFromCard('${a.id}')" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold px-2.5 py-1 rounded text-[11px]">
+        حفظ أرشيف (.tvpro) الآن 💾
+      </button>
+    </div>
+  `).join('');
+  banner.classList.remove('hidden');
 }
 
 function renderProjectsList() {
@@ -1052,7 +1307,7 @@ function renderProjectsList() {
   let titleText = "1. مشاريع العمل الجارية";
   if (activeProjectFilter === 'completed') {
     visible = completedList;
-    titleText = "2. المشاريع المنتهية";
+    titleText = "2. المشاريع المنتهية (تُحفظ 30 يوم احتياطي على السحابة)";
   } else if (activeProjectFilter === 'deleted') {
     visible = deletedList;
     titleText = "3. المحذوفات";
@@ -1075,17 +1330,32 @@ function renderProjectsList() {
   visible.forEach((p) => {
     const realIdx = dashboardProjectsList.findIndex(item => item.id === p.id);
     const st = normalizeProjectStatus(p);
-    const card = document.createElement('div');
-    card.className = "bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between gap-4 hover:shadow-md transition";
+    const meta = companyStudyIndex[p.id];
+    const hasCloudStudy = meta && !meta.archived && meta.sizeBytes > 0;
+    const daysLeft = (st === 'completed' && hasCloudStudy && meta.expiresAt) ? getDaysRemaining(meta.expiresAt) : null;
+
+    let cloudBadgeHtml = '';
+    if (hasCloudStudy) {
+      if (st === 'completed' && daysLeft !== null) {
+        const expDateStr = new Date(meta.expiresAt).toLocaleDateString('ar-EG');
+        cloudBadgeHtml = `<p class="text-[11px] font-bold mt-1.5 ${daysLeft <= 7 ? 'text-red-600' : 'text-amber-700'}">⏳ متبقي ${daysLeft} يوم على السحابة (يحذف في ${expDateStr})</p>`;
+      } else {
+        cloudBadgeHtml = `<p class="text-[11px] font-bold text-emerald-700 mt-1.5">☁ النتائج محفوظة على السحابة (${formatBytes(meta.sizeBytes)})</p>`;
+      }
+    } else if (meta && meta.archived) {
+      cloudBadgeHtml = `<p class="text-[11px] font-bold text-slate-500 mt-1.5">📦 مؤرشف (تم تفريغ السحابة — افتح ملف .tvpro للمراجعة)</p>`;
+    }
 
     let actionButtonsHtml = '';
     if (st === 'working') {
       actionButtonsHtml = `
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 flex-wrap">
           <button onclick="openProjectByIndex(${realIdx})"
-            class="flex-1 bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold py-2 rounded-lg transition">
+            class="flex-1 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-2 px-3 rounded-lg transition">
             فتح واستكمال ←
           </button>
+          ${hasCloudStudy ? `<button onclick="downloadProjectArchiveFromCard('${p.id}')" title="حفظ أرشيف .tvpro على الجهاز"
+            class="bg-amber-100 hover:bg-amber-500 text-amber-900 hover:text-slate-950 font-extrabold px-2.5 py-2 rounded-lg text-xs transition">💾</button>` : ''}
           <button onclick="changeProjectStatus('${p.id}', 'completed')" title="إنهاء المشروع ونقله إلى منتهي"
             class="bg-emerald-100 hover:bg-emerald-600 text-emerald-800 hover:text-white font-extrabold px-3 py-2 rounded-lg text-sm transition">
             ✓
@@ -1098,17 +1368,19 @@ function renderProjectsList() {
       `;
     } else if (st === 'completed') {
       actionButtonsHtml = `
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 flex-wrap">
           <button onclick="openProjectByIndex(${realIdx})"
-            class="flex-1 bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold py-2 rounded-lg transition">
-            عرض المشروع ←
+            class="flex-1 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold py-2 px-3 rounded-lg transition">
+            مراجعة / تعديل ←
           </button>
+          ${hasCloudStudy ? `<button onclick="downloadProjectArchiveFromCard('${p.id}')" title="حفظ أرشيف .tvpro في المكان الذي تختاره"
+            class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold px-3 py-2 rounded-lg text-xs transition">💾 أرشيف</button>` : ''}
           <button onclick="changeProjectStatus('${p.id}', 'working')" title="إعادة إلى العمل"
-            class="bg-blue-100 hover:bg-blue-600 text-blue-800 hover:text-white font-bold px-3 py-2 rounded-lg text-xs transition">
-            إعادة للعمل
+            class="bg-blue-100 hover:bg-blue-600 text-blue-800 hover:text-white font-bold px-2.5 py-2 rounded-lg text-xs transition">
+            للعمل
           </button>
           <button onclick="changeProjectStatus('${p.id}', 'deleted')" title="نقل إلى المحذوفات"
-            class="bg-red-100 hover:bg-red-600 text-red-700 hover:text-white font-extrabold px-3 py-2 rounded-lg text-sm transition">
+            class="bg-red-100 hover:bg-red-600 text-red-700 hover:text-white font-extrabold px-2.5 py-2 rounded-lg text-sm transition">
             🗑
           </button>
         </div>
@@ -1128,6 +1400,8 @@ function renderProjectsList() {
       `;
     }
 
+    const card = document.createElement('div');
+    card.className = "bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between gap-4 hover:shadow-md transition";
     card.innerHTML = `
       <div>
         <div class="flex justify-between items-start gap-2">
@@ -1136,6 +1410,7 @@ function renderProjectsList() {
         </div>
         <p class="text-xs text-slate-500 mt-1">العميل: ${p.client_name || '-'}</p>
         <p class="text-[11px] text-slate-400 mt-1">تاريخ الإنشاء: ${new Date(p.created_at).toLocaleDateString('ar-EG')}</p>
+        ${cloudBadgeHtml}
       </div>
       ${actionButtonsHtml}
     `;
@@ -1151,9 +1426,23 @@ async function changeProjectStatus(projectId, newStatus) {
     currentProject.status = newStatus;
     updateProjectHeaderStatusUI();
   }
+
+  // ضبط عدّاد الـ 30 يوم عند الانتقال لـ منتهي
+  if (newStatus === 'completed' && companyStudyIndex[projectId] && !companyStudyIndex[projectId].archived) {
+    const now = new Date();
+    const exp = new Date(now.getTime() + RETENTION_DAYS * 24 * 3600 * 1000);
+    companyStudyIndex[projectId].completedAt = now.toISOString();
+    companyStudyIndex[projectId].expiresAt = exp.toISOString();
+    await saveStudyIndexToCloud();
+  } else if (newStatus === 'working' && companyStudyIndex[projectId]) {
+    companyStudyIndex[projectId].completedAt = null;
+    companyStudyIndex[projectId].expiresAt = null;
+    await saveStudyIndexToCloud();
+  }
+
+  renderRetentionNotifications();
   renderProjectsList();
 
-  // حفظ في عمود status بجدول projects + حفظ احتياطي في app_settings
   try {
     await sb.from('projects').update({ status: newStatus }).eq('id', projectId);
   } catch (e) {}
@@ -1170,9 +1459,12 @@ async function permanentlyDeleteProject(projectId, projectName) {
   if (!confirm(`تحذير: سيتم حذف مشروع "${projectName}" وبياناته نهائياً ولن يمكن استرجاعه. هل أنت متأكد؟`)) return;
   try {
     await sb.from('project_datasheet').delete().eq('project_id', projectId);
+    await sb.from('app_settings').delete().eq('key', `study_data_${projectId}`);
     const { error } = await sb.from('projects').delete().eq('id', projectId);
     if (error) throw error;
     delete projectStatusFallbackMap[projectId];
+    delete companyStudyIndex[projectId];
+    await saveStudyIndexToCloud();
     await sb.from('app_settings').upsert({
       key: `project_statuses_${currentCompany.id}`,
       value: JSON.stringify(projectStatusFallbackMap),
@@ -1192,9 +1484,12 @@ async function permanentlyDeleteAllTrash() {
   try {
     for (const p of deletedList) {
       await sb.from('project_datasheet').delete().eq('project_id', p.id);
+      await sb.from('app_settings').delete().eq('key', `study_data_${p.id}`);
       await sb.from('projects').delete().eq('id', p.id);
       delete projectStatusFallbackMap[p.id];
+      delete companyStudyIndex[p.id];
     }
+    await saveStudyIndexToCloud();
     await sb.from('app_settings').upsert({
       key: `project_statuses_${currentCompany.id}`,
       value: JSON.stringify(projectStatusFallbackMap),
@@ -1209,9 +1504,11 @@ async function permanentlyDeleteAllTrash() {
 
 function updateProjectHeaderStatusUI() {
   if (!currentProject) return;
+  document.getElementById('projArchiveModeBadge').classList.toggle('hidden', !isLocalArchiveMode);
   const st = normalizeProjectStatus(currentProject);
   const badge = document.getElementById('projStatusBadge');
   const btn = document.getElementById('headerCompleteBtn');
+  btn.classList.toggle('hidden', isLocalArchiveMode);
   if (st === 'completed') {
     badge.textContent = 'منتهي';
     badge.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300";
@@ -1226,14 +1523,29 @@ function updateProjectHeaderStatusUI() {
 }
 
 async function toggleCurrentProjectComplete() {
-  if (!currentProject) return;
+  if (!currentProject || isLocalArchiveMode) return;
   const st = normalizeProjectStatus(currentProject);
+  if (st !== 'completed' && mergedData) {
+    await saveStudyAnalysisToCloud(false);
+  }
   await changeProjectStatus(currentProject.id, st === 'completed' ? 'working' : 'completed');
+  if (normalizeProjectStatus(currentProject) === 'completed') {
+    alert(`تم نقل المشروع إلى "منتهي". ستبقى بيانات الدراسة محفوظة على السحابة لمدة ${RETENTION_DAYS} يوماً احتياطياً، ويمكنك الآن حفظ نسخة أرشيف (.tvpro) في المكان الذي تختاره على جهازك.`);
+  }
 }
 
-// ==================== الاستيراد الذكي للـ Master Sheet ====================
+// ==================== الاستيراد الذكي للـ Master Sheet + الأعمدة المخصصة ====================
 let pendingMasterWorkbook = null;
 let pendingMasterAoa = [];
+let pendingMasterColOptions = [];
+
+async function saveMasterCustomMetaToCloud() {
+  await sb.from('app_settings').upsert({
+    key: `master_custom_cols_${currentCompany.id}`,
+    value: JSON.stringify(masterCustomMeta),
+    updated_at: new Date().toISOString()
+  });
+}
 
 async function handleUploadMasterSheet(e) {
   const file = e.target.files[0];
@@ -1260,6 +1572,7 @@ function closeMasterImportMapper() {
   document.getElementById('masterImportMapperModal').classList.add('hidden');
   pendingMasterWorkbook = null;
   pendingMasterAoa = [];
+  pendingMasterColOptions = [];
 }
 
 function onMasterImportSheetChange() {
@@ -1270,7 +1583,7 @@ function onMasterImportSheetChange() {
   let bestHeaderIdx = 0;
   for (let r = 0; r < Math.min(15, pendingMasterAoa.length); r++) {
     const rowStr = pendingMasterAoa[r].join(' ').toLowerCase();
-    if (/serial|s\/n|\bsn\b|سيريال|device|code|كود|رقم/.test(rowStr)) {
+    if (/serial|s\.?n\.?|\bsn\b|سيريال|device|code|كود|رقم/.test(rowStr)) {
       bestHeaderIdx = r;
       break;
     }
@@ -1292,13 +1605,13 @@ function refreshMasterImportColumns() {
   const dataStartIdx = headerIdx >= 0 ? headerIdx + 1 : 0;
   const maxCols = Math.max(...pendingMasterAoa.slice(0, 20).map(r => r.length), 1);
 
-  const colOptions = [];
+  pendingMasterColOptions = [];
   for (let c = 0; c < maxCols; c++) {
     const letter = colToLetter(c + 1);
-    const headerLabel = headerIdx >= 0 && pendingMasterAoa[headerIdx]?.[c] ? String(pendingMasterAoa[headerIdx][c]).trim() : '';
+    const headerLabel = headerIdx >= 0 && pendingMasterAoa[headerIdx]?.[c] ? String(pendingMasterAoa[headerIdx][c]).trim() : `عمود ${letter}`;
     const sampleVal = pendingMasterAoa[dataStartIdx]?.[c] ? String(pendingMasterAoa[dataStartIdx][c]).trim() : '';
-    const title = `عمود ${letter}${headerLabel ? ` (${headerLabel})` : ''}${sampleVal ? ` — مثال: ${sampleVal}` : ''}`;
-    colOptions.push({ idx: c, letter, headerLabel, sampleVal, title });
+    const title = `عمود ${letter} (${headerLabel})${sampleVal ? ` — مثال: ${sampleVal}` : ''}`;
+    pendingMasterColOptions.push({ idx: c, letter, headerLabel, sampleVal, title });
   }
 
   const serialSel = document.getElementById('impMasterSerialColSel');
@@ -1311,34 +1624,75 @@ function refreshMasterImportColumns() {
   descSel.innerHTML = '<option value="-1">افتراضي (Temperature and Humidity Recorder)</option>';
   idSel.innerHTML = '<option value="-1">افتراضي (RHTemp)</option>';
 
-  colOptions.forEach(o => {
+  pendingMasterColOptions.forEach(o => {
     serialSel.add(new Option(o.title, String(o.idx)));
     nameSel.add(new Option(o.title, String(o.idx)));
     descSel.add(new Option(o.title, String(o.idx)));
     idSel.add(new Option(o.title, String(o.idx)));
   });
 
-  let guessedSerial = colOptions.find(o => /serial|s\/n|\bsn\b|سيريال|logger/i.test(o.headerLabel));
+  let guessedSerial = pendingMasterColOptions.find(o => /serial|s\/n|s\.n\.?|\bsn\b|سيريال|logger/i.test(o.headerLabel));
   if (!guessedSerial) {
-    guessedSerial = colOptions.find(o => {
+    guessedSerial = pendingMasterColOptions.find(o => {
       const vals = pendingMasterAoa.slice(dataStartIdx, dataStartIdx + 10).map(r => String(r[o.idx] || '').trim()).filter(Boolean);
       if (!vals.length) return false;
       const isSeqNumbers = vals.every((v, i) => v === String(i + 1));
       return !isSeqNumbers && vals.some(v => v.length >= 4);
-    }) || colOptions[0];
+    }) || pendingMasterColOptions[0];
   }
   if (guessedSerial) serialSel.value = String(guessedSerial.idx);
 
-  const guessedName = colOptions.find(o => /device\s*name|\bname\b|model|نوع|موديل/i.test(o.headerLabel));
+  const guessedName = pendingMasterColOptions.find(o => /^device$|device\s*name|\bname\b|اسم/i.test(o.headerLabel) && o.idx !== Number(serialSel.value));
   if (guessedName) nameSel.value = String(guessedName.idx);
 
-  const guessedDesc = colOptions.find(o => /desc|وصف/i.test(o.headerLabel));
+  const guessedDesc = pendingMasterColOptions.find(o => /desc|وصف/i.test(o.headerLabel));
   if (guessedDesc) descSel.value = String(guessedDesc.idx);
 
-  const guessedId = colOptions.find(o => /device\s*id|\bid\b/i.test(o.headerLabel) && o.idx !== Number(serialSel.value));
+  const guessedId = pendingMasterColOptions.find(o => /device\s*id|\bid\b/i.test(o.headerLabel) && o.idx !== Number(serialSel.value));
   if (guessedId) idSel.value = String(guessedId.idx);
 
+  renderMasterImportExtraCheckboxes();
   renderMasterImportPreview();
+}
+
+function renderMasterImportExtraCheckboxes() {
+  const used = new Set([
+    parseInt(document.getElementById('impMasterSerialColSel').value),
+    parseInt(document.getElementById('impMasterNameColSel').value),
+    parseInt(document.getElementById('impMasterDescColSel').value),
+    parseInt(document.getElementById('impMasterIdColSel').value)
+  ]);
+
+  const box = document.getElementById('impMasterExtraColsBox');
+  const extras = pendingMasterColOptions.filter(o => !used.has(o.idx));
+  if (!extras.length) {
+    box.innerHTML = `<span class="text-xs text-slate-500">لا توجد أعمدة إضافية غير مختارة.</span>`;
+    return;
+  }
+
+  box.innerHTML = extras.map(o => {
+    const isSeqCol = /^(#|no\.?|م|رقم|تسلسل)$/i.test(o.headerLabel.trim());
+    return `
+      <label class="inline-flex items-center gap-1.5 bg-white border border-indigo-200 px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer hover:bg-indigo-50">
+        <input type="checkbox" class="imp-extra-col-chk" data-col-idx="${o.idx}" data-col-name="${o.headerLabel.replace(/"/g, '&quot;')}" ${isSeqCol ? '' : 'checked'} onchange="renderMasterImportPreview()" />
+        <span>${o.headerLabel}</span>
+      </label>
+    `;
+  }).join('');
+}
+
+function toggleAllMasterExtraCols() {
+  const chks = Array.from(document.querySelectorAll('.imp-extra-col-chk'));
+  const allChecked = chks.every(c => c.checked);
+  chks.forEach(c => c.checked = !allChecked);
+  renderMasterImportPreview();
+}
+
+function getSelectedExtraImportCols() {
+  return Array.from(document.querySelectorAll('.imp-extra-col-chk:checked')).map(el => ({
+    idx: parseInt(el.dataset.colIdx),
+    name: el.dataset.colName
+  }));
 }
 
 function extractMasterRecordsFromMapper() {
@@ -1348,8 +1702,11 @@ function extractMasterRecordsFromMapper() {
   const nameCol = parseInt(document.getElementById('impMasterNameColSel').value);
   const descCol = parseInt(document.getElementById('impMasterDescColSel').value);
   const idCol = parseInt(document.getElementById('impMasterIdColSel').value);
+  const extraCols = getSelectedExtraImportCols();
 
   const map = new Map();
+  const extraValuesBySerial = {};
+
   for (let r = dataStartIdx; r < pendingMasterAoa.length; r++) {
     const row = pendingMasterAoa[r] || [];
     const s = String(row[serialCol] || '').trim();
@@ -1362,13 +1719,30 @@ function extractMasterRecordsFromMapper() {
       device_description: descCol >= 0 && row[descCol] ? String(row[descCol]).trim() : 'Temperature and Humidity Recorder',
       device_id_label: idCol >= 0 && row[idCol] ? String(row[idCol]).trim() : 'RHTemp'
     });
+    if (extraCols.length) {
+      extraValuesBySerial[s] = {};
+      extraCols.forEach(ec => {
+        extraValuesBySerial[s][ec.name] = row[ec.idx] !== undefined ? String(row[ec.idx]).trim() : '';
+      });
+    }
   }
-  return Array.from(map.values());
+  return { records: Array.from(map.values()), extraCols, extraValuesBySerial };
 }
 
 function renderMasterImportPreview() {
-  const records = extractMasterRecordsFromMapper();
-  document.getElementById('impMasterPreviewSummary').textContent = `تم اكتشاف ${records.length} سيريال فريد جاهز للحفظ`;
+  const { records, extraCols, extraValuesBySerial } = extractMasterRecordsFromMapper();
+  document.getElementById('impMasterPreviewSummary').textContent = `تم اكتشاف ${records.length} سيريال فريد + ${extraCols.length} عمود إضافي جاهز للحفظ`;
+
+  document.getElementById('impMasterPreviewHead').innerHTML = `
+    <tr>
+      <th class="p-2">#</th>
+      <th class="p-2 text-blue-800">السيريال الكامل</th>
+      <th class="p-2 text-emerald-700">آخر 4 أرقام</th>
+      <th class="p-2">Device Name</th>
+      ${extraCols.map(ec => `<th class="p-2 text-indigo-800 bg-indigo-50">${ec.name}</th>`).join('')}
+    </tr>
+  `;
+
   const tbody = document.getElementById('impMasterPreviewBody');
   tbody.innerHTML = records.slice(0, 8).map((r, i) => `
     <tr>
@@ -1376,14 +1750,13 @@ function renderMasterImportPreview() {
       <td class="p-2 font-mono font-extrabold text-blue-900">${r.serial_number}</td>
       <td class="p-2 font-mono font-bold text-emerald-700">${r.short_code}</td>
       <td class="p-2">${r.device_name}</td>
-      <td class="p-2 text-slate-500">${r.device_description}</td>
-      <td class="p-2">${r.device_id_label}</td>
+      ${extraCols.map(ec => `<td class="p-2 bg-indigo-50/40">${(extraValuesBySerial[r.serial_number]?.[ec.name]) || '-'}</td>`).join('')}
     </tr>
-  `).join('') || `<tr><td colspan="6" class="p-4 text-center text-red-600 font-bold">لم يتم العثور على سيريالات في العمود المختار</td></tr>`;
+  `).join('') || `<tr><td colspan="${4 + extraCols.length}" class="p-4 text-center text-red-600 font-bold">لم يتم العثور على سيريالات في العمود المختار</td></tr>`;
 }
 
 async function confirmSaveMasterImport() {
-  const records = extractMasterRecordsFromMapper();
+  const { records, extraCols, extraValuesBySerial } = extractMasterRecordsFromMapper();
   if (!records.length) return alert("لا توجد سيريالات صالحة للحفظ.");
 
   const btn = document.getElementById('confirmMasterImportBtn');
@@ -1391,27 +1764,39 @@ async function confirmSaveMasterImport() {
   btn.textContent = "جاري الحفظ...";
 
   try {
-    if (document.getElementById('impMasterReplaceCheck').checked) {
+    const replaceAll = document.getElementById('impMasterReplaceCheck').checked;
+    if (replaceAll) {
       await sb.from('master_devices').delete().eq('company_id', currentCompany.id);
+      masterCustomMeta = { columns: [], values: {} };
     }
     const { error } = await sb.from('master_devices').upsert(records, { onConflict: 'company_id,serial_number' });
     if (error) throw error;
 
+    // دمج الأعمدة والقيم الإضافية
+    extraCols.forEach(ec => {
+      if (!masterCustomMeta.columns.includes(ec.name)) masterCustomMeta.columns.push(ec.name);
+    });
+    Object.entries(extraValuesBySerial).forEach(([serial, obj]) => {
+      masterCustomMeta.values[serial] = { ...(masterCustomMeta.values[serial] || {}), ...obj };
+    });
+    await saveMasterCustomMetaToCloud();
+
     closeMasterImportMapper();
-    alert(`تم حفظ ${records.length} جهاز على سحابة الشركة بنجاح!`);
+    alert(`تم حفظ ${records.length} جهاز مع ${extraCols.length} عمود إضافي على سحابة الشركة بنجاح!`);
     await loadDashboardData();
   } catch (err) {
     alert("حدث خطأ أثناء الحفظ: " + err.message);
   } finally {
     btn.disabled = false;
-    btn.textContent = "اعتماد وحفظ الأجهزة على السحابة";
+    btn.textContent = "اعتماد وحفظ الأجهزة والأعمدة على السحابة";
   }
 }
 
-// ==================== 2.5 عرض وتعديل وتنزيل الشيت المجمع (Master Sheet) ====================
+// ==================== 2.5 إدارة الشيت المجمع + إضافة/تعديل/حذف الأعمدة المخصصة ====================
 function openMasterSheetModal() {
   document.getElementById('masterSearchInput').value = '';
   document.getElementById('masterSheetModal').classList.remove('hidden');
+  renderMasterCustomColsUI();
   renderMasterModalTable();
 }
 
@@ -1419,25 +1804,112 @@ function closeMasterSheetModal() {
   document.getElementById('masterSheetModal').classList.add('hidden');
 }
 
+function renderMasterCustomColsUI() {
+  const cols = masterCustomMeta.columns || [];
+  const bar = document.getElementById('masterCustomColsBar');
+  const chips = document.getElementById('masterCustomColsChips');
+
+  if (cols.length) {
+    bar.classList.remove('hidden');
+    chips.innerHTML = cols.map((c, i) => `
+      <span class="inline-flex items-center gap-1.5 bg-white border border-indigo-300 text-indigo-900 font-bold px-2.5 py-1 rounded-lg">
+        <span>${c}</span>
+        <button onclick="deleteCustomMasterColumn(${i})" title="حذف العمود" class="text-red-500 hover:text-red-700 font-extrabold">✕</button>
+      </span>
+    `).join('');
+  } else {
+    bar.classList.add('hidden');
+  }
+
+  // إعادة بناء حقول الإضافة السريعة
+  const grid = document.getElementById('addMasterDeviceFieldsGrid');
+  grid.innerHTML = `
+    <div>
+      <label class="block text-[11px] font-bold text-slate-600 mb-1">السيريال كامل (Serial Number)*</label>
+      <input id="newDevSerial" type="text" placeholder="مثال: C241576633" class="w-full px-3 py-2 border rounded-lg text-xs font-mono font-bold bg-white" />
+    </div>
+    <div>
+      <label class="block text-[11px] font-bold text-slate-600 mb-1">Device Name</label>
+      <input id="newDevName" type="text" value="TempRetrieverRH" class="w-full px-3 py-2 border rounded-lg text-xs bg-white" />
+    </div>
+    <div>
+      <label class="block text-[11px] font-bold text-slate-600 mb-1">Description</label>
+      <input id="newDevDesc" type="text" value="Temperature and Humidity Recorder" class="w-full px-3 py-2 border rounded-lg text-xs bg-white" />
+    </div>
+    <div>
+      <label class="block text-[11px] font-bold text-slate-600 mb-1">Device ID</label>
+      <input id="newDevIdLabel" type="text" value="RHTemp" class="w-full px-3 py-2 border rounded-lg text-xs bg-white" />
+    </div>
+    ${cols.map((c, i) => `
+      <div>
+        <label class="block text-[11px] font-bold text-indigo-800 mb-1">${c}</label>
+        <input id="newDevCustom_${i}" type="text" placeholder="أدخل ${c}..." class="w-full px-3 py-2 border border-indigo-200 rounded-lg text-xs bg-white" />
+      </div>
+    `).join('')}
+  `;
+}
+
+async function addNewCustomMasterColumn() {
+  const colName = prompt("اكتب اسم العمود الجديد (مثال: Battery Changed أو تاريخ المعايرة أو رقم الشهادة):");
+  if (!colName) return;
+  const clean = colName.trim();
+  if (!clean) return;
+  if (masterCustomMeta.columns.includes(clean)) return alert("هذا العمود موجود بالفعل.");
+
+  masterCustomMeta.columns.push(clean);
+  await saveMasterCustomMetaToCloud();
+  renderMasterCustomColsUI();
+  renderMasterModalTable();
+}
+
+async function deleteCustomMasterColumn(colIdx) {
+  const colName = masterCustomMeta.columns[colIdx];
+  if (!confirm(`هل أنت متأكد من حذف العمود المخصص "${colName}" وبياناته؟`)) return;
+  masterCustomMeta.columns.splice(colIdx, 1);
+  Object.values(masterCustomMeta.values).forEach(obj => { delete obj[colName]; });
+  await saveMasterCustomMetaToCloud();
+  renderMasterCustomColsUI();
+  renderMasterModalTable();
+}
+
 function renderMasterModalTable() {
+  const cols = masterCustomMeta.columns || [];
   const q = (document.getElementById('masterSearchInput').value || '').trim().toLowerCase();
-  const filtered = masterDevices.filter(d =>
-    !q ||
-    (d.serial_number || '').toLowerCase().includes(q) ||
-    (d.short_code || '').toLowerCase().includes(q) ||
-    (d.device_name || '').toLowerCase().includes(q)
-  );
+
+  const filtered = masterDevices.filter(d => {
+    if (!q) return true;
+    const customVals = Object.values(masterCustomMeta.values[d.serial_number] || {}).join(' ').toLowerCase();
+    return (d.serial_number || '').toLowerCase().includes(q) ||
+      (d.short_code || '').toLowerCase().includes(q) ||
+      (d.device_name || '').toLowerCase().includes(q) ||
+      customVals.includes(q);
+  });
 
   document.getElementById('masterModalCount').textContent = `المعروض: ${filtered.length} من إجمالي ${masterDevices.length} جهاز`;
+
+  document.getElementById('masterModalHead').innerHTML = `
+    <tr>
+      <th class="p-2.5 w-10">#</th>
+      <th class="p-2.5">السيريال كامل</th>
+      <th class="p-2.5 w-20">آخر 4</th>
+      <th class="p-2.5">Device Name</th>
+      <th class="p-2.5">Description</th>
+      <th class="p-2.5">Device ID</th>
+      ${cols.map(c => `<th class="p-2.5 bg-indigo-50 text-indigo-900">${c}</th>`).join('')}
+      <th class="p-2.5 text-center w-28">تحكم</th>
+    </tr>
+  `;
+
   const tbody = document.getElementById('masterModalBody');
   tbody.innerHTML = '';
 
   if (!filtered.length) {
-    tbody.innerHTML = `<tr><td colspan="7" class="p-8 text-center text-slate-400 font-bold">لا توجد أجهزة مسجلة.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="${7 + cols.length}" class="p-8 text-center text-slate-400 font-bold">لا توجد أجهزة مسجلة.</td></tr>`;
     return;
   }
 
   filtered.forEach((d, idx) => {
+    const cVals = masterCustomMeta.values[d.serial_number] || {};
     const tr = document.createElement('tr');
     tr.className = "hover:bg-slate-50";
     tr.innerHTML = `
@@ -1447,8 +1919,9 @@ function renderMasterModalTable() {
       <td class="p-2.5">${d.device_name || '-'}</td>
       <td class="p-2.5 text-slate-600">${d.device_description || '-'}</td>
       <td class="p-2.5">${d.device_id_label || '-'}</td>
-      <td class="p-2.5 text-center space-x-1 space-x-reverse">
-        <button onclick="editMasterDevice('${d.id}')" class="bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold px-2 py-1 rounded">تعديل</button>
+      ${cols.map(c => `<td class="p-2.5 bg-indigo-50/30 font-semibold">${cVals[c] || '-'}</td>`).join('')}
+      <td class="p-2.5 text-center space-x-1 space-x-reverse whitespace-nowrap">
+        <button onclick="openEditMasterDeviceModal('${d.id}')" class="bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold px-2 py-1 rounded">تعديل</button>
         <button onclick="deleteMasterDevice('${d.id}', '${String(d.serial_number).replace(/'/g, "\\'")}')" class="bg-red-50 hover:bg-red-100 text-red-700 font-bold px-2 py-1 rounded">حذف</button>
       </td>
     `;
@@ -1476,39 +1949,93 @@ async function addSingleMasterDevice() {
   const { error } = await sb.from('master_devices').upsert(record, { onConflict: 'company_id,serial_number' });
   if (error) return alert("حدث خطأ أثناء الإضافة: " + error.message);
 
+  const cols = masterCustomMeta.columns || [];
+  if (cols.length) {
+    const obj = {};
+    cols.forEach((c, i) => {
+      const el = document.getElementById(`newDevCustom_${i}`);
+      obj[c] = el ? el.value.trim() : '';
+      if (el) el.value = '';
+    });
+    masterCustomMeta.values[serial] = obj;
+    await saveMasterCustomMetaToCloud();
+  }
+
   document.getElementById('newDevSerial').value = '';
   await loadDashboardData();
+  renderMasterCustomColsUI();
   renderMasterModalTable();
   alert(`تمت إضافة الجهاز (${serial}) للـ Master Sheet بنجاح!`);
 }
 
-async function editMasterDevice(deviceId) {
+let editingMasterDeviceId = null;
+let editingMasterOldSerial = null;
+
+function openEditMasterDeviceModal(deviceId) {
   const dev = masterDevices.find(d => d.id === deviceId);
   if (!dev) return;
+  editingMasterDeviceId = deviceId;
+  editingMasterOldSerial = dev.serial_number;
 
-  const newSerial = prompt("تعديل السيريال كامل:", dev.serial_number);
-  if (newSerial === null) return;
-  const cleanSerial = newSerial.trim();
+  const cols = masterCustomMeta.columns || [];
+  const cVals = masterCustomMeta.values[dev.serial_number] || {};
+  const box = document.getElementById('editMasterDeviceFields');
+  box.innerHTML = `
+    <div>
+      <label class="block text-xs font-bold text-slate-600 mb-1">السيريال كامل*</label>
+      <input id="editDevSerial" type="text" value="${dev.serial_number}" class="w-full px-3 py-2 border rounded-lg text-xs font-mono font-bold" />
+    </div>
+    <div>
+      <label class="block text-xs font-bold text-slate-600 mb-1">Device Name</label>
+      <input id="editDevName" type="text" value="${dev.device_name || ''}" class="w-full px-3 py-2 border rounded-lg text-xs" />
+    </div>
+    <div>
+      <label class="block text-xs font-bold text-slate-600 mb-1">Description</label>
+      <input id="editDevDesc" type="text" value="${dev.device_description || ''}" class="w-full px-3 py-2 border rounded-lg text-xs" />
+    </div>
+    <div>
+      <label class="block text-xs font-bold text-slate-600 mb-1">Device ID</label>
+      <input id="editDevIdLabel" type="text" value="${dev.device_id_label || ''}" class="w-full px-3 py-2 border rounded-lg text-xs" />
+    </div>
+    ${cols.map((c, i) => `
+      <div>
+        <label class="block text-xs font-bold text-indigo-800 mb-1">${c}</label>
+        <input id="editDevCustom_${i}" type="text" value="${String(cVals[c] || '').replace(/"/g, '&quot;')}" class="w-full px-3 py-2 border border-indigo-200 rounded-lg text-xs" />
+      </div>
+    `).join('')}
+  `;
+  document.getElementById('editMasterDeviceModal').classList.remove('hidden');
+}
+
+async function saveEditedMasterDevice() {
+  const cleanSerial = document.getElementById('editDevSerial').value.trim();
   if (!cleanSerial) return alert("السيريال لا يمكن أن يكون فارغاً.");
-
-  const newName = prompt("تعديل Device Name:", dev.device_name || 'TempRetrieverRH');
-  if (newName === null) return;
-
-  const newDesc = prompt("تعديل Description:", dev.device_description || 'Temperature and Humidity Recorder');
-  if (newDesc === null) return;
-
-  const newIdLabel = prompt("تعديل Device ID:", dev.device_id_label || 'RHTemp');
-  if (newIdLabel === null) return;
 
   const { error } = await sb.from('master_devices').update({
     serial_number: cleanSerial,
     short_code: cleanSerial.length >= 4 ? cleanSerial.slice(-4) : cleanSerial,
-    device_name: newName.trim() || 'TempRetrieverRH',
-    device_description: newDesc.trim() || 'Temperature and Humidity Recorder',
-    device_id_label: newIdLabel.trim() || 'RHTemp'
-  }).eq('id', deviceId);
+    device_name: document.getElementById('editDevName').value.trim() || 'TempRetrieverRH',
+    device_description: document.getElementById('editDevDesc').value.trim() || 'Temperature and Humidity Recorder',
+    device_id_label: document.getElementById('editDevIdLabel').value.trim() || 'RHTemp'
+  }).eq('id', editingMasterDeviceId);
 
   if (error) return alert("خطأ أثناء التعديل: " + error.message);
+
+  const cols = masterCustomMeta.columns || [];
+  if (cols.length) {
+    if (editingMasterOldSerial && editingMasterOldSerial !== cleanSerial) {
+      delete masterCustomMeta.values[editingMasterOldSerial];
+    }
+    const obj = {};
+    cols.forEach((c, i) => {
+      const el = document.getElementById(`editDevCustom_${i}`);
+      obj[c] = el ? el.value.trim() : '';
+    });
+    masterCustomMeta.values[cleanSerial] = obj;
+    await saveMasterCustomMetaToCloud();
+  }
+
+  document.getElementById('editMasterDeviceModal').classList.add('hidden');
   await loadDashboardData();
   renderMasterModalTable();
 }
@@ -1517,6 +2044,10 @@ async function deleteMasterDevice(deviceId, serial) {
   if (!confirm(`هل أنت متأكد من حذف الجهاز (${serial}) من الشيت المجمع؟`)) return;
   const { error } = await sb.from('master_devices').delete().eq('id', deviceId);
   if (error) return alert("خطأ أثناء الحذف: " + error.message);
+  if (masterCustomMeta.values[serial]) {
+    delete masterCustomMeta.values[serial];
+    await saveMasterCustomMetaToCloud();
+  }
   await loadDashboardData();
   renderMasterModalTable();
 }
@@ -1526,6 +2057,8 @@ async function clearAllMasterDevices() {
   if (!confirm(`تحذير: سيتم مسح كل الأجهزة المسجلة (${masterDevices.length} جهاز) لهذه الشركة. هل تريد المتابعة؟`)) return;
   const { error } = await sb.from('master_devices').delete().eq('company_id', currentCompany.id);
   if (error) return alert("خطأ أثناء المسح: " + error.message);
+  masterCustomMeta.values = {};
+  await saveMasterCustomMetaToCloud();
   await loadDashboardData();
   renderMasterModalTable();
   alert("تم مسح كل الأجهزة بنجاح.");
@@ -1533,14 +2066,20 @@ async function clearAllMasterDevices() {
 
 function downloadMasterSheetExcel() {
   if (!masterDevices.length) return alert("لا توجد أجهزة مسجلة في الـ Master Sheet حالياً.");
-  const exportRows = masterDevices.map((d, i) => ({
-    "#": i + 1,
-    "Serial Number": d.serial_number,
-    "Short Code (Last 4)": d.short_code || '',
-    "Device Name": d.device_name || '',
-    "Device Description": d.device_description || '',
-    "Device ID": d.device_id_label || ''
-  }));
+  const cols = masterCustomMeta.columns || [];
+  const exportRows = masterDevices.map((d, i) => {
+    const row = {
+      "#": i + 1,
+      "Serial Number": d.serial_number,
+      "Short Code (Last 4)": d.short_code || '',
+      "Device Name": d.device_name || '',
+      "Device Description": d.device_description || '',
+      "Device ID": d.device_id_label || ''
+    };
+    const cVals = masterCustomMeta.values[d.serial_number] || {};
+    cols.forEach(c => { row[c] = cVals[c] || ''; });
+    return row;
+  });
   const ws = XLSX.utils.json_to_sheet(exportRows);
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, "Master_Devices");
@@ -1572,27 +2111,78 @@ async function createNewProject() {
   await loadDashboardData();
 }
 
-// ==================== 3. العمل داخل المشروع (الداتا شيت) ====================
-function openProjectByIndex(idx) {
-  openProject(dashboardProjectsList[idx]);
+// ==================== 3. فتح المشروع + استرجاع البيانات السحابية + أداة التاريخ والوقت بالثانية ====================
+function setDistPickersFromString(str) {
+  let dateVal = '', timeVal = '';
+  if (str && typeof str === 'string') {
+    const m = str.trim().match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+    if (m) {
+      dateVal = `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+      if (m[4]) timeVal = `${m[4].padStart(2,'0')}:${m[5]}:${(m[6] || '00').padStart(2,'0')}`;
+    }
+  }
+  document.getElementById('distEndDateInput').value = dateVal;
+  document.getElementById('distEndTimePicker').value = timeVal;
+  document.getElementById('anDistDateInput').value = dateVal;
+  document.getElementById('anDistTimeInput').value = timeVal;
 }
 
-async function openProject(project) {
+function getDistDateTimeString() {
+  const d = document.getElementById('distEndDateInput').value;
+  const t = document.getElementById('distEndTimePicker').value;
+  if (!d) return '';
+  const timeNormalized = t ? (t.length === 5 ? `${t}:00` : t) : '00:00:00';
+  return `${d.replace(/-/g, '/')} ${timeNormalized}`;
+}
+
+function syncDistDateTime(source) {
+  if (source === 'datasheet') {
+    document.getElementById('anDistDateInput').value = document.getElementById('distEndDateInput').value;
+    document.getElementById('anDistTimeInput').value = document.getElementById('distEndTimePicker').value;
+  } else {
+    document.getElementById('distEndDateInput').value = document.getElementById('anDistDateInput').value;
+    document.getElementById('distEndTimePicker').value = document.getElementById('anDistTimeInput').value;
+  }
+}
+
+function openProjectByIndex(idx) {
+  openProject(dashboardProjectsList[idx], false, null);
+}
+
+async function openProject(project, localArchiveMode = false, archivePayload = null) {
   currentProject = project;
+  isLocalArchiveMode = localArchiveMode;
   rawUploadedWorkbooks = [];
   uploadedFilesMap = {};
   unmatchedFiles = [];
   mergedData = null;
+  currentStats = null;
 
   document.getElementById('dashboardView').classList.add('hidden');
   document.getElementById('projectView').classList.remove('hidden');
   document.getElementById('projTitleHeader').textContent = project.project_name;
   document.getElementById('projMetaHeader').textContent = `العميل: ${project.client_name || '-'} | ${project.study_type} (${project.duration_days} يوم)`;
-  document.getElementById('distEndTimeInput').value = project.distribution_end_time || '';
-  document.getElementById('includeTestsCheck').checked = project.study_type.includes('مخزن');
+  setDistPickersFromString(project.distribution_end_time || '');
+  document.getElementById('includeTestsCheck').checked = (project.study_type || '').includes('مخزن');
   document.getElementById('loggerAutoDetectBanner').classList.add('hidden');
   document.getElementById('editLoggerMappingBtn').classList.add('hidden');
+  document.getElementById('startDetectStatusMsg').classList.add('hidden');
+  document.getElementById('saveDatasheetBtn').classList.toggle('hidden', isLocalArchiveMode);
+  document.getElementById('saveCloudStudyBtn').classList.toggle('hidden', isLocalArchiveMode);
   updateProjectHeaderStatusUI();
+
+  const cloudBanner = document.getElementById('projectCloudStateBanner');
+  cloudBanner.classList.add('hidden');
+
+  if (isLocalArchiveMode && archivePayload) {
+    datasheetRows = archivePayload.datasheetRows || [];
+    renderDatasheetTable();
+    hydrateSavedStudyPayload(archivePayload);
+    cloudBanner.className = "p-3.5 rounded-xl border bg-amber-50 border-amber-300 text-amber-950 text-xs font-bold flex flex-wrap items-center justify-between gap-2";
+    cloudBanner.innerHTML = `<span>📦 تم فتح هذا المشروع من ملف الأرشيف المحلي (.tvpro) — يمكنك المراجعة والتعديل وتصدير الإكسيل أو حفظ نسخة أرشيف محدثة مباشرة.</span>`;
+    cloudBanner.classList.remove('hidden');
+    return;
+  }
 
   const { data } = await sb.from('project_datasheet').select('*').eq('project_id', project.id).order('point_order', { ascending: true });
   datasheetRows = (data || []).map(r => ({
@@ -1601,12 +2191,67 @@ async function openProject(project) {
     level: r.level || '-',
     serial_number: r.serial_number
   }));
-
   renderDatasheetTable();
+
+  // محاولة استرجاع نتائج التحليل المحفوظة على السحابة للمراجعة والتعديل المباشر
+  try {
+    const { data: savedRow } = await sb.from('app_settings').select('value').eq('key', `study_data_${project.id}`).maybeSingle();
+    if (savedRow && savedRow.value) {
+      const payload = await decompressBase64ToJson(savedRow.value);
+      if (payload && payload.mergedData) {
+        hydrateSavedStudyPayload(payload);
+        const meta = companyStudyIndex[project.id];
+        const daysLeft = (normalizeProjectStatus(project) === 'completed' && meta?.expiresAt) ? getDaysRemaining(meta.expiresAt) : null;
+        cloudBanner.className = "p-3.5 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-900 text-xs font-bold flex flex-wrap items-center justify-between gap-2";
+        cloudBanner.innerHTML = `
+          <span>☁ تم تحميل نتائج الدراسة المحفوظة من السحابة تلقائياً للمراجعة والتعديل المباشر.${daysLeft !== null ? ` (متبقي ${daysLeft} يوم قبل الحذف التلقائي)` : ''}</span>
+          <button onclick="exportCurrentProjectAsTvpro()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold px-3 py-1 rounded-lg">حفظ أرشيف (.tvpro) 💾</button>
+        `;
+        cloudBanner.classList.remove('hidden');
+        return;
+      }
+    } else if (companyStudyIndex[project.id]?.archived) {
+      cloudBanner.className = "p-3.5 rounded-xl border bg-slate-200 border-slate-300 text-slate-800 text-xs font-bold flex flex-wrap items-center justify-between gap-2";
+      cloudBanner.innerHTML = `<span>📦 تم تفريغ بيانات القراءات من السحابة بعد مرور ${RETENTION_DAYS} يوماً — لفتح التقرير والتعديل عليه، استخدم زرار "فتح أرشيف (.tvpro)" من الصفحة الرئيسية.</span>`;
+      cloudBanner.classList.remove('hidden');
+    }
+  } catch (e) {}
+
   switchTab('datasheet');
 }
 
+function hydrateSavedStudyPayload(payload) {
+  mergedData = payload.mergedData;
+  const s = payload.settings || {};
+  if (s.distEnd) setDistPickersFromString(s.distEnd);
+  if (s.startMode) {
+    document.getElementById('startDetectModeSel').value = s.startMode;
+    onStartDetectModeChange();
+  }
+  if (s.deltaThreshold) document.getElementById('smartDeltaInput').value = s.deltaThreshold;
+  if (s.bufferMins) document.getElementById('fixedBufferMinsSel').value = String(s.bufferMins);
+  if (typeof s.includeTests === 'boolean') document.getElementById('includeTestsCheck').checked = s.includeTests;
+
+  populateStartEndSelects();
+  if (typeof s.startIdx === 'number' && s.startIdx < mergedData.timestamps.length) {
+    document.getElementById('startRowSelect').value = String(s.startIdx);
+  }
+  if (typeof s.endIdx === 'number' && s.endIdx < mergedData.timestamps.length) {
+    document.getElementById('endRowSelect').value = String(s.endIdx);
+  }
+  recalculateStats(s.hotSerial, s.coldSerial);
+
+  ['datasheet', 'upload', 'analysis'].forEach(t => {
+    document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== 'analysis');
+    const btn = document.getElementById(`tabBtn-${t}`);
+    btn.className = t === 'analysis'
+      ? 'px-4 py-2 rounded-lg text-sm font-bold bg-blue-600'
+      : 'px-4 py-2 rounded-lg text-sm font-bold bg-slate-700 hover:bg-slate-600';
+  });
+}
+
 function backToDashboard() {
+  isLocalArchiveMode = false;
   document.getElementById('projectView').classList.add('hidden');
   document.getElementById('dashboardView').classList.remove('hidden');
   loadDashboardData();
@@ -1614,12 +2259,14 @@ function backToDashboard() {
 
 function switchTab(tabName) {
   if (tabName === 'analysis') {
-    const activeRows = datasheetRows.filter(r => r.serial_number && uploadedFilesMap[r.serial_number]);
-    if (!activeRows.length) {
-      alert("من فضلك ارفع وطابق ملفات الإكسيل أولاً في التبويب رقم 2.");
-      tabName = 'upload';
-    } else if (!mergedData) {
-      return processAndGoToAnalysis();
+    if (!mergedData) {
+      const activeRows = datasheetRows.filter(r => r.serial_number && uploadedFilesMap[r.serial_number]);
+      if (!activeRows.length) {
+        alert("من فضلك ارفع وطابق ملفات الإكسيل أولاً في التبويب رقم 2.");
+        tabName = 'upload';
+      } else {
+        return processAndGoToAnalysis();
+      }
     }
   }
 
@@ -1751,10 +2398,12 @@ function resolveSerialInput(idx, moveNext) {
 }
 
 async function saveDatasheetToCloud() {
+  if (isLocalArchiveMode) return;
   const validRows = datasheetRows.filter(r => r.serial_number.trim() !== '');
   if (!validRows.length) return alert("أدخل سيريال واحد على الأقل قبل الحفظ.");
 
-  const distTime = document.getElementById('distEndTimeInput').value.trim();
+  const distTime = getDistDateTimeString();
+  currentProject.distribution_end_time = distTime;
   await sb.from('projects').update({ distribution_end_time: distTime }).eq('id', currentProject.id);
   await sb.from('project_datasheet').delete().eq('project_id', currentProject.id);
 
@@ -1771,7 +2420,7 @@ async function saveDatasheetToCloud() {
   alert(`تم حفظ ${payload.length} جهاز في الداتا شيت على السحابة بنجاح!`);
 }
 
-// ==================== 4. القارئ الذكي الشامل + تعدد القوالب في نفس الدراسة ====================
+// ==================== 4. القارئ الذكي الشامل + تعدد القوالب ====================
 function parseNumericCell(val) {
   if (val === null || val === undefined || val === '') return NaN;
   if (typeof val === 'number') return val;
@@ -1845,12 +2494,10 @@ function extractLoggerSeriesWithProfile(aoa, profile) {
 }
 
 function autoDetectLoggerLayout(wb, savedProfilesList = []) {
-  // 1. اختبار كل القوالب المحفوظة للشركة لاختيار أنسب قالب يتطابق مع بنية هذا الملف تحديداً
   for (const prof of savedProfilesList) {
     if (!prof) continue;
     const sName = wb.SheetNames.includes(prof.sheetName) ? prof.sheetName : wb.SheetNames[0];
     const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sName], { header: 1, raw: true, defval: '' });
-    // تحقق أن صف العناوين متطابق إن وجد
     if (prof.headerSignature && prof.headerIdx >= 0 && aoa[prof.headerIdx]) {
       const sig = aoa[prof.headerIdx].map(c => String(c || '').trim().toLowerCase()).join('|');
       if (sig === prof.headerSignature) {
@@ -1864,9 +2511,7 @@ function autoDetectLoggerLayout(wb, savedProfilesList = []) {
     const sName = wb.SheetNames.includes(prof.sheetName) ? prof.sheetName : wb.SheetNames[0];
     const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sName], { header: 1, raw: true, defval: '' });
     const test = extractLoggerSeriesWithProfile(aoa, { ...prof, sheetName: sName });
-    if (test.timestamps.length >= 5) {
-      return { ...prof, sheetName: sName };
-    }
+    if (test.timestamps.length >= 5) return { ...prof, sheetName: sName };
   }
 
   let bestCandidate = null;
@@ -1876,7 +2521,6 @@ function autoDetectLoggerLayout(wb, savedProfilesList = []) {
     const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sName], { header: 1, raw: true, defval: '' });
     if (!aoa || aoa.length < 3) continue;
 
-    // 2. البحث الذكي عن صف العناوين (يدعم التاريخ والوقت معاً أو منفصلين في أي عمودين)
     for (let r = 0; r < Math.min(60, aoa.length); r++) {
       const row = (aoa[r] || []).map(c => String(c || '').trim().toLowerCase());
       const dateIdx = row.findIndex(c => /date|تاريخ|timestamp/.test(c));
@@ -1886,7 +2530,7 @@ function autoDetectLoggerLayout(wb, savedProfilesList = []) {
       const tempIdx = row.findIndex((c, idx) => idx !== dateIdx && idx !== pureTimeIdx && (/temp|°c|درجة|حرارة|\bt\b/.test(c) && !/time|date|humid|rh|dew|point|limit|alarm/.test(c)));
       if ((combinedIdx !== -1 || pureTimeIdx !== -1) && tempIdx !== -1) {
         const effectiveDateCol = dateIdx !== -1 ? dateIdx : -1;
-        const effectiveTimeCol = dateIdx !== -1 ? pureTimeIdx : pureTimeIdx;
+        const effectiveTimeCol = pureTimeIdx;
         const rhIdx = row.findIndex((c, idx) => idx !== dateIdx && idx !== pureTimeIdx && idx !== tempIdx && /humid|%rh|\brh\b|رطوبة/.test(c));
         const profile = { sheetName: sName, headerIdx: r, dateCol: effectiveDateCol, timeCol: effectiveTimeCol, tempCol: tempIdx, rhCol: rhIdx };
         const extracted = extractLoggerSeriesWithProfile(aoa, profile);
@@ -1898,7 +2542,6 @@ function autoDetectLoggerLayout(wb, savedProfilesList = []) {
       }
     }
 
-    // 3. خطة بديلة: اكتشاف أعمدة التاريخ / الوقت / الحرارة من شكل القيم مباشرة
     if (!bestCandidate || bestScore < 20) {
       for (let r = 0; r < Math.min(60, aoa.length - 3); r++) {
         const sampleRows = aoa.slice(r, r + 5);
@@ -1982,9 +2625,7 @@ function parseAllWorkbooksSmart(forceAllProfile = null) {
   const usedProfilesSummary = new Set();
 
   rawUploadedWorkbooks.forEach((item, wbIdx) => {
-    if (forceAllProfile) {
-      item.customProfile = forceAllProfile;
-    }
+    if (forceAllProfile) item.customProfile = forceAllProfile;
     const profileToUse = item.customProfile || autoDetectLoggerLayout(item.wb, companySavedLoggerProfiles);
     if (wbIdx === 0) lastDetectedLoggerProfile = profileToUse;
 
@@ -2020,7 +2661,7 @@ function parseAllWorkbooksSmart(forceAllProfile = null) {
   renderMatchingUI();
 }
 
-// ==================== 4.5 مودال ضبط أعمدة ملفات اللوجرز (يدعم منفصل + مدمج + قوالب متعددة) ====================
+// ==================== 4.5 مودال ضبط أعمدة اللوجرز ====================
 let modalTargetWbIndex = 0;
 
 function openLoggerMapperModal(specificWbIdx = null) {
@@ -2161,7 +2802,6 @@ async function applyLoggerMappingToTarget(applyToAllFiles) {
     if (!confirm("لم تختر عمود التاريخ ولا عمود الوقت — سيتم ترقيم القراءات تلقائياً (Sample #1, #2...). هل تريد المتابعة؟")) return;
   }
 
-  // إضافة القالب إلى قائمة قوالب الشركة المحفوظة (بدون تكرار)
   const keyStr = `${profile.sheetName}|${profile.headerIdx}|${profile.dateCol}|${profile.timeCol}|${profile.tempCol}|${profile.rhCol}`;
   companySavedLoggerProfiles = companySavedLoggerProfiles.filter(p =>
     `${p.sheetName}|${p.headerIdx}|${p.dateCol}|${p.timeCol}|${p.tempCol}|${p.rhCol}` !== keyStr
@@ -2179,7 +2819,6 @@ async function applyLoggerMappingToTarget(applyToAllFiles) {
   if (applyToAllFiles) {
     parseAllWorkbooksSmart(profile);
   } else {
-    // تطبيق القالب على الملف المحدد وعلى كل الملفات المشابهة له في البنية فقط
     rawUploadedWorkbooks[modalTargetWbIndex].customProfile = profile;
     parseAllWorkbooksSmart(null);
   }
@@ -2257,12 +2896,63 @@ function assignUnmatched(idx) {
   renderMatchingUI();
 }
 
-// ==================== 5. الدمج + الحسابات + ضمان ظهور اختبارات المخزن ====================
+// ==================== 5. محرك توحيد التواريخ + الاستقرار الذكي لكل اللوجرز + الحسابات ====================
+function detectDayFirstFormat(timestamps) {
+  let dmyVotes = 0, mdyVotes = 0;
+  for (let i = 0; i < Math.min(timestamps.length, 200); i++) {
+    const m = String(timestamps[i]).trim().match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{2,4})/);
+    if (!m) continue;
+    const a = parseInt(m[1]), b = parseInt(m[2]);
+    if (a > 12) dmyVotes++;
+    if (b > 12) mdyVotes++;
+  }
+  if (mdyVotes > dmyVotes) return false;
+  return true; // الافتراضي في مصر DD/MM/YYYY
+}
+
+function parseTimestampToMs(tsStr, dayFirst = true) {
+  if (!tsStr) return NaN;
+  const s = String(tsStr).trim();
+
+  // YYYY/MM/DD HH:MM:SS (or with -)
+  let m = s.match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?)?/i);
+  if (m) {
+    let y = parseInt(m[1]), mo = parseInt(m[2]) - 1, d = parseInt(m[3]);
+    let hh = m[4] ? parseInt(m[4]) : 0, mm = m[5] ? parseInt(m[5]) : 0, ss = m[6] ? parseInt(m[6]) : 0;
+    if (m[7]) {
+      const ap = m[7].toUpperCase();
+      if (ap === 'PM' && hh < 12) hh += 12;
+      if (ap === 'AM' && hh === 12) hh = 0;
+    }
+    return new Date(y, mo, d, hh, mm, ss).getTime();
+  }
+
+  // DD/MM/YYYY or MM/DD/YYYY
+  m = s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{2,4})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?)?/i);
+  if (m) {
+    let a = parseInt(m[1]), b = parseInt(m[2]), y = parseInt(m[3]);
+    if (y < 100) y += 2000;
+    let d = dayFirst ? a : b;
+    let mo = (dayFirst ? b : a) - 1;
+    let hh = m[4] ? parseInt(m[4]) : 0, mm = m[5] ? parseInt(m[5]) : 0, ss = m[6] ? parseInt(m[6]) : 0;
+    if (m[7]) {
+      const ap = m[7].toUpperCase();
+      if (ap === 'PM' && hh < 12) hh += 12;
+      if (ap === 'AM' && hh === 12) hh = 0;
+    }
+    return new Date(y, mo, d, hh, mm, ss).getTime();
+  }
+
+  const fallback = new Date(s.replace(/\//g, '-')).getTime();
+  return fallback;
+}
+
 function inferStepMilliseconds(timestamps) {
   if (timestamps.length < 2) return 15 * 60 * 1000;
-  const d1 = new Date(timestamps[0].replace(/\//g, '-'));
-  const d2 = new Date(timestamps[1].replace(/\//g, '-'));
-  const diff = d2.getTime() - d1.getTime();
+  const dayFirst = detectDayFirstFormat(timestamps);
+  const t1 = parseTimestampToMs(timestamps[0], dayFirst);
+  const t2 = parseTimestampToMs(timestamps[1], dayFirst);
+  const diff = t2 - t1;
   return (!isNaN(diff) && diff > 0 && diff <= 24 * 3600 * 1000) ? diff : 15 * 60 * 1000;
 }
 
@@ -2270,13 +2960,139 @@ function formatDateObj(d) {
   return `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
 }
 
-function processAndGoToAnalysis() {
+function onStartDetectModeChange() {
+  const mode = document.getElementById('startDetectModeSel').value;
+  document.getElementById('smartDeltaWrap').classList.toggle('hidden', mode !== 'smart');
+  document.getElementById('fixedBufferWrap').classList.toggle('hidden', mode !== 'fixed');
+}
+
+function showStartDetectBanner(type, htmlMsg) {
+  const el = document.getElementById('startDetectStatusMsg');
+  el.classList.remove('hidden');
+  if (type === 'warn') {
+    el.className = "text-xs font-bold px-3 py-2 rounded-lg border bg-amber-50 border-amber-300 text-amber-900";
+  } else if (type === 'ok') {
+    el.className = "text-xs font-bold px-3 py-2 rounded-lg border bg-emerald-50 border-emerald-300 text-emerald-900";
+  } else {
+    el.className = "text-xs font-bold px-3 py-2 rounded-lg border bg-blue-50 border-blue-200 text-blue-900";
+  }
+  el.innerHTML = htmlMsg;
+}
+
+function applySmartStartDetection(userTriggered = false) {
+  if (!mergedData || !mergedData.timestamps.length) return;
+  const tsArr = mergedData.timestamps;
+  const dayFirst = detectDayFirstFormat(tsArr);
+  const tsMsArr = tsArr.map(t => parseTimestampToMs(t, dayFirst));
+
+  const distStr = getDistDateTimeString();
+  let distIdx = 0;
+
+  if (distStr) {
+    const distMs = parseTimestampToMs(distStr, false); // YYYY/MM/DD HH:MM:SS
+    const firstValidMs = tsMsArr.find(v => !isNaN(v));
+    const lastValidMs = [...tsMsArr].reverse().find(v => !isNaN(v));
+
+    if (!isNaN(distMs) && !isNaN(firstValidMs) && !isNaN(lastValidMs)) {
+      if (distMs < firstValidMs || distMs > lastValidMs) {
+        showStartDetectBanner('warn',
+          `⚠️ تنبيه: وقت انتهاء التوزيع المدخل (${distStr}) خارج نطاق تواريخ ملفات الداتا لوجر (من <strong>${tsArr[0]}</strong> إلى <strong>${tsArr[tsArr.length - 1]}</strong>). برجاء مراجعة التاريخ والوقت.`);
+        if (userTriggered) return;
+      } else {
+        const foundIdx = tsMsArr.findIndex(v => !isNaN(v) && v >= distMs);
+        distIdx = foundIdx !== -1 ? foundIdx : 0;
+      }
+    }
+  } else {
+    distIdx = 0;
+  }
+
+  const mode = document.getElementById('startDetectModeSel').value;
+  let chosenStartIdx = distIdx;
+
+  if (mode === 'fixed') {
+    const bufferMins = parseInt(document.getElementById('fixedBufferMinsSel').value) || 30;
+    const baseMs = tsMsArr[distIdx];
+    if (!isNaN(baseMs)) {
+      const targetMs = baseMs + bufferMins * 60 * 1000;
+      const idxAfterBuf = tsMsArr.findIndex((v, i) => i >= distIdx && !isNaN(v) && v >= targetMs);
+      chosenStartIdx = idxAfterBuf !== -1 ? idxAfterBuf : Math.min(distIdx + 2, tsArr.length - 2);
+    } else {
+      chosenStartIdx = Math.min(distIdx + 2, tsArr.length - 2);
+    }
+    showStartDetectBanner('ok',
+      `✓ تم تحديد البداية بعد فترة استقرار ثابتة (${bufferMins} دقيقة) ${distStr ? `من وقت انتهاء التوزيع (${distStr})` : ''} ← صف البداية المقترح: <strong>#${chosenStartIdx + 1} (${tsArr[chosenStartIdx]})</strong>.`);
+  } else {
+    // الاستقرار الحراري الذكي: فحص كل اللوجرز معاً بحيث كل لوجر يتغير عن قراءته السابقة بـ <= deltaThreshold لقراءتين متتاليتين
+    const threshold = parseFloat(document.getElementById('smartDeltaInput').value) || 0.3;
+    const loggers = mergedData.loggers;
+    let foundStableIdx = -1;
+    let bestFallbackIdx = Math.min(distIdx + 1, tsArr.length - 2);
+    let bestFallbackMaxDelta = Infinity;
+
+    const maxDeltaAt = (idx) => {
+      let maxD = 0;
+      for (const lg of loggers) {
+        const cur = lg.temps[idx];
+        const prev = lg.temps[idx - 1];
+        if (cur === null || prev === null || isNaN(cur) || isNaN(prev)) continue;
+        const d = Math.abs(cur - prev);
+        if (d > maxD) maxD = d;
+      }
+      return maxD;
+    };
+
+    const searchStart = Math.max(1, distIdx + 1);
+    for (let i = searchStart; i < tsArr.length - 2; i++) {
+      const d1 = maxDeltaAt(i);
+      const d2 = maxDeltaAt(i + 1);
+      const pairMax = Math.max(d1, d2);
+      if (pairMax < bestFallbackMaxDelta) {
+        bestFallbackMaxDelta = pairMax;
+        bestFallbackIdx = i;
+      }
+      if (d1 <= threshold && d2 <= threshold) {
+        foundStableIdx = i;
+        break;
+      }
+    }
+
+    if (foundStableIdx !== -1) {
+      chosenStartIdx = foundStableIdx;
+      showStartDetectBanner('ok',
+        `✓ استقرت جميع الداتا لوجرز (${loggers.length} جهاز) بتغير ≤ ${threshold}°C لقراءتين متتاليتين ${distStr ? `بعد انتهاء التوزيع (${distStr})` : ''} ← تم تحديد صف البداية: <strong>#${chosenStartIdx + 1} (${tsArr[chosenStartIdx]})</strong>.`);
+    } else {
+      chosenStartIdx = bestFallbackIdx;
+      showStartDetectBanner('warn',
+        `⚠️ لم يتحقق شرط التغير ≤ ${threshold}°C لكل الأجهزة معاً (أقل تذبذب مشترك كان ${bestFallbackMaxDelta.toFixed(2)}°C) — تم اقتراح أقرب نقطة استقرار: <strong>#${chosenStartIdx + 1} (${tsArr[chosenStartIdx]})</strong>، ويمكنك تعديلها يدوياً.`);
+    }
+  }
+
+  chosenStartIdx = Math.max(0, Math.min(chosenStartIdx, tsArr.length - 2));
+  document.getElementById('startRowSelect').value = String(chosenStartIdx);
+  onStartRowChanged();
+}
+
+function populateStartEndSelects() {
+  const startSel = document.getElementById('startRowSelect');
+  const endSel = document.getElementById('endRowSelect');
+  startSel.innerHTML = '';
+  endSel.innerHTML = '';
+
+  mergedData.timestamps.forEach((ts, i) => {
+    const optText = `#${i + 1} — ${ts}`;
+    startSel.add(new Option(optText, i));
+    endSel.add(new Option(optText, i));
+  });
+}
+
+async function processAndGoToAnalysis() {
   const activeRows = datasheetRows.filter(r => r.serial_number && uploadedFilesMap[r.serial_number]);
   if (!activeRows.length) return alert("لا توجد ملفات مطابقة.");
 
   const emptyFiles = activeRows.filter(r => !uploadedFilesMap[r.serial_number].timestamps.length);
   if (emptyFiles.length) {
-    alert(`تنبيه: لم يتمكن البرنامج من قراءة صفوف البيانات في ${emptyFiles.length} ملف (مثال: ${uploadedFilesMap[emptyFiles[0].serial_number].fileName}).\nسيتم فتح شاشة تحديد الأعمدة لاختيار عمود الوقت والحرارة.`);
+    alert(`تنبيه: لم يتمكن البرنامج من قراءة صفوف البيانات في ${emptyFiles.length} ملف (مثال: ${uploadedFilesMap[emptyFiles[0].serial_number].fileName}).\nسيتم فتح شاشة تحديد الأعمدة.`);
     openLoggerMapperModal(uploadedFilesMap[emptyFiles[0].serial_number].wbIdx);
     return;
   }
@@ -2303,26 +3119,8 @@ function processAndGoToAnalysis() {
   });
 
   mergedData = { timestamps: baseTimestamps, loggers, hasRH };
-
-  const startSel = document.getElementById('startRowSelect');
-  const endSel = document.getElementById('endRowSelect');
-  startSel.innerHTML = '';
-  endSel.innerHTML = '';
-
-  baseTimestamps.forEach((ts, i) => {
-    const optText = `#${i + 1} — ${ts}`;
-    startSel.add(new Option(optText, i));
-    endSel.add(new Option(optText, i));
-  });
-
-  let defaultStart = Math.min(4, baseTimestamps.length - 2);
-  const distTime = document.getElementById('distEndTimeInput').value.trim();
-  if (distTime) {
-    const found = baseTimestamps.findIndex(t => t >= distTime);
-    if (found !== -1 && found < baseTimestamps.length - 1) defaultStart = found;
-  }
-  startSel.value = defaultStart;
-  onStartRowChanged();
+  populateStartEndSelects();
+  applySmartStartDetection(false);
 
   ['datasheet', 'upload', 'analysis'].forEach(t => {
     document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== 'analysis');
@@ -2331,11 +3129,17 @@ function processAndGoToAnalysis() {
       ? 'px-4 py-2 rounded-lg text-sm font-bold bg-blue-600'
       : 'px-4 py-2 rounded-lg text-sm font-bold bg-slate-700 hover:bg-slate-600';
   });
+
+  // حفظ نسخة مضغوطة تلقائياً على السحابة للمراجعة
+  if (!isLocalArchiveMode) {
+    saveStudyAnalysisToCloud(false);
+  }
 }
 
 function onStartRowChanged() {
   const startIdx = parseInt(document.getElementById('startRowSelect').value) || 0;
-  const intervalsPerDay = 96;
+  const stepMs = inferStepMilliseconds(mergedData.timestamps);
+  const intervalsPerDay = Math.max(1, Math.round((24 * 3600 * 1000) / stepMs));
   const targetEnd = Math.min(startIdx + (currentProject.duration_days * intervalsPerDay), mergedData.timestamps.length - 1);
   document.getElementById('endRowSelect').value = Math.max(targetEnd, startIdx + 1);
   recalculateStats();
@@ -2348,7 +3152,6 @@ function calcStdev(arr) {
   return Math.sqrt(variance);
 }
 
-// تجهيز مصفوفة الصفوف للتصدير والمعاينة بحيث تظهر اختبارات المخزن (Door open / Power cut off) دائماً حتى لو نهاية الدراسة هي آخر صف في الملف
 function buildExportSeries() {
   const startIdx = parseInt(document.getElementById('startRowSelect').value) || 0;
   const endIdx = parseInt(document.getElementById('endRowSelect').value) || 0;
@@ -2368,18 +3171,17 @@ function buildExportSeries() {
     });
   }
 
-  // إذا كان صف النهاية في آخر الملف أو لم يتبقَّ 5 صفوف بعده، نولّد الصفوف التكميلية للاختبارات تلقائياً
   if (includeTests && desiredLastIdx > existingLimit) {
     const stepMs = inferStepMilliseconds(mergedData.timestamps);
-    const lastTsStr = timestamps[timestamps.length - 1];
-    const parsedLast = new Date(lastTsStr.replace(/\//g, '-'));
-    const validDate = !isNaN(parsedLast.getTime());
+    const dayFirst = detectDayFirstFormat(mergedData.timestamps);
+    const lastMs = parseTimestampToMs(timestamps[timestamps.length - 1], dayFirst);
+    const validDate = !isNaN(lastMs);
 
     for (let i = existingLimit + 1; i <= desiredLastIdx; i++) {
       const extraStep = i - existingLimit;
       const newTs = validDate
-        ? formatDateObj(new Date(parsedLast.getTime() + extraStep * stepMs))
-        : `${lastTsStr} (+${extraStep})`;
+        ? formatDateObj(new Date(lastMs + extraStep * stepMs))
+        : `${timestamps[timestamps.length - 1]} (+${extraStep})`;
       timestamps.push(newTs);
       mergedData.loggers.forEach((lg, idx) => {
         loggerTemps[idx].push(null);
@@ -2399,7 +3201,7 @@ function buildExportSeries() {
   return { startIdx, endIdx, trimEndIdx: timestamps.length - 1, includeTests, timestamps, loggerTemps, loggerRhs, testLabels };
 }
 
-function recalculateStats() {
+function recalculateStats(preferredHotSerial = null, preferredColdSerial = null) {
   const startIdx = parseInt(document.getElementById('startRowSelect').value) || 0;
   const endIdx = parseInt(document.getElementById('endRowSelect').value) || 0;
   if (endIdx <= startIdx) return;
@@ -2446,6 +3248,9 @@ function recalculateStats() {
   const coldSel = document.getElementById('coldSpotSelect');
   hotSel.innerHTML = sortedHot.map((l, i) => `<option value="${l.serial}">${i < 3 ? '★ ' : ''}${l.dl_code} (${l.level}) — ${l.serial} [Mean: ${l.tMean.toFixed(1)}°C]</option>`).join('');
   coldSel.innerHTML = sortedCold.map((l, i) => `<option value="${l.serial}">${i < 3 ? '★ ' : ''}${l.dl_code} (${l.level}) — ${l.serial} [Mean: ${l.tMean.toFixed(1)}°C]</option>`).join('');
+
+  if (preferredHotSerial && sortedHot.some(l => l.serial === preferredHotSerial)) hotSel.value = preferredHotSerial;
+  if (preferredColdSerial && sortedCold.some(l => l.serial === preferredColdSerial)) coldSel.value = preferredColdSerial;
 
   const updateSpotDetails = () => {
     const h = loggerStats.find(l => l.serial === hotSel.value);
@@ -2505,7 +3310,7 @@ function renderPreviewTable() {
     }
     const isYellow = (i === startIdx || i === endIdx);
     const label = i === startIdx ? 'بداية الدورة (أصفر)' : i === endIdx ? 'نهاية الدورة (أصفر)' : (testLabels[i] || '');
-    const rowClass = isYellow ? 'yellow-row' : testLabels[i] ? 'test-row font-bold' : '';
+    const rowClass = isYellow ? 'yellow-row' : testLabels[i] ? 'test-row' : '';
     html += `
       <tr class="${rowClass}">
         <td class="p-1.5">${i + 1}</td>
@@ -2522,7 +3327,150 @@ function renderPreviewTable() {
   document.getElementById('previewBody').innerHTML = html;
 }
 
-// ==================== 6. تصدير الشيت المجمع ====================
+// ==================== 5.5 الحفظ السحابي المضغوط + الأرشيف المحلي (.tvpro) ====================
+function buildCurrentStudyPayload() {
+  return {
+    version: 2,
+    exportedAt: new Date().toISOString(),
+    project: {
+      id: currentProject.id,
+      project_name: currentProject.project_name,
+      client_name: currentProject.client_name,
+      study_type: currentProject.study_type,
+      duration_days: currentProject.duration_days,
+      distribution_end_time: getDistDateTimeString(),
+      created_at: currentProject.created_at
+    },
+    datasheetRows,
+    mergedData,
+    settings: {
+      distEnd: getDistDateTimeString(),
+      startMode: document.getElementById('startDetectModeSel').value,
+      deltaThreshold: parseFloat(document.getElementById('smartDeltaInput').value) || 0.3,
+      bufferMins: parseInt(document.getElementById('fixedBufferMinsSel').value) || 30,
+      startIdx: parseInt(document.getElementById('startRowSelect').value) || 0,
+      endIdx: parseInt(document.getElementById('endRowSelect').value) || 0,
+      includeTests: document.getElementById('includeTestsCheck').checked,
+      hotSerial: document.getElementById('hotSpotSelect').value,
+      coldSerial: document.getElementById('coldSpotSelect').value
+    }
+  };
+}
+
+async function saveStudyAnalysisToCloud(showAlert = true) {
+  if (!mergedData || !currentProject || isLocalArchiveMode) return;
+  try {
+    const payload = buildCurrentStudyPayload();
+    const encoded = await compressJsonToBase64(payload);
+    const sizeBytes = encoded.length;
+
+    const { error } = await sb.from('app_settings').upsert({
+      key: `study_data_${currentProject.id}`,
+      value: encoded,
+      updated_at: new Date().toISOString()
+    });
+    if (error) throw error;
+
+    const existingMeta = companyStudyIndex[currentProject.id] || {};
+    const st = normalizeProjectStatus(currentProject);
+    const now = new Date();
+    const completedAt = st === 'completed' ? (existingMeta.completedAt || now.toISOString()) : null;
+    const expiresAt = completedAt ? new Date(new Date(completedAt).getTime() + RETENTION_DAYS * 24 * 3600 * 1000).toISOString() : null;
+
+    companyStudyIndex[currentProject.id] = {
+      savedAt: now.toISOString(),
+      completedAt,
+      expiresAt,
+      sizeBytes,
+      archived: false
+    };
+    await saveStudyIndexToCloud();
+
+    // تحديث وقت التوزيع في جدول المشاريع
+    const distTime = getDistDateTimeString();
+    await sb.from('projects').update({ distribution_end_time: distTime }).eq('id', currentProject.id);
+
+    if (showAlert) {
+      alert(`تم حفظ نتائج الدراسة مضغوطة على السحابة بنجاح (${formatBytes(sizeBytes)}) — جاهزة للمراجعة والتعديل من أي جهاز!`);
+    }
+  } catch (err) {
+    if (showAlert) alert("تعذر الحفظ على السحابة: " + err.message);
+  }
+}
+
+async function saveBlobWithLocationPicker(blob, suggestedName) {
+  // يفتح نافذة "حفظ باسم" لاختيار المكان في متصفحات Chrome / Edge الحديثة
+  if (typeof window.showSaveFilePicker === 'function') {
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName,
+        types: [{
+          description: 'Thermal Validation Pro Archive',
+          accept: { 'application/octet-stream': ['.tvpro'] }
+        }]
+      });
+      const writable = await handle.createWritable();
+      await writable.write(blob);
+      await writable.close();
+      return true;
+    } catch (e) {
+      if (e.name === 'AbortError') return false;
+    }
+  }
+  // خطة بديلة للمتصفحات الأخرى
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = suggestedName;
+  a.click();
+  URL.revokeObjectURL(url);
+  return true;
+}
+
+async function exportCurrentProjectAsTvpro() {
+  if (!mergedData || !currentProject) return alert("لا توجد بيانات تحليل لحفظها كأرشيف.");
+  const payload = buildCurrentStudyPayload();
+  const encoded = await compressJsonToBase64(payload);
+  const blob = new Blob([encoded], { type: 'application/octet-stream' });
+  const safeName = `${currentProject.project_name.replace(/[\\/:*?"<>|]/g, '_')}.tvpro`;
+  const saved = await saveBlobWithLocationPicker(blob, safeName);
+  if (saved) alert(`تم حفظ ملف الأرشيف (${safeName}) بنجاح!`);
+}
+
+async function downloadProjectArchiveFromCard(projectId) {
+  try {
+    const proj = dashboardProjectsList.find(p => p.id === projectId);
+    const { data: savedRow } = await sb.from('app_settings').select('value').eq('key', `study_data_${projectId}`).maybeSingle();
+    if (!savedRow || !savedRow.value) {
+      return alert("لا توجد بيانات تحليل محفوظة لهذا المشروع على السحابة.");
+    }
+    const blob = new Blob([savedRow.value], { type: 'application/octet-stream' });
+    const safeName = `${(proj?.project_name || 'Study').replace(/[\\/:*?"<>|]/g, '_')}.tvpro`;
+    const saved = await saveBlobWithLocationPicker(blob, safeName);
+    if (saved) alert(`تم حفظ ملف الأرشيف (${safeName}) في المكان الذي اخترته بنجاح!`);
+  } catch (err) {
+    alert("حدث خطأ أثناء تنزيل الأرشيف: " + err.message);
+  }
+}
+
+async function handleOpenTvproArchive(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const payload = await decompressBase64ToJson(text.trim());
+    if (!payload || !payload.project || !payload.mergedData) {
+      throw new Error("ملف الأرشيف غير صالح أو تالف.");
+    }
+    openProject(payload.project, true, payload);
+  } catch (err) {
+    alert("تعذر فتح ملف الأرشيف: " + err.message);
+  } finally {
+    e.target.value = '';
+  }
+}
+
+// ==================== 6. تصدير الشيت المجمع (تلوين الصف بالكامل للبداية/النهاية والاختبارات) ====================
 function colToLetter(col) {
   let letter = '';
   while (col > 0) {
@@ -2611,17 +3559,23 @@ async function exportMasterExcel() {
       }
     });
 
+    // تلوين صف البداية والنهاية بالكامل باللون الأصفر
     if (i === startIdx || i === endIdx) {
-      rowObj.getCell(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFFF00' } };
-      rowObj.getCell(2).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFFF00' } };
-      rowObj.getCell(2).font = { name: 'Calibri', size: 11, bold: true };
+      for (let c = 1; c <= noteCol; c++) {
+        const cell = rowObj.getCell(c);
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFFF00' } };
+        if (c <= 2) cell.font = { name: 'Calibri', size: 11, bold: true };
+      }
     }
 
+    // تلوين صفوف اختبارات المخزن بالكامل باللون اللبني المميز
     if (testLabels[i]) {
-      const nc = rowObj.getCell(noteCol);
-      nc.value = testLabels[i];
-      nc.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF1E3A8A' } };
-      nc.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFDBEAFE' } };
+      rowObj.getCell(noteCol).value = testLabels[i];
+      for (let c = 1; c <= noteCol; c++) {
+        const cell = rowObj.getCell(c);
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFBAE6FD' } };
+        cell.font = { name: 'Calibri', size: 11, bold: (c <= 2 || c === noteCol), color: { argb: 'FF0C4A6E' } };
+      }
     }
   }
 
