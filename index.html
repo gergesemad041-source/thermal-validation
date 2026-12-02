@@ -3036,7 +3036,7 @@ function applySmartStartDetection(userTriggered = false) {
         const cur = lg.temps[idx];
         const prev = lg.temps[idx - 1];
         if (cur === null || prev === null || isNaN(cur) || isNaN(prev)) continue;
-        const d = Math.abs(cur - prev);
+       const d = Math.round(Math.abs(cur - prev) * 10000) / 10000;
         if (d > maxD) maxD = d;
       }
       return maxD;
