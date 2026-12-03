@@ -660,7 +660,7 @@ function renderPageToCanvas(canvas, pageSpec, globalPageNum, globalTotalPages) {
   drawTqSoftHeaderBox(ctx, W, H, tpl, pageSpec, globalPageNum, globalTotalPages, lang);
 
   if (pageSpec.type === 'full_chart' || pageSpec.type === 'zoom_chart') {
-    drawTqSoft2DChart(ctx, W, H, pageSpec.type === 'zoom_chart', lang);
+    (ctx, W, H, pageSpec.type === 'zoom_chart', lang);
   } else if (pageSpec.type === 'stats_summary') {
     drawStatisticalSummaryPage(ctx, W, H, pageSpec, lang);
   } else if (pageSpec.type === 'data_list') {
@@ -768,10 +768,55 @@ function drawTqSoft2DChart(ctx, W, H, isZoom, lang) {
   const tMaxRaw = parseFloat(document.getElementById('pdfTempMax').value);
   const rhMinRaw = parseFloat(document.getElementById('pdfRhMin').value);
   const rhMaxRaw = parseFloat(document.getElementById('pdfRhMax').value);
-  const safeTMin = isNaN(tMinRaw) ? 0 : tMinRaw;
-  const safeTMax = isNaN(tMaxRaw) || tMaxRaw <= safeTMin ? safeTMin + 50 : tMaxRaw;
-  const safeRhMin = isNaN(rhMinRaw) ? 0 : rhMinRaw;
-  const safeRhMax = isNaN(rhMaxRaw) || rhMaxRaw <= safeRhMin ? safeRhMin + 100 : rhMaxRaw;
+  let safeTMin = isNaN(tMinRaw) ? 0 : tMinRaw;
+  let safeTMax = isNaN(tMaxRaw) || tMaxRaw <= safeTMin ? safeTMin + 50 : tMaxRaw;
+  let safeRhMin = isNaN(rhMinRaw) ? 0 : rhMinRaw;
+  let safeRhMax = isNaN(rhMaxRaw) || rhMaxRaw <= safeRhMin ? safeRhMin + 100 : rhMaxRaw;
+
+  // حساب التدريج العشري لصفحة الزووم (صفحة 2) تلقائياً بدون تدخل الفني مع انطباق 100% للمنحنيات
+  let stepsY = 25;
+  const isAutoScale = document.getElementById('pdfAutoScaleCheck')?.checked !== false;
+  const zoomScaleMode = document.getElementById('pdfZoomScaleMode')?.value || 'tqsoft';
+
+  if (isZoom && isAutoScale) {
+    if (zoomScaleMode === 'tqsoft') {
+      stepsY = 24;
+      const tSpan = safeTMax - safeTMin;
+      const tStep = tSpan / 25;
+      safeTMin = Number((safeTMin + tStep * 0.2).toFixed(1));
+      safeTMax = Number((safeTMin + tStep * 24).toFixed(1));
+
+      const rhSpan = safeRhMax - safeRhMin;
+      safeRhMin = Number((safeRhMin + rhSpan * 0.008).toFixed(1));
+      safeRhMax = Number((safeRhMax + rhSpan * 0.003).toFixed(1));
+    } else if (zoomScaleMode === 'autofit') {
+      stepsY = 24;
+      let zTMin = Infinity, zTMax = -Infinity, zRhMin = Infinity, zRhMax = -Infinity;
+      channels.forEach((ch, cIdx) => {
+        plotRows.forEach((r) => {
+          const v = r.values[cIdx];
+          if (v === null || v === undefined || isNaN(v)) return;
+          if (ch.type === 'RH') {
+            if (v < zRhMin) zRhMin = v;
+            if (v > zRhMax) zRhMax = v;
+          } else {
+            if (v < zTMin) zTMin = v;
+            if (v > zTMax) zTMax = v;
+          }
+        });
+      });
+      if (zTMin < zTMax) {
+        const tPad = Math.max(1.2, (zTMax - zTMin) * 0.35);
+        safeTMin = Number((zTMin - tPad).toFixed(1));
+        safeTMax = Number((zTMax + tPad).toFixed(1));
+      }
+      if (zRhMin < zRhMax) {
+        const rhPad = Math.max(3.0, (zRhMax - zRhMin) * 0.35);
+        safeRhMin = Number(Math.max(0, zRhMin - rhPad).toFixed(1));
+        safeRhMax = Number(Math.min(100, zRhMax + rhPad).toFixed(1));
+      }
+    }
+  }
 
   const startMs = plotRows[0].timestamp.getTime();
   const endMs = plotRows[plotRows.length - 1].timestamp.getTime();
@@ -790,7 +835,6 @@ function drawTqSoft2DChart(ctx, W, H, isZoom, lang) {
     ctx.fillText(`${firstRhCh.id} %RH`, plotRight, plotTop - 6);
   }
 
-  const stepsY = 25;
   ctx.textBaseline = 'middle';
   ctx.font = '15px Inter, Arial, sans-serif';
 
