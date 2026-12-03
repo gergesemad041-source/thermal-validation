@@ -511,16 +511,15 @@ async function resetCompanyTemplate() {
   handleOpenPdfStudioClick();
 }
 
-// ==================== تخطيط الصفحات الديناميكي (بدون قص أو تداخل) ====================
+// ==================== تخطيط الصفحات الديناميكي المطابق لـ TQSoft ====================
 function getDataListRowMetrics(channelsCount) {
   const colsPerSubRow = 19;
   const subRowCount = Math.max(1, Math.ceil(channelsCount / colsPerSubRow));
-  const subLineH = subRowCount <= 2 ? 23 : 19;
-  const dataRowH = subRowCount * subLineH + 6; // ارتفاع صف القراءة الواحد
-  const eventRowH = 28;                        // ارتفاع صف الحدث (Cycle Started / Door Open...)
-  const dateRowH = 26;                         // ارتفاع صف تغير التاريخ
-  const headerRowsH = (subRowCount * 22 + 8) + (subRowCount * 20 + 8);
-  return { colsPerSubRow, subRowCount, subLineH, dataRowH, eventRowH, dateRowH, headerRowsH };
+  const subRowH = subRowCount <= 2 ? 28 : 22; // 28px عند دقة 2x = 14pt مطابق لـ TQSoft
+  const dataRowH = subRowCount * subRowH;
+  const eventRowH = 28;
+  const headerRowsH = (subRowCount * subRowH) * 2; // صفوف أسماء القنوات + صفوف الوحدات
+  return { colsPerSubRow, subRowCount, subRowH, dataRowH, eventRowH, headerRowsH };
 }
 
 function buildPdfPagePlan() {
@@ -552,9 +551,9 @@ function buildPdfPagePlan() {
     }
   }
 
-  // تقسيم صفحات Data List بحساب الارتفاع الفعلي بالملي (مطابق لـ TQSoft)
+  // تقسيم الصفحات بدقة TQSoft (15 قراءة في الصفحة العادية و 12 في الأولى مع التوقيعات)
   const metrics = getDataListRowMetrics(channels.length);
-  const maxPageY = 1178; // أسفل الصفحة عند 1224
+  const maxPageY = 1140;
   const dataListChunks = [];
   let cursor = 0;
   let dlPageIdx = 0;
@@ -566,18 +565,14 @@ function buildPdfPagePlan() {
     let curY = headerBottomY + sigBlockH + 14 + metrics.headerRowsH;
 
     const chunk = [];
-    let lastDate = rows[cursor]?.dateStr || '';
-
     while (cursor < rows.length) {
       const r = rows[cursor];
       let neededH = metrics.dataRowH;
-      if (chunk.length > 0 && r.dateStr && r.dateStr !== lastDate) neededH += metrics.dateRowH;
       if (r.eventLabel) neededH += metrics.eventRowH;
 
       if (chunk.length > 0 && (curY + neededH > maxPageY)) break;
 
       chunk.push(r);
-      if (r.dateStr) lastDate = r.dateStr;
       curY += neededH;
       cursor++;
     }
@@ -658,7 +653,6 @@ function renderPageToCanvas(canvas, pageSpec, globalPageNum, globalTotalPages) {
   const lang = document.getElementById('pdfLangSelect').value;
 
   ctx.save();
-  // إجبار اتجاه الرسم LTR منعاً لانعكاس النصوص الإنجليزية بسبب dir="rtl" في الصفحة
   ctx.direction = 'ltr';
   ctx.fillStyle = '#FFFFFF';
   ctx.fillRect(0, 0, W, H);
@@ -686,7 +680,6 @@ function drawTqSoftHeaderBox(ctx, W, H, tpl, pageSpec, globalPageNum, globalTota
   const boxY = 34;
   const boxH = isCompactHeader ? 88 : 130;
 
-  // البرواز المستطيل الأسود المطابق لتقرير TQSoft
   ctx.strokeStyle = '#000000';
   ctx.lineWidth = 1.6;
   ctx.strokeRect(boxX, boxY, boxW, boxH);
@@ -696,39 +689,30 @@ function drawTqSoftHeaderBox(ctx, W, H, tpl, pageSpec, globalPageNum, globalTota
   ctx.textBaseline = 'top';
   ctx.textAlign = 'left';
 
-  // Warehouse
   if (pos.warehouse?.visible) {
     ctx.font = 'bold 20px Inter, Cairo, Arial, sans-serif';
     ctx.fillText(pdfStudioState.meta.warehouse, boxX + pos.warehouse.x * boxW, boxY + pos.warehouse.y * boxH);
   }
 
-  // Cycle No.
   if (pos.cycleNo?.visible) {
     ctx.font = 'bold 17px Inter, Cairo, Arial, sans-serif';
-    const label = lang === 'ar'
-      ? `Cycle No.  ${pdfStudioState.meta.cycleNo}`
-      : `Cycle No.   ${pdfStudioState.meta.cycleNo}`;
-    ctx.fillText(label, boxX + pos.cycleNo.x * boxW, boxY + pos.cycleNo.y * boxH);
+    ctx.fillText(`Cycle No.   ${pdfStudioState.meta.cycleNo}`, boxX + pos.cycleNo.x * boxW, boxY + pos.cycleNo.y * boxH);
   }
 
-  // Serial No. (يظهر على الرسومات وأول صفحة Data List)
   if (!isCompactHeader && pos.serialNo?.visible) {
     ctx.font = 'bold 17px Inter, Cairo, Arial, sans-serif';
     ctx.fillText(`Serial No.   ${pdfStudioState.meta.serialNo}`, boxX + pos.serialNo.x * boxW, boxY + pos.serialNo.y * boxH);
   }
 
-  // Lab Name (EESS)
   if (pos.labName?.visible && tpl.labName) {
     ctx.font = 'bold 21px Inter, Cairo, Arial, sans-serif';
     ctx.fillText(tpl.labName, boxX + pos.labName.x * boxW, boxY + pos.labName.y * boxH);
   }
 
-  // Logo Image
   if (pos.logo?.visible && tpl._logoImg) {
     ctx.drawImage(tpl._logoImg, boxX + pos.logo.x * boxW, boxY + pos.logo.y * boxH, 96, 46);
   }
 
-  // Page Number (يظهر على صفحات Data List وملخص الإحصائيات)
   if (pos.pageNum?.visible && (isDataList || pageSpec.type === 'stats_summary')) {
     ctx.font = 'bold 18px Inter, Arial, sans-serif';
     const pTxt = isDataList
@@ -737,13 +721,11 @@ function drawTqSoftHeaderBox(ctx, W, H, tpl, pageSpec, globalPageNum, globalTota
     ctx.fillText(pTxt, boxX + pos.pageNum.x * boxW, boxY + pos.pageNum.y * boxH);
   }
 
-  // Study Start Date
   if (pos.studyDate?.visible) {
     ctx.font = 'bold 18px Inter, Arial, sans-serif';
     ctx.fillText(pdfStudioState.meta.startDateStr, boxX + pos.studyDate.x * boxW, boxY + pos.studyDate.y * boxH);
   }
 
-  // File Path / Footer (داخل الهيدر في الصفحة الأولى والرسومات، أو حسب موضع السحب)
   if (!isCompactHeader && pos.footer?.visible && tpl.footerText) {
     ctx.font = '15px Inter, Cairo, Arial, sans-serif';
     ctx.fillStyle = '#0f172a';
@@ -770,15 +752,14 @@ function drawTqSoft2DChart(ctx, W, H, isZoom, lang) {
   }
 
   const plotLeft = 128;
-  const plotRight = W - 96; // مساحة كافية يمين الرسم لتدريج %RH ونصوص الاختبارات
+  const plotRight = W - 96;
   const plotTop = 198;
 
-  // صندوق Legend بمسافة آمنة تماماً أسفل التواريخ المائلة
   const legendCols = channels.length <= 30 ? 5 : channels.length <= 60 ? 8 : 11;
   const legendRowsCount = Math.ceil(channels.length / legendCols);
   const legendRowH = channels.length <= 40 ? 21 : channels.length <= 80 ? 16 : 13;
   const legendBoxH = Math.max(92, Math.min(200, legendRowsCount * legendRowH + 12));
-  const xTickGap = 96; // مسافة كافية تماماً بين أسفل الرسم وعنوان Trace Identification
+  const xTickGap = 96;
   const plotBottom = H - legendBoxH - xTickGap - 34;
   const plotW = plotRight - plotLeft;
   const plotH = plotBottom - plotTop;
@@ -797,7 +778,6 @@ function drawTqSoft2DChart(ctx, W, H, isZoom, lang) {
   const totalSpanMs = Math.max(1000, endMs - startMs);
   const msToX = (ms) => plotLeft + ((ms - startMs) / totalSpanMs) * plotW;
 
-  // عناوين المحاور العليا
   ctx.fillStyle = '#000000';
   ctx.font = 'bold 17px Inter, Cairo, Arial, sans-serif';
   ctx.textBaseline = 'bottom';
@@ -810,7 +790,6 @@ function drawTqSoft2DChart(ctx, W, H, isZoom, lang) {
     ctx.fillText(`${firstRhCh.id} %RH`, plotRight, plotTop - 6);
   }
 
-  // 25 تقسيمة أفقية مطابقة لـ TQSoft
   const stepsY = 25;
   ctx.textBaseline = 'middle';
   ctx.font = '15px Inter, Arial, sans-serif';
@@ -838,10 +817,8 @@ function drawTqSoft2DChart(ctx, W, H, isZoom, lang) {
     }
   }
 
-  // المحور الزمني X: خطوط رأسية على بدايات الأيام الحقيقية (00:00) في الكامل، أو كل 20 دقيقة في الزووم
   const xTicks = [];
   if (!isZoom && totalSpanMs >= 36 * 3600 * 1000) {
-    // كل 12 ساعة، وتكتب التسمية عند منتصف الليل 00:00 (مطابق لـ TQSoft Page 1)
     const firstDate = new Date(startMs);
     const firstMid = new Date(firstDate.getFullYear(), firstDate.getMonth(), firstDate.getDate(), 0, 0, 0).getTime();
     for (let t = firstMid; t <= endMs + 12 * 3600 * 1000; t += 12 * 3600 * 1000) {
@@ -854,7 +831,6 @@ function drawTqSoft2DChart(ctx, W, H, isZoom, lang) {
       xTicks.push({ ms: t, label: lbl, major: isMidnight });
     }
   } else {
-    // زووم أو دراسة قصيرة: خطوط كل 20 دقيقة (أو 15/30 حسب المدة)
     const stepMins = totalSpanMs <= 4 * 3600 * 1000 ? 15 : totalSpanMs <= 8 * 3600 * 1000 ? 20 : 30;
     const stepMsGrid = stepMins * 60 * 1000;
     const firstTick = Math.ceil(startMs / stepMsGrid) * stepMsGrid;
@@ -865,7 +841,6 @@ function drawTqSoft2DChart(ctx, W, H, isZoom, lang) {
     }
   }
 
-  // رسم الخطوط الرأسية والتواريخ المائلة بمسافة مريحة تحت الرسم
   xTicks.forEach(tk => {
     const x = msToX(tk.ms);
     ctx.strokeStyle = tk.major ? '#9ca3af' : '#d1d5db';
@@ -888,19 +863,16 @@ function drawTqSoft2DChart(ctx, W, H, isZoom, lang) {
     }
   });
 
-  // حدود البرواز اليسار واليمين للرسم
   ctx.strokeStyle = '#000000';
   ctx.lineWidth = 1.5;
   ctx.strokeRect(plotLeft, plotTop, plotW, plotH);
 
-  // عنوان Time أسفل اليمين
   ctx.fillStyle = '#000000';
   ctx.font = 'bold 17px Inter, Cairo, Arial, sans-serif';
   ctx.textBaseline = 'top';
   ctx.textAlign = 'right';
   ctx.fillText(lang === 'ar' ? 'الزمن (Time)' : 'Time', plotRight, plotBottom + 66);
 
-  // خطوط حدود القبول الاختيارية
   if (document.getElementById('pdfShowLimitsCheck').checked) {
     const limLow = parseFloat(document.getElementById('pdfLimitLow').value);
     const limHigh = parseFloat(document.getElementById('pdfLimitHigh').value);
@@ -925,7 +897,6 @@ function drawTqSoft2DChart(ctx, W, H, isZoom, lang) {
     ctx.restore();
   }
 
-  // رسم منحنيات القنوات بخط رفيع وحاد مطابق لـ TQSoft
   ctx.save();
   ctx.beginPath();
   ctx.rect(plotLeft, plotTop, plotW, plotH);
@@ -950,7 +921,6 @@ function drawTqSoft2DChart(ctx, W, H, isZoom, lang) {
     ctx.stroke();
   });
 
-  // الخطوط الرأسية المتقطعة للأحداث داخل منطقة الرسم
   const studyDays = String(currentProject?.duration_days || 7).padStart(2, '0');
   const eventDrawQueue = [];
   plotRows.forEach((r) => {
@@ -972,16 +942,14 @@ function drawTqSoft2DChart(ctx, W, H, isZoom, lang) {
     eventDrawQueue.push({ x, text: `${r.eventLabel} ${timeFormatted}`, isEndOrTest });
   });
 
-  ctx.restore(); // إنهاء الـ clip قبل رسم النصوص عشان مفيش نص يتقص عند الحافة
+  ctx.restore();
 
-  // رسم نصوص الأحداث الرأسية بتوزيع ذكي يمنع التداخل تماماً
   let lastLabelX = -999;
   eventDrawQueue.forEach((ev) => {
     let drawX = ev.x + 4;
     if (drawX - lastLabelX < 18) {
       drawX = lastLabelX + 18;
     }
-    // في الرسم الكامل، لو وصلت النصوص لحافة اليمين نعرضها بوضوح بجانب المحور الأيمن مثل TQSoft
     if (drawX > plotRight - 6 && !isZoom) {
       drawX = Math.max(plotRight + 52, lastLabelX + 16);
     } else if (drawX > plotRight - 10 && isZoom) {
@@ -1000,7 +968,6 @@ function drawTqSoft2DChart(ctx, W, H, isZoom, lang) {
     ctx.restore();
   });
 
-  // صندوق Trace Identification أسفل التواريخ بمسافة نظيفة تماماً
   const legendTop = plotBottom + xTickGap;
   const legendW = Math.min(plotW, Math.max(760, legendCols * 150));
 
@@ -1049,9 +1016,7 @@ function drawStatisticalSummaryPage(ctx, W, H, pageSpec, lang) {
   ctx.font = 'bold 22px Inter, Cairo, Arial, sans-serif';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'top';
-  const title = lang === 'ar'
-    ? `Statistical Summary — Mean = (Min + Max) / 2  (${pageSpec.statsPageNum}/${pageSpec.statsTotalPages})`
-    : `Statistical Summary — Mean = (Min + Max) / 2  (${pageSpec.statsPageNum}/${pageSpec.statsTotalPages})`;
+  const title = `Statistical Summary — Mean = (Min + Max) / 2  (${pageSpec.statsPageNum}/${pageSpec.statsTotalPages})`;
   ctx.fillText(title, 104, startY);
 
   const hotSerial = document.getElementById('hotSpotSelect')?.value;
@@ -1154,7 +1119,7 @@ function drawStatisticalSummaryPage(ctx, W, H, pageSpec, lang) {
   }
 }
 
-// ==================== 4. صفحات Data List بسطور وجدول TQSoft الكامل + توقيع على سطرين ====================
+// ==================== 4. صفحات Data List بسطور وجدول TQSoft الكامل ====================
 function drawTqSoftDataListPage(ctx, W, H, pageSpec, tpl, lang) {
   const channels = pdfStudioState.channels;
   const rowsChunk = pageSpec.rowsChunk || [];
@@ -1166,7 +1131,7 @@ function drawTqSoftDataListPage(ctx, W, H, pageSpec, tpl, lang) {
 
   let cursorY = isFirstDl ? 164 : 122;
 
-  // شريط التوقيع والاعتماد على سطرين (في أول صفحة Data List فقط — مطابق لـ TQSoft)
+  // شريط التوقيع والاعتماد على سطرين (في أول صفحة Data List فقط)
   if (isFirstDl && tpl.showSignatures !== false) {
     cursorY += 12;
     const appParts = String(tpl.approvalDate || '').trim().split(/\s+/);
@@ -1178,7 +1143,6 @@ function drawTqSoftDataListPage(ctx, W, H, pageSpec, tpl, lang) {
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
 
-    // سطر 1: Competent Person
     ctx.fillText('Competent Person', leftX, cursorY);
     ctx.fillText(tpl.competentPerson || '', leftX + 240, cursorY);
     ctx.fillText('Sign', leftX + 590, cursorY);
@@ -1188,7 +1152,6 @@ function drawTqSoftDataListPage(ctx, W, H, pageSpec, tpl, lang) {
 
     cursorY += 32;
 
-    // سطر 2: Approved
     ctx.fillText('Approved', leftX, cursorY);
     ctx.fillText(tpl.approvedBy || '', leftX + 240, cursorY);
     ctx.fillText('Sign', leftX + 590, cursorY);
@@ -1201,31 +1164,11 @@ function drawTqSoftDataListPage(ctx, W, H, pageSpec, tpl, lang) {
     cursorY += 14;
   }
 
-  // إعدادات أعمدة جدول TQSoft (عمود Time + حتى 19 عمود قراءات)
   const metrics = getDataListRowMetrics(channels.length);
-  const { colsPerSubRow, subRowCount, subLineH, dataRowH, eventRowH, dateRowH } = metrics;
+  const { colsPerSubRow, subRowCount, subRowH, eventRowH } = metrics;
   const visibleDataCols = Math.min(colsPerSubRow, Math.max(1, channels.length));
   const timeColW = 104;
   const dataColW = (tableW - timeColW) / visibleDataCols;
-
-  // دالة مساعدة لرسم خطوط رأسية لكل الأعمدة بين y1 و y2
-  const drawColumnDividers = (y1, y2, includeDataCols = true) => {
-    ctx.strokeStyle = '#000000';
-    ctx.lineWidth = 0.9;
-    // خط يسار الجدول ويمينه
-    ctx.beginPath();
-    ctx.moveTo(leftX, y1); ctx.lineTo(leftX, y2);
-    ctx.moveTo(leftX + timeColW, y1); ctx.lineTo(leftX + timeColW, y2);
-    ctx.moveTo(rightX, y1); ctx.lineTo(rightX, y2);
-    if (includeDataCols) {
-      for (let col = 1; col < visibleDataCols; col++) {
-        const vx = leftX + timeColW + col * dataColW;
-        ctx.moveTo(vx, y1);
-        ctx.lineTo(vx, y2);
-      }
-    }
-    ctx.stroke();
-  };
 
   const drawHLine = (y, weight = 0.9) => {
     ctx.strokeStyle = '#000000';
@@ -1236,112 +1179,125 @@ function drawTqSoftDataListPage(ctx, W, H, pageSpec, tpl, lang) {
     ctx.stroke();
   };
 
-  // ==================== رأس الجدول (أسماء القنوات) ====================
-  const nameHeaderH = subRowCount * 22 + 8;
-  drawHLine(cursorY, 1.3);
-  drawColumnDividers(cursorY, cursorY + nameHeaderH, true);
+  // رسم حدود السطر الفرعي بدقة TQSoft: خطوط رأسية للأعمدة الممتلئة فقط، والفاضي على اليمين بدون فواصل
+  const drawSubRowBorders = (yTop, height, populatedColsCount) => {
+    const yBot = yTop + height;
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    ctx.moveTo(leftX, yTop); ctx.lineTo(leftX, yBot);
+    ctx.moveTo(leftX + timeColW, yTop); ctx.lineTo(leftX + timeColW, yBot);
+    ctx.moveTo(rightX, yTop); ctx.lineTo(rightX, yBot);
 
-  ctx.fillStyle = '#000000';
-  ctx.font = 'bold 14px Inter, Arial, sans-serif';
-  ctx.textBaseline = 'middle';
-  ctx.textAlign = 'center';
-  ctx.fillText(lang === 'ar' ? 'الوقت' : 'Time', leftX + timeColW / 2, cursorY + 14);
+    for (let col = 1; col <= populatedColsCount && col < visibleDataCols; col++) {
+      const vx = leftX + timeColW + col * dataColW;
+      ctx.moveTo(vx, yTop);
+      ctx.lineTo(vx, yBot);
+    }
+    ctx.stroke();
+    drawHLine(yBot, 0.9);
+  };
 
+  // خط علوي لبداية الجدول
+  drawHLine(cursorY, 1.1);
+
+  // 1. صفوف أسماء القنوات (بخط أفقي فاصل بين كل سطر فرعي)
   for (let sr = 0; sr < subRowCount; sr++) {
     const startC = sr * colsPerSubRow;
     const endC = Math.min(channels.length, startC + colsPerSubRow);
-    for (let c = startC; c < endC; c++) {
-      const colSlot = c - startC;
-      const cx = leftX + timeColW + colSlot * dataColW + dataColW / 2;
-      const cy = cursorY + 14 + sr * 22;
-      ctx.font = 'bold 13px Inter, Arial, sans-serif';
-      ctx.fillText(channels[c].id, cx, cy, dataColW - 4);
-    }
-  }
-  cursorY += nameHeaderH;
+    const countInSub = endC - startC;
 
-  // ==================== صف التاريخ والوحدات (°C / %RH) ====================
-  const unitHeaderH = subRowCount * 20 + 8;
-  drawHLine(cursorY, 1.0);
-  drawColumnDividers(cursorY, cursorY + unitHeaderH, true);
+    drawSubRowBorders(cursorY, subRowH, countInSub);
 
-  const firstDateInChunk = rowsChunk[0]?.dateStr || '';
-  ctx.fillStyle = '#000000';
-  ctx.font = 'bold 14px Inter, Arial, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText(firstDateInChunk, leftX + timeColW / 2, cursorY + 13);
-
-  for (let sr = 0; sr < subRowCount; sr++) {
-    const startC = sr * colsPerSubRow;
-    const endC = Math.min(channels.length, startC + colsPerSubRow);
-    for (let c = startC; c < endC; c++) {
-      const colSlot = c - startC;
-      const cx = leftX + timeColW + colSlot * dataColW + dataColW / 2;
-      const cy = cursorY + 13 + sr * 20;
-      ctx.font = '13px Inter, Arial, sans-serif';
-      ctx.fillText(channels[c].unit, cx, cy);
-    }
-  }
-  cursorY += unitHeaderH;
-  drawHLine(cursorY, 1.2);
-
-  // ==================== صفوف البيانات والأحداث بحدود وجدول كامل ====================
-  let lastPrintedDate = firstDateInChunk;
-
-  rowsChunk.forEach((r, idx) => {
-    // 1. صف تغيّر التاريخ عند منتصف الليل
-    if (idx > 0 && r.dateStr && r.dateStr !== lastPrintedDate) {
-      drawColumnDividers(cursorY, cursorY + dateRowH, false);
-      ctx.fillStyle = '#000000';
-      ctx.font = 'bold 14px Inter, Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(r.dateStr, leftX + timeColW / 2, cursorY + dateRowH / 2);
-      cursorY += dateRowH;
-      drawHLine(cursorY, 0.9);
-      lastPrintedDate = r.dateStr;
-    }
-
-    // 2. صف الحدث المدمج (Cycle Started / Stabilization Start / Door Open / Cycle Complete...)
-    if (r.eventLabel) {
-      drawColumnDividers(cursorY, cursorY + eventRowH, false);
-      ctx.fillStyle = '#000000';
-      ctx.font = 'bold 14px Inter, Arial, sans-serif';
-      ctx.textBaseline = 'middle';
-      ctx.textAlign = 'center';
-      ctx.fillText(r.timeStr, leftX + timeColW / 2, cursorY + eventRowH / 2);
-      ctx.fillText(r.eventLabel, leftX + timeColW + (tableW - timeColW) / 2, cursorY + eventRowH / 2);
-      cursorY += eventRowH;
-      drawHLine(cursorY, 0.9);
-    }
-
-    // 3. صف القراءة الزمنية بكامل أعمدته المحددة بالسطور الرأسية والأفقية
-    drawColumnDividers(cursorY, cursorY + dataRowH, true);
     ctx.fillStyle = '#000000';
     ctx.textBaseline = 'middle';
-
-    // الوقت داخل عمود Time
-    ctx.font = '14px Inter, Arial, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(r.timeStr, leftX + timeColW / 2, cursorY + 14);
+    const midY = cursorY + subRowH / 2;
 
-    // قيم القنوات (السطر الفرعي الأول + الثاني... داخل نفس صف الوقت)
+    if (sr === 0) {
+      ctx.font = '14px Inter, Arial, sans-serif';
+      ctx.fillText(lang === 'ar' ? 'الوقت' : 'Time', leftX + timeColW / 2, midY);
+    }
+
+    ctx.font = '13.5px Inter, Arial, sans-serif';
+    for (let c = startC; c < endC; c++) {
+      const colSlot = c - startC;
+      const cx = leftX + timeColW + colSlot * dataColW + dataColW / 2;
+      ctx.fillText(channels[c].id, cx, midY, dataColW - 4);
+    }
+
+    cursorY += subRowH;
+  }
+
+  // 2. صفوف التاريخ والوحدات °C / %RH (بخط أفقي فاصل بين كل سطر فرعي)
+  const firstDateInChunk = rowsChunk[0]?.dateStr || '';
+  for (let sr = 0; sr < subRowCount; sr++) {
+    const startC = sr * colsPerSubRow;
+    const endC = Math.min(channels.length, startC + colsPerSubRow);
+    const countInSub = endC - startC;
+
+    drawSubRowBorders(cursorY, subRowH, countInSub);
+
+    ctx.fillStyle = '#000000';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+    const midY = cursorY + subRowH / 2;
+
+    if (sr === 0) {
+      ctx.font = '14px Inter, Arial, sans-serif';
+      ctx.fillText(firstDateInChunk, leftX + timeColW / 2, midY);
+    }
+
+    ctx.font = '13.5px Inter, Arial, sans-serif';
+    for (let c = startC; c < endC; c++) {
+      const colSlot = c - startC;
+      const cx = leftX + timeColW + colSlot * dataColW + dataColW / 2;
+      ctx.fillText(channels[c].unit, cx, midY);
+    }
+
+    cursorY += subRowH;
+  }
+
+  // 3. صفوف القراءات والأحداث (خط أفقي بين كل رقمين فوق بعض مطابق لـ TQSoft)
+  rowsChunk.forEach((r) => {
+    if (r.eventLabel) {
+      drawSubRowBorders(cursorY, eventRowH, 0);
+      ctx.fillStyle = '#000000';
+      ctx.font = '14px Inter, Arial, sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center';
+      const midY = cursorY + eventRowH / 2;
+      ctx.fillText(r.timeStr, leftX + timeColW / 2, midY);
+      ctx.fillText(r.eventLabel, leftX + timeColW + (tableW - timeColW) / 2, midY);
+      cursorY += eventRowH;
+    }
+
     for (let sr = 0; sr < subRowCount; sr++) {
       const startC = sr * colsPerSubRow;
       const endC = Math.min(channels.length, startC + colsPerSubRow);
+      const countInSub = endC - startC;
+
+      drawSubRowBorders(cursorY, subRowH, countInSub);
+
+      ctx.fillStyle = '#000000';
+      ctx.font = '14px Inter, Arial, sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center';
+      const midY = cursorY + subRowH / 2;
+
+      if (sr === 0) {
+        ctx.fillText(r.timeStr, leftX + timeColW / 2, midY);
+      }
+
       for (let c = startC; c < endC; c++) {
         const colSlot = c - startC;
         const cx = leftX + timeColW + colSlot * dataColW + dataColW / 2;
-        const cy = cursorY + 14 + sr * subLineH;
         const v = r.values[c];
-        ctx.font = '14px Inter, Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(v !== null && v !== undefined ? Number(v).toFixed(1) : '', cx, cy);
+        ctx.fillText(v !== null && v !== undefined ? Number(v).toFixed(1) : '', cx, midY);
       }
-    }
 
-    cursorY += dataRowH;
-    drawHLine(cursorY, 0.9);
+      cursorY += subRowH;
+    }
   });
 }
 
