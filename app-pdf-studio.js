@@ -1,6 +1,5 @@
 /* ============================================================================
-   app-pdf-studio.js — TQSoft Live Preview, Drag & Drop Template Editor,
-   2D Full & Zoomed Charts, Stats Page (File 1 Mean), Data List & jsPDF Export
+   app-pdf-studio.js — Pixel-Faithful TQSoft Report Engine (Charts + Full Grid Data List)
    ============================================================================ */
 
 const DEFAULT_PDF_TEMPLATE = {
@@ -8,20 +7,20 @@ const DEFAULT_PDF_TEMPLATE = {
   footerText: '',
   logoDataUrl: null,
   showSignatures: true,
-  competentPerson: 'Calibration Engineer',
-  approvedBy: 'Technical Manager',
+  competentPerson: 'Maro Emad',
+  approvedBy: 'Samuel Kerollus',
   sigStatus: 'VALID ESIG',
   approvalDate: '',
   positions: {
-    warehouse: { x: 0.02, y: 0.14, visible: true, fontSize: 13 },
-    cycleNo:   { x: 0.02, y: 0.42, visible: true, fontSize: 12 },
-    serialNo:  { x: 0.02, y: 0.70, visible: true, fontSize: 12 },
-    labName:   { x: 0.46, y: 0.14, visible: true, fontSize: 14 },
-    logo:      { x: 0.72, y: 0.10, visible: true, fontSize: 12 },
-    studyDate: { x: 0.88, y: 0.42, visible: true, fontSize: 12 },
-    pageNum:   { x: 0.88, y: 0.14, visible: true, fontSize: 12 },
-    footer:    { x: 0.02, y: 0.86, visible: true, fontSize: 10 },
-    sigBox:    { x: 0.02, y: 0.55, visible: true, fontSize: 11 }
+    warehouse: { x: 0.012, y: 0.10, visible: true, fontSize: 13 },
+    cycleNo:   { x: 0.012, y: 0.40, visible: true, fontSize: 12 },
+    serialNo:  { x: 0.012, y: 0.70, visible: true, fontSize: 12 },
+    labName:   { x: 0.46,  y: 0.10, visible: true, fontSize: 14 },
+    logo:      { x: 0.72,  y: 0.10, visible: true, fontSize: 12 },
+    pageNum:   { x: 0.87,  y: 0.10, visible: true, fontSize: 12 },
+    studyDate: { x: 0.87,  y: 0.40, visible: true, fontSize: 12 },
+    footer:    { x: 0.34,  y: 0.72, visible: true, fontSize: 10 },
+    sigBox:    { x: 0.01,  y: 0.55, visible: true, fontSize: 11 }
   }
 };
 
@@ -30,7 +29,7 @@ const TQSOFT_PALETTE = [
   '#808000', '#0000FF', '#FF0000', '#00A859', '#FF00FF',
   '#D97706', '#0284C7', '#4F46E5', '#BE123C', '#15803D',
   '#06B6D4', '#1E3A8A', '#111827', '#7C2D12', '#6D28D9',
-  '#A16207', '#9CA3AF', '#EA580C', '#0D9488', '#4338CA',
+  '#A16207', '#64748B', '#EA580C', '#0D9488', '#4338CA',
   '#B91C1C', '#047857', '#9333EA', '#2563EB', '#4B5563'
 ];
 
@@ -45,7 +44,8 @@ let pdfStudioState = {
     warehouse: '',
     cycleNo: '',
     serialNo: '',
-    startDateStr: ''
+    startDateStr: '',
+    startTimeStr: '09:11:05'
   },
   channels: [],
   rows: [],
@@ -70,7 +70,6 @@ function buildPdfDatasetFromCurrentStudy() {
   const channels = [];
   let colorIdx = 0;
 
-  // 1. قنوات الحرارة أولاً
   loggerStats.forEach((lg) => {
     channels.push({
       id: `T ${lg.dl_code}`,
@@ -83,7 +82,6 @@ function buildPdfDatasetFromCurrentStudy() {
     });
   });
 
-  // 2. قنوات الرطوبة (إن وجدت)
   const hasRH = Boolean(mergedData.hasRH);
   if (hasRH) {
     loggerStats.forEach((lg, idx) => {
@@ -172,7 +170,8 @@ function buildPdfDatasetFromCurrentStudy() {
     warehouse: (currentProject?.client_name || currentProject?.project_name || 'Warehouse').trim(),
     cycleNo: (currentProject?.project_name || 'Thermal Validation Study').trim(),
     serialNo: (currentProject?.client_name || currentProject?.project_name || '-').trim(),
-    startDateStr: rows[0]?.fullDateStr || new Date().toLocaleDateString('en-GB')
+    startDateStr: rows[0]?.fullDateStr || new Date().toLocaleDateString('en-GB'),
+    startTimeStr: rows[0]?.timeStr || '09:11:05'
   };
 
   return rows.length > 0 && channels.length > 0;
@@ -197,7 +196,6 @@ function handleOpenPdfStudioClick() {
     return alert('لا توجد بيانات كافية لإنشاء التقرير.');
   }
 
-  // استنساخ قالب الشركة المحفوظ على السحابة أو القالب الافتراضي
   const baseTpl = currentCompanyPdfTemplate
     ? mergeTemplateWithDefaults(currentCompanyPdfTemplate)
     : JSON.parse(JSON.stringify(DEFAULT_PDF_TEMPLATE));
@@ -215,7 +213,6 @@ function handleOpenPdfStudioClick() {
 
   pdfStudioState.workingTemplate = baseTpl;
 
-  // تحميل صورة اللوجو إن وجدت في القالب المحفوظ
   if (baseTpl.logoDataUrl) {
     const img = new Image();
     img.onload = () => {
@@ -227,7 +224,6 @@ function handleOpenPdfStudioClick() {
     img.src = baseTpl.logoDataUrl;
   }
 
-  // مزامنة الحقول مع واجهة الاستوديو
   document.getElementById('pdfMetaWarehouse').value = pdfStudioState.meta.warehouse;
   document.getElementById('pdfMetaCycleNo').value = pdfStudioState.meta.cycleNo;
   document.getElementById('pdfMetaSerialNo').value = pdfStudioState.meta.serialNo;
@@ -241,7 +237,6 @@ function handleOpenPdfStudioClick() {
   document.getElementById('tplSigStatus').value = baseTpl.sigStatus || 'VALID ESIG';
   document.getElementById('tplApprovalDate').value = baseTpl.approvalDate || '';
 
-  // تطبيق صلاحية تعديل Y-Axis يدوياً
   const yBadge = document.getElementById('yAxisPermBadge');
   const autoCheck = document.getElementById('pdfAutoScaleCheck');
   if (perms.manualYAxis) {
@@ -255,7 +250,6 @@ function handleOpenPdfStudioClick() {
     autoCheck.disabled = true;
   }
 
-  // ضبط نطاق صفوف Data List
   const totalRows = pdfStudioState.rows.length;
   pdfStudioState.startRowIdx = 0;
   pdfStudioState.endRowIdx = totalRows - 1;
@@ -264,7 +258,6 @@ function handleOpenPdfStudioClick() {
   document.getElementById('pdfEndRowInput').value = totalRows;
   document.getElementById('pdfEndRowInput').max = totalRows;
 
-  // إظهار/إخفاء زر زووم الاختبارات بناءً على وجود الاختبارات
   const hasTests = pdfStudioState.rows.some(r =>
     ['door_open', 'door_close', 'power_cutoff', 'power_switchon', 'cycle_complete'].includes(r.eventType)
   );
@@ -378,7 +371,7 @@ function onReportStructureChange() {
   renderLivePreview();
 }
 
-// ==================== محرر السحب والإفلات (بدون تسريب مستمعي الأحداث) ====================
+// ==================== محرر السحب والإفلات ====================
 let activeDragContext = null;
 
 window.addEventListener('mousemove', (e) => {
@@ -414,36 +407,32 @@ function initHeaderDragAndDropStage() {
 
   const items = [
     { key: 'warehouse', label: pdfStudioState.meta.warehouse || 'Warehouse' },
-    { key: 'cycleNo',   label: `Cycle: ${(pdfStudioState.meta.cycleNo || '').slice(0, 22)}...` },
+    { key: 'cycleNo',   label: `Cycle: ${(pdfStudioState.meta.cycleNo || '').slice(0, 20)}...` },
     { key: 'serialNo',  label: `Serial: ${pdfStudioState.meta.serialNo || '-'}` },
     { key: 'labName',   label: tpl.labName || 'LAB' },
     { key: 'logo',      label: tpl.logoDataUrl ? '[LOGO]' : '🖼️ Logo' },
     { key: 'pageNum',   label: 'Page 1 of N' },
     { key: 'studyDate', label: pdfStudioState.meta.startDateStr || '' },
-    { key: 'sigBox',    label: `✍️ ${tpl.competentPerson || ''} / ${tpl.approvedBy || ''}` },
-    { key: 'footer',    label: 'Footer / File Path' }
+    { key: 'footer',    label: 'File Path / Footer' }
   ];
 
   items.forEach(item => {
     const pos = tpl.positions[item.key] || { x: 0.05, y: 0.1, visible: true };
     const el = document.createElement('div');
     el.className = 'dnd-item text-[10px] font-en font-bold text-slate-800 bg-white/90 shadow-sm';
+    el.dir = 'ltr';
     el.style.left = `${pos.x * 100}%`;
     el.style.top = `${pos.y * 100}%`;
     el.textContent = item.label;
-    el.title = 'اسحب بالماوس لتحريك العنصر';
+    el.title = 'اسحب بالماوس لتحريك العنصر داخل برواز الهيدر';
 
     el.addEventListener('mousedown', (e) => {
       e.preventDefault();
       el.classList.add('selected');
       activeDragContext = {
-        el,
-        stage,
-        key: item.key,
-        startX: e.clientX,
-        startY: e.clientY,
-        origLeft: el.offsetLeft,
-        origTop: el.offsetTop
+        el, stage, key: item.key,
+        startX: e.clientX, startY: e.clientY,
+        origLeft: el.offsetLeft, origTop: el.offsetTop
       };
     });
 
@@ -462,6 +451,7 @@ function toggleSignaturesBlock(checked) {
   if (!pdfStudioState.workingTemplate) return;
   pdfStudioState.workingTemplate.showSignatures = checked;
   document.getElementById('signaturesInputsBox').classList.toggle('opacity-40', !checked);
+  recalculatePdfPageStructure();
   renderLivePreview();
 }
 
@@ -472,16 +462,13 @@ function handleLogoUpload(event) {
   reader.onload = (e) => {
     const img = new Image();
     img.onload = () => {
-      // تصغير اللوجو قبل حفظه لضمان خفة الحجم على السحابة
       const c = document.createElement('canvas');
       const maxW = 280;
       const scale = Math.min(1, maxW / img.width);
       c.width = Math.round(img.width * scale);
       c.height = Math.round(img.height * scale);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      const compactDataUrl = c.toDataURL('image/png');
-
-      pdfStudioState.workingTemplate.logoDataUrl = compactDataUrl;
+      pdfStudioState.workingTemplate.logoDataUrl = c.toDataURL('image/png');
       pdfStudioState.workingTemplate._logoImg = img;
       initHeaderDragAndDropStage();
       renderLivePreview();
@@ -496,7 +483,6 @@ async function saveCompanyTemplate() {
   if (!pdfStudioState.workingTemplate) return;
   const cleanTpl = JSON.parse(JSON.stringify(pdfStudioState.workingTemplate));
   delete cleanTpl._logoImg;
-
   currentCompanyPdfTemplate = cleanTpl;
 
   if (isAdminDemoMode || !currentCompany) {
@@ -520,17 +506,27 @@ async function resetCompanyTemplate() {
   if (!confirm('هل تريد استعادة التصميم الافتراضي للهيدر والفوتر والتوقيعات؟')) return;
   currentCompanyPdfTemplate = null;
   if (currentCompany && !isAdminDemoMode) {
-    try {
-      await sb.from('app_settings').delete().eq('key', `pdf_template_${currentCompany.id}`);
-    } catch (e) {}
+    try { await sb.from('app_settings').delete().eq('key', `pdf_template_${currentCompany.id}`); } catch (e) {}
   }
   handleOpenPdfStudioClick();
 }
 
-// ==================== تخطيط الصفحات والتنقل في المعاينة ====================
+// ==================== تخطيط الصفحات الديناميكي (بدون قص أو تداخل) ====================
+function getDataListRowMetrics(channelsCount) {
+  const colsPerSubRow = 19;
+  const subRowCount = Math.max(1, Math.ceil(channelsCount / colsPerSubRow));
+  const subLineH = subRowCount <= 2 ? 23 : 19;
+  const dataRowH = subRowCount * subLineH + 6; // ارتفاع صف القراءة الواحد
+  const eventRowH = 28;                        // ارتفاع صف الحدث (Cycle Started / Door Open...)
+  const dateRowH = 26;                         // ارتفاع صف تغير التاريخ
+  const headerRowsH = (subRowCount * 22 + 8) + (subRowCount * 20 + 8);
+  return { colsPerSubRow, subRowCount, subLineH, dataRowH, eventRowH, dateRowH, headerRowsH };
+}
+
 function buildPdfPagePlan() {
   const rows = pdfStudioState.rows.slice(pdfStudioState.startRowIdx, pdfStudioState.endRowIdx + 1);
   const channels = pdfStudioState.channels;
+  const tpl = pdfStudioState.workingTemplate || DEFAULT_PDF_TEMPLATE;
   const hasTests = rows.some(r =>
     ['door_open', 'door_close', 'power_cutoff', 'power_switchon', 'cycle_complete'].includes(r.eventType)
   );
@@ -542,7 +538,6 @@ function buildPdfPagePlan() {
     pages.push({ type: 'zoom_chart' });
   }
   if (includeStats) {
-    // تقسيم جدول الإحصائيات على أكثر من صفحة لو عدد اللوجرز كبير جداً (مثلاً > 56 جهاز)
     const statsPerPage = 56;
     const totalLoggers = (currentStats?.loggerStats || []).length;
     const statsPagesCount = Math.max(1, Math.ceil(totalLoggers / statsPerPage));
@@ -557,14 +552,38 @@ function buildPdfPagePlan() {
     }
   }
 
-  // تقسيم صفحات Data List (حد أقصى 19 قناة في الصف الفرعي مطابق لـ TQSoft)
-  const colsPerSubRow = 19;
-  const subRowsPerTimestamp = Math.max(1, Math.ceil(channels.length / colsPerSubRow));
-  const timestampsPerPage = subRowsPerTimestamp === 1 ? 30 : Math.max(8, Math.floor(30 / subRowsPerTimestamp));
-
+  // تقسيم صفحات Data List بحساب الارتفاع الفعلي بالملي (مطابق لـ TQSoft)
+  const metrics = getDataListRowMetrics(channels.length);
+  const maxPageY = 1178; // أسفل الصفحة عند 1224
   const dataListChunks = [];
-  for (let i = 0; i < rows.length; i += timestampsPerPage) {
-    dataListChunks.push(rows.slice(i, i + timestampsPerPage));
+  let cursor = 0;
+  let dlPageIdx = 0;
+
+  while (cursor < rows.length) {
+    const isFirstDl = dlPageIdx === 0;
+    const headerBottomY = isFirstDl ? 164 : 122;
+    const sigBlockH = (isFirstDl && tpl.showSignatures !== false) ? 74 : 0;
+    let curY = headerBottomY + sigBlockH + 14 + metrics.headerRowsH;
+
+    const chunk = [];
+    let lastDate = rows[cursor]?.dateStr || '';
+
+    while (cursor < rows.length) {
+      const r = rows[cursor];
+      let neededH = metrics.dataRowH;
+      if (chunk.length > 0 && r.dateStr && r.dateStr !== lastDate) neededH += metrics.dateRowH;
+      if (r.eventLabel) neededH += metrics.eventRowH;
+
+      if (chunk.length > 0 && (curY + neededH > maxPageY)) break;
+
+      chunk.push(r);
+      if (r.dateStr) lastDate = r.dateStr;
+      curY += neededH;
+      cursor++;
+    }
+
+    dataListChunks.push(chunk);
+    dlPageIdx++;
   }
   if (!dataListChunks.length) dataListChunks.push([]);
 
@@ -630,7 +649,7 @@ function renderLivePreview() {
   renderPageToCanvas(canvas, pageSpec, pdfStudioState.currentPreviewPage + 1, plan.length);
 }
 
-// ==================== محرك الرسم عالي الدقة (TQSoft 2D Chart + Stats + Data List) ====================
+// ==================== محرك الرسم المطابق لـ TQSoft ====================
 function renderPageToCanvas(canvas, pageSpec, globalPageNum, globalTotalPages) {
   const W = canvas.width;  // 1584 (2x 792pt)
   const H = canvas.height; // 1224 (2x 612pt)
@@ -638,10 +657,13 @@ function renderPageToCanvas(canvas, pageSpec, globalPageNum, globalTotalPages) {
   const tpl = pdfStudioState.workingTemplate;
   const lang = document.getElementById('pdfLangSelect').value;
 
+  ctx.save();
+  // إجبار اتجاه الرسم LTR منعاً لانعكاس النصوص الإنجليزية بسبب dir="rtl" في الصفحة
+  ctx.direction = 'ltr';
   ctx.fillStyle = '#FFFFFF';
   ctx.fillRect(0, 0, W, H);
 
-  drawTqSoftHeaderAndFooter(ctx, W, H, tpl, pageSpec, globalPageNum, globalTotalPages, lang);
+  drawTqSoftHeaderBox(ctx, W, H, tpl, pageSpec, globalPageNum, globalTotalPages, lang);
 
   if (pageSpec.type === 'full_chart' || pageSpec.type === 'zoom_chart') {
     drawTqSoft2DChart(ctx, W, H, pageSpec.type === 'zoom_chart', lang);
@@ -650,66 +672,89 @@ function renderPageToCanvas(canvas, pageSpec, globalPageNum, globalTotalPages) {
   } else if (pageSpec.type === 'data_list') {
     drawTqSoftDataListPage(ctx, W, H, pageSpec, tpl, lang);
   }
+
+  ctx.restore();
 }
 
-function drawTqSoftHeaderAndFooter(ctx, W, H, tpl, pageSpec, globalPageNum, globalTotalPages, lang) {
-  const headerH = 112;
-  const pos = tpl.positions;
+// ==================== 1. برواز الهيدر العلوي المطابق لـ TQSoft ====================
+function drawTqSoftHeaderBox(ctx, W, H, tpl, pageSpec, globalPageNum, globalTotalPages, lang) {
+  const isDataList = pageSpec.type === 'data_list';
+  const isCompactHeader = isDataList && pageSpec.dataListPageNum > 1;
 
+  const boxX = isDataList ? 104 : 128;
+  const boxW = isDataList ? (W - 156) : (W - 224);
+  const boxY = 34;
+  const boxH = isCompactHeader ? 88 : 130;
+
+  // البرواز المستطيل الأسود المطابق لتقرير TQSoft
+  ctx.strokeStyle = '#000000';
+  ctx.lineWidth = 1.6;
+  ctx.strokeRect(boxX, boxY, boxW, boxH);
+
+  const pos = tpl.positions || DEFAULT_PDF_TEMPLATE.positions;
   ctx.fillStyle = '#000000';
   ctx.textBaseline = 'top';
   ctx.textAlign = 'left';
 
+  // Warehouse
   if (pos.warehouse?.visible) {
-    ctx.font = 'bold 21px Inter, Cairo, Arial, sans-serif';
-    ctx.fillText(pdfStudioState.meta.warehouse, pos.warehouse.x * W, pos.warehouse.y * headerH);
+    ctx.font = 'bold 20px Inter, Cairo, Arial, sans-serif';
+    ctx.fillText(pdfStudioState.meta.warehouse, boxX + pos.warehouse.x * boxW, boxY + pos.warehouse.y * boxH);
   }
 
+  // Cycle No.
   if (pos.cycleNo?.visible) {
-    ctx.font = 'bold 19px Inter, Cairo, Arial, sans-serif';
+    ctx.font = 'bold 17px Inter, Cairo, Arial, sans-serif';
     const label = lang === 'ar'
-      ? `رقم الدراسة: ${pdfStudioState.meta.cycleNo}`
+      ? `Cycle No.  ${pdfStudioState.meta.cycleNo}`
       : `Cycle No.   ${pdfStudioState.meta.cycleNo}`;
-    ctx.fillText(label, pos.cycleNo.x * W, pos.cycleNo.y * headerH);
+    ctx.fillText(label, boxX + pos.cycleNo.x * boxW, boxY + pos.cycleNo.y * boxH);
   }
 
-  if (pos.serialNo?.visible) {
-    ctx.font = 'bold 19px Inter, Cairo, Arial, sans-serif';
-    const label = lang === 'ar'
-      ? `السيريال: ${pdfStudioState.meta.serialNo}`
-      : `Serial No.   ${pdfStudioState.meta.serialNo}`;
-    ctx.fillText(label, pos.serialNo.x * W, pos.serialNo.y * headerH);
+  // Serial No. (يظهر على الرسومات وأول صفحة Data List)
+  if (!isCompactHeader && pos.serialNo?.visible) {
+    ctx.font = 'bold 17px Inter, Cairo, Arial, sans-serif';
+    ctx.fillText(`Serial No.   ${pdfStudioState.meta.serialNo}`, boxX + pos.serialNo.x * boxW, boxY + pos.serialNo.y * boxH);
   }
 
+  // Lab Name (EESS)
   if (pos.labName?.visible && tpl.labName) {
-    ctx.font = 'bold 23px Inter, Cairo, Arial, sans-serif';
-    ctx.fillText(tpl.labName, pos.labName.x * W, pos.labName.y * headerH);
+    ctx.font = 'bold 21px Inter, Cairo, Arial, sans-serif';
+    ctx.fillText(tpl.labName, boxX + pos.labName.x * boxW, boxY + pos.labName.y * boxH);
   }
 
+  // Logo Image
   if (pos.logo?.visible && tpl._logoImg) {
-    ctx.drawImage(tpl._logoImg, pos.logo.x * W, pos.logo.y * headerH, 110, 52);
+    ctx.drawImage(tpl._logoImg, boxX + pos.logo.x * boxW, boxY + pos.logo.y * boxH, 96, 46);
   }
 
-  if (pos.pageNum?.visible) {
-    ctx.font = 'bold 19px Inter, Arial, sans-serif';
-    const pTxt = pageSpec.type === 'data_list'
+  // Page Number (يظهر على صفحات Data List وملخص الإحصائيات)
+  if (pos.pageNum?.visible && (isDataList || pageSpec.type === 'stats_summary')) {
+    ctx.font = 'bold 18px Inter, Arial, sans-serif';
+    const pTxt = isDataList
       ? `Page ${pageSpec.dataListPageNum} of ${pageSpec.dataListTotalPages}`
       : `Page ${globalPageNum} of ${globalTotalPages}`;
-    ctx.fillText(pTxt, pos.pageNum.x * W, pos.pageNum.y * headerH);
+    ctx.fillText(pTxt, boxX + pos.pageNum.x * boxW, boxY + pos.pageNum.y * boxH);
   }
 
+  // Study Start Date
   if (pos.studyDate?.visible) {
-    ctx.font = 'bold 19px Inter, Arial, sans-serif';
-    ctx.fillText(pdfStudioState.meta.startDateStr, pos.studyDate.x * W, pos.studyDate.y * headerH);
+    ctx.font = 'bold 18px Inter, Arial, sans-serif';
+    ctx.fillText(pdfStudioState.meta.startDateStr, boxX + pos.studyDate.x * boxW, boxY + pos.studyDate.y * boxH);
   }
 
-  if (pos.footer?.visible && tpl.footerText) {
+  // File Path / Footer (داخل الهيدر في الصفحة الأولى والرسومات، أو حسب موضع السحب)
+  if (!isCompactHeader && pos.footer?.visible && tpl.footerText) {
     ctx.font = '15px Inter, Cairo, Arial, sans-serif';
-    ctx.fillStyle = '#1e293b';
-    ctx.fillText(tpl.footerText, pos.footer.x * W, H - 24);
+    ctx.fillStyle = '#0f172a';
+    const fX = boxX + pos.footer.x * boxW;
+    const fY = boxY + Math.min(0.80, pos.footer.y) * boxH;
+    const maxW = boxX + boxW - fX - 10;
+    ctx.fillText(tpl.footerText, fX, fY, Math.max(200, maxW));
   }
 }
 
+// ==================== 2. الرسم البياني 2D المطابق لـ TQSoft (كامل + زووم) ====================
 function drawTqSoft2DChart(ctx, W, H, isZoom, lang) {
   const allRows = pdfStudioState.rows.slice(pdfStudioState.startRowIdx, pdfStudioState.endRowIdx + 1);
   const channels = pdfStudioState.channels;
@@ -724,49 +769,58 @@ function drawTqSoft2DChart(ctx, W, H, isZoom, lang) {
     if (zoomed.length >= 2) plotRows = zoomed;
   }
 
-  const plotLeft = 82;
-  const plotRight = W - 82;
-  const plotTop = 148;
+  const plotLeft = 128;
+  const plotRight = W - 96; // مساحة كافية يمين الرسم لتدريج %RH ونصوص الاختبارات
+  const plotTop = 198;
 
-  // صندوق Legend يتوسع تلقائياً ليستوعب 50–100+ داتا لوجر في نفس الصفحة
+  // صندوق Legend بمسافة آمنة تماماً أسفل التواريخ المائلة
   const legendCols = channels.length <= 30 ? 5 : channels.length <= 60 ? 8 : 11;
   const legendRowsCount = Math.ceil(channels.length / legendCols);
-  const legendRowH = channels.length <= 40 ? 22 : channels.length <= 80 ? 17 : 14;
-  const legendBoxH = Math.max(96, Math.min(240, legendRowsCount * legendRowH + 14));
-  const plotBottom = H - (legendBoxH + 86);
+  const legendRowH = channels.length <= 40 ? 21 : channels.length <= 80 ? 16 : 13;
+  const legendBoxH = Math.max(92, Math.min(200, legendRowsCount * legendRowH + 12));
+  const xTickGap = 96; // مسافة كافية تماماً بين أسفل الرسم وعنوان Trace Identification
+  const plotBottom = H - legendBoxH - xTickGap - 34;
   const plotW = plotRight - plotLeft;
   const plotH = plotBottom - plotTop;
 
-  const tMin = parseFloat(document.getElementById('pdfTempMin').value);
-  const tMax = parseFloat(document.getElementById('pdfTempMax').value);
-  const rhMin = parseFloat(document.getElementById('pdfRhMin').value);
-  const rhMax = parseFloat(document.getElementById('pdfRhMax').value);
-  const safeTMin = isNaN(tMin) ? 0 : tMin;
-  const safeTMax = isNaN(tMax) || tMax <= safeTMin ? safeTMin + 50 : tMax;
-  const safeRhMin = isNaN(rhMin) ? 0 : rhMin;
-  const safeRhMax = isNaN(rhMax) || rhMax <= safeRhMin ? safeRhMin + 100 : rhMax;
+  const tMinRaw = parseFloat(document.getElementById('pdfTempMin').value);
+  const tMaxRaw = parseFloat(document.getElementById('pdfTempMax').value);
+  const rhMinRaw = parseFloat(document.getElementById('pdfRhMin').value);
+  const rhMaxRaw = parseFloat(document.getElementById('pdfRhMax').value);
+  const safeTMin = isNaN(tMinRaw) ? 0 : tMinRaw;
+  const safeTMax = isNaN(tMaxRaw) || tMaxRaw <= safeTMin ? safeTMin + 50 : tMaxRaw;
+  const safeRhMin = isNaN(rhMinRaw) ? 0 : rhMinRaw;
+  const safeRhMax = isNaN(rhMaxRaw) || rhMaxRaw <= safeRhMin ? safeRhMin + 100 : rhMaxRaw;
 
+  const startMs = plotRows[0].timestamp.getTime();
+  const endMs = plotRows[plotRows.length - 1].timestamp.getTime();
+  const totalSpanMs = Math.max(1000, endMs - startMs);
+  const msToX = (ms) => plotLeft + ((ms - startMs) / totalSpanMs) * plotW;
+
+  // عناوين المحاور العليا
   ctx.fillStyle = '#000000';
-  ctx.font = 'bold 19px Inter, Cairo, Arial, sans-serif';
+  ctx.font = 'bold 17px Inter, Cairo, Arial, sans-serif';
+  ctx.textBaseline = 'bottom';
   ctx.textAlign = 'left';
-  ctx.fillText(lang === 'ar' ? 'درجة الحرارة °C' : 'Temperature °C', plotLeft, plotTop - 28);
+  ctx.fillText(lang === 'ar' ? 'Temperature °C — درجة الحرارة' : 'Temperature °C', plotLeft, plotTop - 6);
 
   const firstRhCh = channels.find(c => c.type === 'RH');
   if (firstRhCh) {
     ctx.textAlign = 'right';
-    ctx.fillText(`${firstRhCh.id} %RH`, plotRight, plotTop - 28);
+    ctx.fillText(`${firstRhCh.id} %RH`, plotRight, plotTop - 6);
   }
 
-  // شبكة TQSoft القياسية: 25 تقسيمة أفقية
+  // 25 تقسيمة أفقية مطابقة لـ TQSoft
   const stepsY = 25;
-  ctx.lineWidth = 1;
-  ctx.font = '16px Inter, Arial, sans-serif';
+  ctx.textBaseline = 'middle';
+  ctx.font = '15px Inter, Arial, sans-serif';
 
   for (let i = 0; i <= stepsY; i++) {
     const frac = i / stepsY;
     const y = plotBottom - frac * plotH;
 
-    ctx.strokeStyle = (i === 0 || i === stepsY) ? '#000000' : '#94a3b8';
+    ctx.strokeStyle = (i === 0 || i === stepsY) ? '#000000' : '#9ca3af';
+    ctx.lineWidth = (i === 0 || i === stepsY) ? 1.5 : 0.8;
     ctx.beginPath();
     ctx.moveTo(plotLeft, y);
     ctx.lineTo(plotRight, y);
@@ -775,53 +829,84 @@ function drawTqSoft2DChart(ctx, W, H, isZoom, lang) {
     const tVal = safeTMin + frac * (safeTMax - safeTMin);
     ctx.fillStyle = '#000000';
     ctx.textAlign = 'right';
-    ctx.fillText(tVal.toFixed(1), plotLeft - 8, y - 8);
+    ctx.fillText(tVal.toFixed(1), plotLeft - 8, y);
 
     if (firstRhCh) {
       const rhVal = safeRhMin + frac * (safeRhMax - safeRhMin);
       ctx.textAlign = 'left';
-      ctx.fillText(rhVal.toFixed(1), plotRight + 8, y - 8);
+      ctx.fillText(rhVal.toFixed(1), plotRight + 8, y);
     }
   }
 
-  // الخطوط الرأسية وتدريج المحور الزمني X
-  const numXTicks = isZoom ? Math.min(20, plotRows.length - 1) : Math.min(8, Math.max(4, Math.floor(plotRows.length / 80)));
-  for (let i = 0; i <= numXTicks; i++) {
-    const frac = numXTicks > 0 ? i / numXTicks : 0;
-    const x = plotLeft + frac * plotW;
+  // المحور الزمني X: خطوط رأسية على بدايات الأيام الحقيقية (00:00) في الكامل، أو كل 20 دقيقة في الزووم
+  const xTicks = [];
+  if (!isZoom && totalSpanMs >= 36 * 3600 * 1000) {
+    // كل 12 ساعة، وتكتب التسمية عند منتصف الليل 00:00 (مطابق لـ TQSoft Page 1)
+    const firstDate = new Date(startMs);
+    const firstMid = new Date(firstDate.getFullYear(), firstDate.getMonth(), firstDate.getDate(), 0, 0, 0).getTime();
+    for (let t = firstMid; t <= endMs + 12 * 3600 * 1000; t += 12 * 3600 * 1000) {
+      if (t < startMs || t > endMs) continue;
+      const d = new Date(t);
+      const isMidnight = d.getHours() === 0 && d.getMinutes() === 0;
+      const lbl = isMidnight
+        ? `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`
+        : '';
+      xTicks.push({ ms: t, label: lbl, major: isMidnight });
+    }
+  } else {
+    // زووم أو دراسة قصيرة: خطوط كل 20 دقيقة (أو 15/30 حسب المدة)
+    const stepMins = totalSpanMs <= 4 * 3600 * 1000 ? 15 : totalSpanMs <= 8 * 3600 * 1000 ? 20 : 30;
+    const stepMsGrid = stepMins * 60 * 1000;
+    const firstTick = Math.ceil(startMs / stepMsGrid) * stepMsGrid;
+    for (let t = firstTick; t <= endMs; t += stepMsGrid) {
+      const d = new Date(t);
+      const lbl = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:00`;
+      xTicks.push({ ms: t, label: lbl, major: true });
+    }
+  }
 
-    ctx.strokeStyle = (i === 0 || i === numXTicks) ? '#000000' : '#94a3b8';
+  // رسم الخطوط الرأسية والتواريخ المائلة بمسافة مريحة تحت الرسم
+  xTicks.forEach(tk => {
+    const x = msToX(tk.ms);
+    ctx.strokeStyle = tk.major ? '#9ca3af' : '#d1d5db';
+    ctx.lineWidth = tk.major ? 0.9 : 0.6;
     ctx.beginPath();
     ctx.moveTo(x, plotTop);
     ctx.lineTo(x, plotBottom);
     ctx.stroke();
 
-    const rIdx = Math.min(plotRows.length - 1, Math.round(frac * (plotRows.length - 1)));
-    const tickRow = plotRows[rIdx];
-    if (tickRow) {
+    if (tk.label) {
       ctx.save();
-      ctx.translate(x, plotBottom + 10);
+      ctx.translate(x, plotBottom + 8);
       ctx.rotate(-Math.PI / 4);
       ctx.fillStyle = '#000000';
-      ctx.font = '15px Inter, Arial, sans-serif';
+      ctx.font = '14px Inter, Arial, sans-serif';
       ctx.textAlign = 'right';
-      ctx.fillText(isZoom ? tickRow.timeStr : tickRow.fullDateStr, 0, 0);
+      ctx.textBaseline = 'top';
+      ctx.fillText(tk.label, 0, 0);
       ctx.restore();
     }
-  }
+  });
 
+  // حدود البرواز اليسار واليمين للرسم
+  ctx.strokeStyle = '#000000';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(plotLeft, plotTop, plotW, plotH);
+
+  // عنوان Time أسفل اليمين
   ctx.fillStyle = '#000000';
-  ctx.font = 'bold 19px Inter, Cairo, Arial, sans-serif';
+  ctx.font = 'bold 17px Inter, Cairo, Arial, sans-serif';
+  ctx.textBaseline = 'top';
   ctx.textAlign = 'right';
-  ctx.fillText(lang === 'ar' ? 'الزمن' : 'Time', plotRight, plotBottom + 54);
+  ctx.fillText(lang === 'ar' ? 'الزمن (Time)' : 'Time', plotRight, plotBottom + 66);
 
-  // خطوط الحدود المسموح بها (اختيارية)
+  // خطوط حدود القبول الاختيارية
   if (document.getElementById('pdfShowLimitsCheck').checked) {
     const limLow = parseFloat(document.getElementById('pdfLimitLow').value);
     const limHigh = parseFloat(document.getElementById('pdfLimitHigh').value);
     ctx.save();
     ctx.setLineDash([8, 6]);
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 1.8;
     ctx.strokeStyle = '#DC2626';
     [limLow, limHigh].forEach(lim => {
       if (!isNaN(lim) && lim >= safeTMin && lim <= safeTMax) {
@@ -833,13 +918,14 @@ function drawTqSoft2DChart(ctx, W, H, isZoom, lang) {
         ctx.fillStyle = '#DC2626';
         ctx.font = 'bold 14px Inter, Arial, sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText(`Limit ${lim.toFixed(1)}°C`, plotLeft + 10, yLim - 18);
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(`Limit ${lim.toFixed(1)}°C`, plotLeft + 10, yLim - 4);
       }
     });
     ctx.restore();
   }
 
-  // رسم منحنيات القنوات (بدون MKT)
+  // رسم منحنيات القنوات بخط رفيع وحاد مطابق لـ TQSoft
   ctx.save();
   ctx.beginPath();
   ctx.rect(plotLeft, plotTop, plotW, plotH);
@@ -847,14 +933,14 @@ function drawTqSoft2DChart(ctx, W, H, isZoom, lang) {
 
   channels.forEach((ch, cIdx) => {
     ctx.strokeStyle = ch.color;
-    ctx.lineWidth = 1.6;
+    ctx.lineWidth = 1.0;
     ctx.beginPath();
     let started = false;
 
-    plotRows.forEach((r, rIdx) => {
+    plotRows.forEach((r) => {
       const val = r.values[cIdx];
       if (val === null || val === undefined || isNaN(val)) return;
-      const x = plotLeft + (rIdx / Math.max(1, plotRows.length - 1)) * plotW;
+      const x = msToX(r.timestamp.getTime());
       const yMin = ch.type === 'RH' ? safeRhMin : safeTMin;
       const yMax = ch.type === 'RH' ? safeRhMax : safeTMax;
       const y = plotBottom - ((val - yMin) / Math.max(0.001, yMax - yMin)) * plotH;
@@ -864,16 +950,17 @@ function drawTqSoft2DChart(ctx, W, H, isZoom, lang) {
     ctx.stroke();
   });
 
-  // خطوط الأحداث الرأسية المتقطعة
+  // الخطوط الرأسية المتقطعة للأحداث داخل منطقة الرسم
   const studyDays = String(currentProject?.duration_days || 7).padStart(2, '0');
-  plotRows.forEach((r, rIdx) => {
+  const eventDrawQueue = [];
+  plotRows.forEach((r) => {
     if (!r.eventLabel) return;
-    const x = plotLeft + (rIdx / Math.max(1, plotRows.length - 1)) * plotW;
+    const x = msToX(r.timestamp.getTime());
 
     ctx.save();
     ctx.setLineDash([4, 4]);
     ctx.strokeStyle = '#000000';
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = 1.1;
     ctx.beginPath();
     ctx.moveTo(x, plotTop);
     ctx.lineTo(x, plotBottom);
@@ -882,110 +969,128 @@ function drawTqSoft2DChart(ctx, W, H, isZoom, lang) {
 
     const isEndOrTest = ['stab_end', 'door_open', 'door_close', 'power_cutoff', 'power_switchon', 'cycle_complete'].includes(r.eventType);
     const timeFormatted = isEndOrTest ? `${studyDays}:${r.timeStr}` : r.timeStr;
-    const fullLabel = `${r.eventLabel} ${timeFormatted}`;
+    eventDrawQueue.push({ x, text: `${r.eventLabel} ${timeFormatted}`, isEndOrTest });
+  });
+
+  ctx.restore(); // إنهاء الـ clip قبل رسم النصوص عشان مفيش نص يتقص عند الحافة
+
+  // رسم نصوص الأحداث الرأسية بتوزيع ذكي يمنع التداخل تماماً
+  let lastLabelX = -999;
+  eventDrawQueue.forEach((ev) => {
+    let drawX = ev.x + 4;
+    if (drawX - lastLabelX < 18) {
+      drawX = lastLabelX + 18;
+    }
+    // في الرسم الكامل، لو وصلت النصوص لحافة اليمين نعرضها بوضوح بجانب المحور الأيمن مثل TQSoft
+    if (drawX > plotRight - 6 && !isZoom) {
+      drawX = Math.max(plotRight + 52, lastLabelX + 16);
+    } else if (drawX > plotRight - 10 && isZoom) {
+      drawX = plotRight - 10;
+    }
+    lastLabelX = drawX;
 
     ctx.save();
-    ctx.translate(x + 4, plotBottom - 8);
+    ctx.translate(drawX, plotBottom - 8);
     ctx.rotate(-Math.PI / 2);
     ctx.fillStyle = '#000000';
-    ctx.font = '14px Inter, Arial, sans-serif';
+    ctx.font = '13px Inter, Arial, sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText(fullLabel, 0, 0);
+    ctx.textBaseline = 'top';
+    ctx.fillText(ev.text, 0, 0);
     ctx.restore();
   });
 
-  ctx.restore();
+  // صندوق Trace Identification أسفل التواريخ بمسافة نظيفة تماماً
+  const legendTop = plotBottom + xTickGap;
+  const legendW = Math.min(plotW, Math.max(760, legendCols * 150));
 
-  // صندوق Trace Identification في نفس الصفحة
-  const legendTop = plotBottom + 56;
-  const legendW = Math.min(plotW, Math.max(760, legendCols * 145));
   ctx.fillStyle = '#000000';
   ctx.font = 'italic bold 16px Inter, Arial, sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText('Trace Identification', plotLeft, legendTop - 20);
+  ctx.textBaseline = 'bottom';
+  ctx.fillText('Trace Identification', plotLeft, legendTop - 4);
 
   ctx.strokeStyle = '#000000';
-  ctx.lineWidth = 1.5;
+  ctx.lineWidth = 1.4;
   ctx.strokeRect(plotLeft, legendTop, legendW, legendBoxH);
 
   const colW = legendW / legendCols;
-  const fontSize = channels.length <= 40 ? 15 : channels.length <= 80 ? 13 : 11;
+  const fontSize = channels.length <= 40 ? 14 : channels.length <= 80 ? 12 : 10;
   ctx.font = `${fontSize}px Inter, Arial, sans-serif`;
+  ctx.textBaseline = 'middle';
 
   channels.forEach((ch, idx) => {
     const col = Math.floor(idx / legendRowsCount);
     const row = idx % legendRowsCount;
     const cx = plotLeft + col * colW + 8;
-    const cy = legendTop + 7 + row * legendRowH;
-    if (cy + fontSize > legendTop + legendBoxH) return;
+    const cy = legendTop + 12 + row * legendRowH;
+    if (cy + fontSize / 2 > legendTop + legendBoxH) return;
 
     ctx.strokeStyle = ch.color;
-    ctx.lineWidth = 2.5;
+    ctx.lineWidth = 2.0;
     ctx.beginPath();
-    ctx.moveTo(cx, cy + fontSize * 0.55);
-    ctx.lineTo(cx + 22, cy + fontSize * 0.55);
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + 20, cy);
     ctx.stroke();
 
     ctx.fillStyle = '#000000';
     ctx.textAlign = 'left';
-    ctx.fillText(`${idx + 1} ${ch.id}`, cx + 26, cy);
+    ctx.fillText(`${idx + 1} ${ch.id}`, cx + 25, cy);
   });
 }
 
-// ==================== صفحة الملخص الإحصائي (بمعادلة الملف الأول Mean=(Min+Max)/2 و Hot/Cold Spot المختار) ====================
+// ==================== 3. صفحة الملخص الإحصائي (Mean = (Min+Max)/2) ====================
 function drawStatisticalSummaryPage(ctx, W, H, pageSpec, lang) {
   const loggerStats = currentStats?.loggerStats || [];
   const hasRH = Boolean(mergedData?.hasRH);
-  const startY = 135;
+  const startY = 180;
 
   ctx.fillStyle = '#0f172a';
-  ctx.font = 'bold 23px Inter, Cairo, Arial, sans-serif';
+  ctx.font = 'bold 22px Inter, Cairo, Arial, sans-serif';
   ctx.textAlign = 'left';
+  ctx.textBaseline = 'top';
   const title = lang === 'ar'
-    ? `ملخص التحليل الإحصائي — Mean = (Min + Max) / 2  (${pageSpec.statsPageNum}/${pageSpec.statsTotalPages})`
+    ? `Statistical Summary — Mean = (Min + Max) / 2  (${pageSpec.statsPageNum}/${pageSpec.statsTotalPages})`
     : `Statistical Summary — Mean = (Min + Max) / 2  (${pageSpec.statsPageNum}/${pageSpec.statsTotalPages})`;
-  ctx.fillText(title, 54, startY);
+  ctx.fillText(title, 104, startY);
 
-  // استخراج Hot/Cold Spot المعتمدين من قائمة التعديل اليدوي في الملف الأول
   const hotSerial = document.getElementById('hotSpotSelect')?.value;
   const coldSerial = document.getElementById('coldSpotSelect')?.value;
   const hotLg = loggerStats.find(l => l.serial === hotSerial) || loggerStats[0];
   const coldLg = loggerStats.find(l => l.serial === coldSerial) || loggerStats[0];
 
-  // شريط ملخص الدراسة العلوي
   ctx.fillStyle = '#f8fafc';
-  ctx.strokeStyle = '#94a3b8';
-  ctx.lineWidth = 1.5;
-  ctx.fillRect(54, startY + 36, W - 108, 66);
-  ctx.strokeRect(54, startY + 36, W - 108, 66);
+  ctx.strokeStyle = '#64748b';
+  ctx.lineWidth = 1.4;
+  ctx.fillRect(104, startY + 34, W - 156, 62);
+  ctx.strokeRect(104, startY + 34, W - 156, 62);
 
   ctx.font = 'bold 16px Inter, Arial, sans-serif';
   ctx.fillStyle = '#1d4ed8';
-  ctx.fillText(`Overall Temp Avg: ${currentStats.overallTempAvg.toFixed(2)} °C`, 74, startY + 48);
+  ctx.fillText(`Overall Temp Avg: ${currentStats.overallTempAvg.toFixed(2)} °C`, 124, startY + 44);
   ctx.fillStyle = '#0f766e';
   const rhAvgTxt = currentStats.overallRhAvg !== null ? `${currentStats.overallRhAvg.toFixed(2)} %RH` : 'N/A';
-  ctx.fillText(`Overall RH Avg: ${rhAvgTxt}`, 74, startY + 74);
+  ctx.fillText(`Overall RH Avg: ${rhAvgTxt}`, 124, startY + 69);
 
   ctx.fillStyle = '#be123c';
   ctx.fillText(
     hotLg ? `Hot Spot: ${hotLg.dl_code} (${hotLg.level}) — ${hotLg.serial}  [Mean: ${hotLg.tMean.toFixed(1)}°C | Max: ${hotLg.tMax.toFixed(1)}°C]` : 'Hot Spot: -',
-    520,
-    startY + 48
+    540,
+    startY + 44
   );
   ctx.fillStyle = '#0369a1';
   ctx.fillText(
     coldLg ? `Cold Spot: ${coldLg.dl_code} (${coldLg.level}) — ${coldLg.serial}  [Mean: ${coldLg.tMean.toFixed(1)}°C | Min: ${coldLg.tMin.toFixed(1)}°C]` : 'Cold Spot: -',
-    520,
-    startY + 74
+    540,
+    startY + 69
   );
 
-  // جدول الإحصائيات مقسم إلى عمودين جانبيين (حتى 28 جهاز في كل عمود = 56 جهاز في الصفحة الواحدة)
   const slice = loggerStats.slice(pageSpec.statsStart, pageSpec.statsEnd);
   const half = Math.ceil(slice.length / 2);
   const leftList = slice.slice(0, Math.min(28, half));
   const rightList = slice.slice(leftList.length);
 
-  const tableTop = startY + 118;
+  const tableTop = startY + 112;
   const rowH = 26;
 
   const drawSubTable = (items, originX) => {
@@ -994,8 +1099,8 @@ function drawStatisticalSummaryPage(ctx, W, H, pageSpec, lang) {
       ? ['Code', 'Serial', 'T.Min', 'T.Max', 'T.Mean', 'T.SD', 'RH.Min', 'RH.Max', 'RH.Mean', 'RH.SD']
       : ['Code', 'Level', 'Serial', 'T.Min', 'T.Max', 'T.Mean', 'T.Stdev'];
     const colWidths = hasRH
-      ? [66, 118, 62, 62, 68, 60, 66, 66, 72, 62]
-      : [85, 85, 160, 95, 95, 100, 95];
+      ? [64, 114, 60, 60, 66, 58, 64, 64, 68, 60]
+      : [84, 84, 155, 92, 92, 96, 92];
     const totalW = colWidths.reduce((a, b) => a + b, 0);
 
     ctx.fillStyle = '#1e293b';
@@ -1003,10 +1108,11 @@ function drawStatisticalSummaryPage(ctx, W, H, pageSpec, lang) {
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 13px Inter, Arial, sans-serif';
     ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
 
     let cx = originX;
     headers.forEach((h, i) => {
-      ctx.fillText(h, cx + colWidths[i] / 2, tableTop + 6);
+      ctx.fillText(h, cx + colWidths[i] / 2, tableTop + rowH / 2);
       cx += colWidths[i];
     });
 
@@ -1014,8 +1120,8 @@ function drawStatisticalSummaryPage(ctx, W, H, pageSpec, lang) {
       const y = tableTop + (rIdx + 1) * rowH;
       ctx.fillStyle = rIdx % 2 === 0 ? '#ffffff' : '#f1f5f9';
       ctx.fillRect(originX, y, totalW, rowH);
-      ctx.strokeStyle = '#cbd5e1';
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 0.9;
       ctx.strokeRect(originX, y, totalW, rowH);
 
       const vals = hasRH
@@ -1036,58 +1142,110 @@ function drawStatisticalSummaryPage(ctx, W, H, pageSpec, lang) {
       ctx.font = '13px Inter, Arial, sans-serif';
       let vx = originX;
       vals.forEach((v, i) => {
-        ctx.fillText(String(v), vx + colWidths[i] / 2, y + 6);
+        ctx.fillText(String(v), vx + colWidths[i] / 2, y + rowH / 2);
         vx += colWidths[i];
       });
     });
   };
 
-  drawSubTable(leftList, 54);
+  drawSubTable(leftList, 104);
   if (rightList.length) {
-    drawSubTable(rightList, W / 2 + 12);
+    drawSubTable(rightList, W / 2 + 24);
   }
 }
 
-// ==================== صفحات Data List (مطابقة لتنسيق TQSoft) ====================
+// ==================== 4. صفحات Data List بسطور وجدول TQSoft الكامل + توقيع على سطرين ====================
 function drawTqSoftDataListPage(ctx, W, H, pageSpec, tpl, lang) {
   const channels = pdfStudioState.channels;
   const rowsChunk = pageSpec.rowsChunk || [];
-  let cursorY = 128;
+  const isFirstDl = pageSpec.dataListPageNum === 1;
 
-  if (pageSpec.dataListPageNum === 1 && tpl.showSignatures !== false) {
-    const sigX = (tpl.positions.sigBox?.x || 0.02) * W;
+  const leftX = 104;
+  const rightX = W - 52;
+  const tableW = rightX - leftX;
+
+  let cursorY = isFirstDl ? 164 : 122;
+
+  // شريط التوقيع والاعتماد على سطرين (في أول صفحة Data List فقط — مطابق لـ TQSoft)
+  if (isFirstDl && tpl.showSignatures !== false) {
+    cursorY += 12;
+    const appParts = String(tpl.approvalDate || '').trim().split(/\s+/);
+    const appDate = appParts[0] || pdfStudioState.meta.startDateStr;
+    const appTime = appParts[1] || '09:14:24';
+
     ctx.fillStyle = '#000000';
-    ctx.font = 'bold 16px Inter, Arial, sans-serif';
+    ctx.font = 'bold 18px Inter, Arial, sans-serif';
     ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
 
-    ctx.fillText(`Competent Person:  ${tpl.competentPerson || ''}`, sigX, cursorY);
-    ctx.fillText(`Approved:  ${tpl.approvedBy || ''}`, sigX + 440, cursorY);
-    ctx.fillText(`Sign:  ${tpl.sigStatus || 'VALID ESIG'}`, sigX + 860, cursorY);
-    ctx.fillText(`Date/Time:  ${tpl.approvalDate || ''}`, sigX + 1140, cursorY);
+    // سطر 1: Competent Person
+    ctx.fillText('Competent Person', leftX, cursorY);
+    ctx.fillText(tpl.competentPerson || '', leftX + 240, cursorY);
+    ctx.fillText('Sign', leftX + 590, cursorY);
+    ctx.fillText(tpl.sigStatus || 'VALID ESIG', leftX + 700, cursorY);
+    ctx.fillText(`Date   ${pdfStudioState.meta.startDateStr}`, leftX + 980, cursorY);
+    ctx.fillText(`Time   ${pdfStudioState.meta.startTimeStr}`, leftX + 1230, cursorY);
 
-    cursorY += 34;
+    cursorY += 32;
+
+    // سطر 2: Approved
+    ctx.fillText('Approved', leftX, cursorY);
+    ctx.fillText(tpl.approvedBy || '', leftX + 240, cursorY);
+    ctx.fillText('Sign', leftX + 590, cursorY);
+    ctx.fillText(tpl.sigStatus || 'VALID ESIG', leftX + 700, cursorY);
+    ctx.fillText(`Date   ${appDate}`, leftX + 980, cursorY);
+    ctx.fillText(`Time   ${appTime}`, leftX + 1230, cursorY);
+
+    cursorY += 30;
+  } else {
+    cursorY += 14;
   }
 
-  const leftX = 48;
-  const rightX = W - 48;
-  const tableW = rightX - leftX;
-  const timeColW = 135;
-  const colsPerSubRow = 19;
-  const subRowCount = Math.max(1, Math.ceil(channels.length / colsPerSubRow));
-  const dataColW = (tableW - timeColW) / Math.min(colsPerSubRow, Math.max(1, channels.length));
+  // إعدادات أعمدة جدول TQSoft (عمود Time + حتى 19 عمود قراءات)
+  const metrics = getDataListRowMetrics(channels.length);
+  const { colsPerSubRow, subRowCount, subLineH, dataRowH, eventRowH, dateRowH } = metrics;
+  const visibleDataCols = Math.min(colsPerSubRow, Math.max(1, channels.length));
+  const timeColW = 104;
+  const dataColW = (tableW - timeColW) / visibleDataCols;
 
-  ctx.strokeStyle = '#000000';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(leftX, cursorY);
-  ctx.lineTo(rightX, cursorY);
-  ctx.stroke();
+  // دالة مساعدة لرسم خطوط رأسية لكل الأعمدة بين y1 و y2
+  const drawColumnDividers = (y1, y2, includeDataCols = true) => {
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 0.9;
+    // خط يسار الجدول ويمينه
+    ctx.beginPath();
+    ctx.moveTo(leftX, y1); ctx.lineTo(leftX, y2);
+    ctx.moveTo(leftX + timeColW, y1); ctx.lineTo(leftX + timeColW, y2);
+    ctx.moveTo(rightX, y1); ctx.lineTo(rightX, y2);
+    if (includeDataCols) {
+      for (let col = 1; col < visibleDataCols; col++) {
+        const vx = leftX + timeColW + col * dataColW;
+        ctx.moveTo(vx, y1);
+        ctx.lineTo(vx, y2);
+      }
+    }
+    ctx.stroke();
+  };
 
-  cursorY += 6;
+  const drawHLine = (y, weight = 0.9) => {
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = weight;
+    ctx.beginPath();
+    ctx.moveTo(leftX, y);
+    ctx.lineTo(rightX, y);
+    ctx.stroke();
+  };
+
+  // ==================== رأس الجدول (أسماء القنوات) ====================
+  const nameHeaderH = subRowCount * 22 + 8;
+  drawHLine(cursorY, 1.3);
+  drawColumnDividers(cursorY, cursorY + nameHeaderH, true);
+
   ctx.fillStyle = '#000000';
-  ctx.font = 'bold 15px Inter, Arial, sans-serif';
-  ctx.textAlign = 'left';
-  ctx.fillText(lang === 'ar' ? 'الوقت' : 'Time', leftX + 6, cursorY);
+  ctx.font = 'bold 14px Inter, Arial, sans-serif';
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'center';
+  ctx.fillText(lang === 'ar' ? 'الوقت' : 'Time', leftX + timeColW / 2, cursorY + 14);
 
   for (let sr = 0; sr < subRowCount; sr++) {
     const startC = sr * colsPerSubRow;
@@ -1095,17 +1253,23 @@ function drawTqSoftDataListPage(ctx, W, H, pageSpec, tpl, lang) {
     for (let c = startC; c < endC; c++) {
       const colSlot = c - startC;
       const cx = leftX + timeColW + colSlot * dataColW + dataColW / 2;
-      ctx.textAlign = 'center';
-      ctx.font = 'bold 14px Inter, Arial, sans-serif';
-      ctx.fillText(channels[c].id, cx, cursorY + sr * 20);
+      const cy = cursorY + 14 + sr * 22;
+      ctx.font = 'bold 13px Inter, Arial, sans-serif';
+      ctx.fillText(channels[c].id, cx, cy, dataColW - 4);
     }
   }
-  cursorY += subRowCount * 20 + 4;
+  cursorY += nameHeaderH;
+
+  // ==================== صف التاريخ والوحدات (°C / %RH) ====================
+  const unitHeaderH = subRowCount * 20 + 8;
+  drawHLine(cursorY, 1.0);
+  drawColumnDividers(cursorY, cursorY + unitHeaderH, true);
 
   const firstDateInChunk = rowsChunk[0]?.dateStr || '';
-  ctx.textAlign = 'left';
-  ctx.font = 'bold 15px Inter, Arial, sans-serif';
-  ctx.fillText(firstDateInChunk, leftX + 6, cursorY);
+  ctx.fillStyle = '#000000';
+  ctx.font = 'bold 14px Inter, Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(firstDateInChunk, leftX + timeColW / 2, cursorY + 13);
 
   for (let sr = 0; sr < subRowCount; sr++) {
     const startC = sr * colsPerSubRow;
@@ -1113,66 +1277,75 @@ function drawTqSoftDataListPage(ctx, W, H, pageSpec, tpl, lang) {
     for (let c = startC; c < endC; c++) {
       const colSlot = c - startC;
       const cx = leftX + timeColW + colSlot * dataColW + dataColW / 2;
-      ctx.textAlign = 'center';
-      ctx.font = '14px Inter, Arial, sans-serif';
-      ctx.fillText(channels[c].unit, cx, cursorY + sr * 18);
+      const cy = cursorY + 13 + sr * 20;
+      ctx.font = '13px Inter, Arial, sans-serif';
+      ctx.fillText(channels[c].unit, cx, cy);
     }
   }
-  cursorY += subRowCount * 18 + 6;
+  cursorY += unitHeaderH;
+  drawHLine(cursorY, 1.2);
 
-  ctx.beginPath();
-  ctx.moveTo(leftX, cursorY);
-  ctx.lineTo(rightX, cursorY);
-  ctx.stroke();
-  cursorY += 8;
-
+  // ==================== صفوف البيانات والأحداث بحدود وجدول كامل ====================
   let lastPrintedDate = firstDateInChunk;
-  const lineStep = subRowCount * 18 + 6;
 
-  rowsChunk.forEach(r => {
-    if (cursorY > H - 70) return;
-
-    if (r.dateStr && r.dateStr !== lastPrintedDate) {
+  rowsChunk.forEach((r, idx) => {
+    // 1. صف تغيّر التاريخ عند منتصف الليل
+    if (idx > 0 && r.dateStr && r.dateStr !== lastPrintedDate) {
+      drawColumnDividers(cursorY, cursorY + dateRowH, false);
       ctx.fillStyle = '#000000';
-      ctx.font = 'bold 15px Inter, Arial, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(r.dateStr, leftX + 6, cursorY);
-      lastPrintedDate = r.dateStr;
-      cursorY += 20;
-    }
-
-    if (r.eventLabel) {
-      ctx.fillStyle = '#000000';
-      ctx.font = 'bold 15px Inter, Arial, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(r.timeStr, leftX + 6, cursorY);
+      ctx.font = 'bold 14px Inter, Arial, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(r.eventLabel, leftX + tableW / 2, cursorY);
-      cursorY += 20;
+      ctx.textBaseline = 'middle';
+      ctx.fillText(r.dateStr, leftX + timeColW / 2, cursorY + dateRowH / 2);
+      cursorY += dateRowH;
+      drawHLine(cursorY, 0.9);
+      lastPrintedDate = r.dateStr;
     }
 
-    ctx.fillStyle = '#000000';
-    ctx.font = '15px Inter, Arial, sans-serif';
-    ctx.textAlign = 'left';
-    ctx.fillText(r.timeStr, leftX + 6, cursorY);
+    // 2. صف الحدث المدمج (Cycle Started / Stabilization Start / Door Open / Cycle Complete...)
+    if (r.eventLabel) {
+      drawColumnDividers(cursorY, cursorY + eventRowH, false);
+      ctx.fillStyle = '#000000';
+      ctx.font = 'bold 14px Inter, Arial, sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center';
+      ctx.fillText(r.timeStr, leftX + timeColW / 2, cursorY + eventRowH / 2);
+      ctx.fillText(r.eventLabel, leftX + timeColW + (tableW - timeColW) / 2, cursorY + eventRowH / 2);
+      cursorY += eventRowH;
+      drawHLine(cursorY, 0.9);
+    }
 
+    // 3. صف القراءة الزمنية بكامل أعمدته المحددة بالسطور الرأسية والأفقية
+    drawColumnDividers(cursorY, cursorY + dataRowH, true);
+    ctx.fillStyle = '#000000';
+    ctx.textBaseline = 'middle';
+
+    // الوقت داخل عمود Time
+    ctx.font = '14px Inter, Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(r.timeStr, leftX + timeColW / 2, cursorY + 14);
+
+    // قيم القنوات (السطر الفرعي الأول + الثاني... داخل نفس صف الوقت)
     for (let sr = 0; sr < subRowCount; sr++) {
       const startC = sr * colsPerSubRow;
       const endC = Math.min(channels.length, startC + colsPerSubRow);
       for (let c = startC; c < endC; c++) {
         const colSlot = c - startC;
         const cx = leftX + timeColW + colSlot * dataColW + dataColW / 2;
+        const cy = cursorY + 14 + sr * subLineH;
         const v = r.values[c];
+        ctx.font = '14px Inter, Arial, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(v !== null && v !== undefined ? Number(v).toFixed(1) : '', cx, cursorY + sr * 18);
+        ctx.fillText(v !== null && v !== undefined ? Number(v).toFixed(1) : '', cx, cy);
       }
     }
 
-    cursorY += lineStep;
+    cursorY += dataRowH;
+    drawHLine(cursorY, 0.9);
   });
 }
 
-// ==================== توليد وتنزيل ملف الـ PDF الكامل ====================
+// ==================== 5. توليد وتنزيل ملف الـ PDF الكامل ====================
 async function generateAndDownloadFullPDF() {
   const btn = document.getElementById('downloadFullPdfBtn');
   const label = document.getElementById('downloadPdfBtnLabel');
@@ -1192,7 +1365,7 @@ async function generateAndDownloadFullPDF() {
       await new Promise(r => setTimeout(r, 8));
 
       renderPageToCanvas(offCanvas, plan[i], i + 1, plan.length);
-      const imgData = offCanvas.toDataURL('image/jpeg', 0.92);
+      const imgData = offCanvas.toDataURL('image/jpeg', 0.94);
 
       if (i > 0) doc.addPage([792, 612], 'landscape');
       doc.addImage(imgData, 'JPEG', 0, 0, 792, 612);
