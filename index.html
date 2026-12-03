@@ -903,7 +903,7 @@
                 <input id="pdfMetaSerialNo" type="text" oninput="syncPdfStudyMeta()" class="w-full border rounded-lg px-2 py-1 font-en font-bold" />
               </div>
             </div>
-            <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
               <div>
                 <label class="block font-bold text-slate-600 mb-1">لغة التقرير</label>
                 <select id="pdfLangSelect" onchange="renderLivePreview()" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 font-bold bg-white">
@@ -917,6 +917,14 @@
                   <option value="3">آخر 3 ساعات (Last 3h)</option>
                   <option value="6" selected>آخر 6 ساعات (الافتراضي)</option>
                   <option value="12">آخر 12 ساعة (Last 12h)</option>
+                </select>
+              </div>
+              <div class="col-span-2">
+                <label class="block font-bold text-slate-600 mb-1">تدريج صفحة الزووم (صفحة 2 — تلقائي)</label>
+                <select id="pdfZoomScaleMode" onchange="onZoomHoursChange()" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 font-bold bg-white">
+                  <option value="tqsoft" selected>تلقائي عشري (مطابق لتدريج TQSoft)</option>
+                  <option value="autofit">تكبير ذكي على مدى الاختبارات</option>
+                  <option value="standard">قياسي (مطابق لصفحة 1)</option>
                 </select>
               </div>
             </div>
@@ -939,22 +947,22 @@
               </label>
               <button onclick="resetSmartYScale()" class="text-[11px] text-sky-600 hover:underline font-bold">إعادة ضبط</button>
             </div>
-            <div class="grid grid-cols-4 gap-2">
+<div class="grid grid-cols-4 gap-2">
               <div>
                 <label class="block text-[11px] text-slate-500 font-bold">Temp Min</label>
-                <input id="pdfTempMin" type="number" step="1" value="0" oninput="renderLivePreview()" class="w-full border border-slate-300 rounded px-2 py-1 font-en font-bold" />
+                <input id="pdfTempMin" type="number" step="0.1" value="0" oninput="renderLivePreview()" class="w-full border border-slate-300 rounded px-2 py-1 font-en font-bold" />
               </div>
               <div>
                 <label class="block text-[11px] text-slate-500 font-bold">Temp Max</label>
-                <input id="pdfTempMax" type="number" step="1" value="50" oninput="renderLivePreview()" class="w-full border border-slate-300 rounded px-2 py-1 font-en font-bold" />
+                <input id="pdfTempMax" type="number" step="0.1" value="50" oninput="renderLivePreview()" class="w-full border border-slate-300 rounded px-2 py-1 font-en font-bold" />
               </div>
               <div>
                 <label class="block text-[11px] text-slate-500 font-bold">RH Min</label>
-                <input id="pdfRhMin" type="number" step="5" value="0" oninput="renderLivePreview()" class="w-full border border-slate-300 rounded px-2 py-1 font-en font-bold" />
+                <input id="pdfRhMin" type="number" step="0.1" value="0" oninput="renderLivePreview()" class="w-full border border-slate-300 rounded px-2 py-1 font-en font-bold" />
               </div>
               <div>
                 <label class="block text-[11px] text-slate-500 font-bold">RH Max</label>
-                <input id="pdfRhMax" type="number" step="5" value="100" oninput="renderLivePreview()" class="w-full border border-slate-300 rounded px-2 py-1 font-en font-bold" />
+                <input id="pdfRhMax" type="number" step="0.1" value="100" oninput="renderLivePreview()" class="w-full border border-slate-300 rounded px-2 py-1 font-en font-bold" />
               </div>
             </div>
             <div class="pt-2 border-t border-slate-100 space-y-2">
