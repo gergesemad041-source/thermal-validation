@@ -515,10 +515,10 @@ async function resetCompanyTemplate() {
 function getDataListRowMetrics(channelsCount) {
   const colsPerSubRow = 19;
   const subRowCount = Math.max(1, Math.ceil(channelsCount / colsPerSubRow));
-  const subRowH = subRowCount <= 2 ? 28 : 22; // 28px عند دقة 2x = 14pt مطابق لـ TQSoft
+  const subRowH = subRowCount <= 2 ? 28 : 22;
   const dataRowH = subRowCount * subRowH;
   const eventRowH = 28;
-  const headerRowsH = (subRowCount * subRowH) * 2; // صفوف أسماء القنوات + صفوف الوحدات
+  const headerRowsH = (subRowCount * subRowH) * 2;
   return { colsPerSubRow, subRowCount, subRowH, dataRowH, eventRowH, headerRowsH };
 }
 
@@ -551,7 +551,6 @@ function buildPdfPagePlan() {
     }
   }
 
-  // تقسيم الصفحات بدقة TQSoft (15 قراءة في الصفحة العادية و 12 في الأولى مع التوقيعات)
   const metrics = getDataListRowMetrics(channels.length);
   const maxPageY = 1140;
   const dataListChunks = [];
@@ -659,12 +658,20 @@ function renderPageToCanvas(canvas, pageSpec, globalPageNum, globalTotalPages) {
 
   drawTqSoftHeaderBox(ctx, W, H, tpl, pageSpec, globalPageNum, globalTotalPages, lang);
 
-  if (pageSpec.type === 'full_chart' || pageSpec.type === 'zoom_chart') {
-    (ctx, W, H, pageSpec.type === 'zoom_chart', lang);
-  } else if (pageSpec.type === 'stats_summary') {
-    drawStatisticalSummaryPage(ctx, W, H, pageSpec, lang);
-  } else if (pageSpec.type === 'data_list') {
-    drawTqSoftDataListPage(ctx, W, H, pageSpec, tpl, lang);
+  try {
+    if (pageSpec.type === 'full_chart' || pageSpec.type === 'zoom_chart') {
+      drawTqSoft2DChart(ctx, W, H, pageSpec.type === 'zoom_chart', lang);
+    } else if (pageSpec.type === 'stats_summary') {
+      drawStatisticalSummaryPage(ctx, W, H, pageSpec, lang);
+    } else if (pageSpec.type === 'data_list') {
+      drawTqSoftDataListPage(ctx, W, H, pageSpec, tpl, lang);
+    }
+  } catch (err) {
+    console.error('PDF Render Error:', err);
+    ctx.fillStyle = '#b91c1c';
+    ctx.font = 'bold 20px Inter, Arial, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('Render Error: ' + (err && err.message ? err.message : String(err)), 128, 220);
   }
 
   ctx.restore();
@@ -736,7 +743,7 @@ function drawTqSoftHeaderBox(ctx, W, H, tpl, pageSpec, globalPageNum, globalTota
   }
 }
 
-// ==================== 2. الرسم البياني 2D المطابق لـ TQSoft (كامل + زووم) ====================
+// ==================== 2. الرسم البياني 2D المطابق لـ TQSoft (كامل + زووم عشري تلقائي) ====================
 function drawTqSoft2DChart(ctx, W, H, isZoom, lang) {
   const allRows = pdfStudioState.rows.slice(pdfStudioState.startRowIdx, pdfStudioState.endRowIdx + 1);
   const channels = pdfStudioState.channels;
@@ -773,7 +780,6 @@ function drawTqSoft2DChart(ctx, W, H, isZoom, lang) {
   let safeRhMin = isNaN(rhMinRaw) ? 0 : rhMinRaw;
   let safeRhMax = isNaN(rhMaxRaw) || rhMaxRaw <= safeRhMin ? safeRhMin + 100 : rhMaxRaw;
 
-  // حساب التدريج العشري لصفحة الزووم (صفحة 2) تلقائياً بدون تدخل الفني مع انطباق 100% للمنحنيات
   let stepsY = 25;
   const isAutoScale = document.getElementById('pdfAutoScaleCheck')?.checked !== false;
   const zoomScaleMode = document.getElementById('pdfZoomScaleMode')?.value || 'tqsoft';
@@ -1175,7 +1181,6 @@ function drawTqSoftDataListPage(ctx, W, H, pageSpec, tpl, lang) {
 
   let cursorY = isFirstDl ? 164 : 122;
 
-  // شريط التوقيع والاعتماد على سطرين (في أول صفحة Data List فقط)
   if (isFirstDl && tpl.showSignatures !== false) {
     cursorY += 12;
     const appParts = String(tpl.approvalDate || '').trim().split(/\s+/);
@@ -1223,7 +1228,6 @@ function drawTqSoftDataListPage(ctx, W, H, pageSpec, tpl, lang) {
     ctx.stroke();
   };
 
-  // رسم حدود السطر الفرعي بدقة TQSoft: خطوط رأسية للأعمدة الممتلئة فقط، والفاضي على اليمين بدون فواصل
   const drawSubRowBorders = (yTop, height, populatedColsCount) => {
     const yBot = yTop + height;
     ctx.strokeStyle = '#000000';
@@ -1242,10 +1246,8 @@ function drawTqSoftDataListPage(ctx, W, H, pageSpec, tpl, lang) {
     drawHLine(yBot, 0.9);
   };
 
-  // خط علوي لبداية الجدول
   drawHLine(cursorY, 1.1);
 
-  // 1. صفوف أسماء القنوات (بخط أفقي فاصل بين كل سطر فرعي)
   for (let sr = 0; sr < subRowCount; sr++) {
     const startC = sr * colsPerSubRow;
     const endC = Math.min(channels.length, startC + colsPerSubRow);
@@ -1273,7 +1275,6 @@ function drawTqSoftDataListPage(ctx, W, H, pageSpec, tpl, lang) {
     cursorY += subRowH;
   }
 
-  // 2. صفوف التاريخ والوحدات °C / %RH (بخط أفقي فاصل بين كل سطر فرعي)
   const firstDateInChunk = rowsChunk[0]?.dateStr || '';
   for (let sr = 0; sr < subRowCount; sr++) {
     const startC = sr * colsPerSubRow;
@@ -1302,7 +1303,6 @@ function drawTqSoftDataListPage(ctx, W, H, pageSpec, tpl, lang) {
     cursorY += subRowH;
   }
 
-  // 3. صفوف القراءات والأحداث (خط أفقي بين كل رقمين فوق بعض مطابق لـ TQSoft)
   rowsChunk.forEach((r) => {
     if (r.eventLabel) {
       drawSubRowBorders(cursorY, eventRowH, 0);
