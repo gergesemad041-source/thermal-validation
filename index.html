@@ -71,7 +71,7 @@
     <header class="bg-slate-950 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4 shadow">
       <div>
         <h1 class="text-xl font-extrabold text-amber-400">لوحة تحكم الأدمن — الشركات والباقات والصلاحيات</h1>
-        <p class="text-xs text-slate-300">إدارة الأكواد، تفعيل مميزات الباقات (PDF / Y-Axis / إعادة الرفع)، ومراقبة المساحة السحابية</p>
+        <p class="text-xs text-slate-300">إدارة الأكواد، تفعيل مميزات الباقات (PDF / Y-Axis / إعادة الرفع / Pre &amp; Post)، ومراقبة المساحة السحابية</p>
       </div>
       <div class="flex items-center gap-2.5 flex-wrap">
         <button onclick="adminOpenFalconDemo()" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold px-4 py-2 rounded-lg transition shadow">
@@ -102,8 +102,8 @@
             <label class="block text-xs font-bold text-slate-600 mb-1">الباقة الافتراضية</label>
             <select id="adminNewCompPlan" class="w-full px-3 py-2 border rounded-lg text-sm font-bold bg-white">
               <option value="Basic" selected>Basic (أساسية — مقفولة)</option>
-              <option value="Standard">Standard (PDF فقط)</option>
-              <option value="Full Pro">Full Pro (كاملة)</option>
+              <option value="Standard">Standard (PDF + Pre/Post عرض)</option>
+              <option value="Full Pro">Full Pro (كاملة مع تحرير الدرجات)</option>
             </select>
           </div>
           <div>
@@ -136,6 +136,8 @@
                 <th class="p-3 text-center">PDF + 2D</th>
                 <th class="p-3 text-center">Y-Axis يدوي</th>
                 <th class="p-3 text-center">إعادة رفع شيت</th>
+                <th class="p-3 text-center">تقرير Pre &amp; Post</th>
+                <th class="p-3 text-center">تحرير Pre &amp; Post</th>
                 <th class="p-3">الحالة</th>
                 <th class="p-3 text-center">التحكم</th>
               </tr>
@@ -498,10 +500,44 @@
               <input id="modifiedExcelInput" type="file" accept=".xlsx,.xls" class="hidden" onchange="handleModifiedConsolidatedUpload(event)" />
             </div>
 
-            <button id="openPdfStudioBtn" onclick="handleOpenPdfStudioClick()" class="font-extrabold text-xs px-5 py-2.5 rounded-xl shadow-lg transition flex items-center gap-2">
-              <span id="pdfStudioBtnIcon">📑</span>
-              <span>معاينة وتصدير تقرير TQSoft الكامل (PDF)</span>
-            </button>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button id="openPrePostStudioBtn" onclick="handleOpenPrePostStudioClick()" class="font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-lg transition flex items-center gap-2">
+                <span id="prePostBtnIcon">📋</span>
+                <span>تقرير Pre &amp; Post Calibration (PDF)</span>
+              </button>
+              <button id="openPdfStudioBtn" onclick="handleOpenPdfStudioClick()" class="font-extrabold text-xs px-5 py-2.5 rounded-xl shadow-lg transition flex items-center gap-2">
+                <span id="pdfStudioBtnIcon">📑</span>
+                <span>معاينة وتصدير تقرير TQSoft الكامل (PDF)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- جسر تصحيح المعايرة الفعلي (اختياري للشركات المعتمدة — مغلق افتراضياً) -->
+          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/80 -mx-4 -mb-4 px-4 py-2.5 rounded-b-xl">
+            <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+              <input type="checkbox" id="applyPreCalCheck" onchange="onPreCalBridgeChange()" class="w-4 h-4 accent-indigo-600 rounded" />
+              <span>🎯 تطبيق تصحيح معايرة Pre-Cal الفعلي على قراءات الدراسة (اختياري للمعامل المعتمدة)</span>
+            </label>
+            <div id="preCalBridgeControls" class="hidden flex flex-wrap items-center gap-2 text-xs">
+              <select id="preCalModeSelect" onchange="onPreCalBridgeChange()" class="border border-indigo-300 bg-white rounded-lg px-2.5 py-1 font-bold text-indigo-900">
+                <option value="channel">ربط برقم القناة (من جدول Pre &amp; Post)</option>
+                <option value="serial">ربط بسيريال اللوجر (ملف معايرة Excel)</option>
+              </select>
+              <button id="preCalOpenTableBtn" onclick="handleOpenPrePostStudioClick()" class="bg-white hover:bg-indigo-50 text-indigo-800 border border-indigo-300 font-bold px-2.5 py-1 rounded-lg transition">
+                تعديل نقط Pre-Cal
+              </button>
+              <div id="preCalSerialTools" class="hidden flex items-center gap-1.5 flex-wrap">
+                <label class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-2.5 py-1 rounded-lg cursor-pointer transition">
+                  📥 رفع شيت معايرة السيريالات
+                  <input type="file" id="serialPreCalFileInput" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleImportSerialPreCalFile(event)" />
+                </label>
+                <button onclick="downloadSerialPreCalTemplate()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold px-2.5 py-1 rounded-lg transition">
+                  تنزيل نموذج الشيت
+                </button>
+                <span id="preCalSerialCountBadge" class="bg-indigo-100 text-indigo-800 font-bold px-2 py-0.5 rounded">0 جهاز محمّل</span>
+              </div>
+              <span id="preCalActiveStatusBadge" class="bg-emerald-100 text-emerald-800 font-extrabold px-2.5 py-0.5 rounded-full">✓ التصحيح مفعّل</span>
+            </div>
           </div>
         </div>
 
@@ -828,7 +864,7 @@
         <label class="block text-xs font-bold text-slate-600 mb-1">الباقة</label>
         <select id="editCompPlan" class="w-full px-3 py-2 border rounded-lg text-sm font-bold bg-white">
           <option value="Basic">Basic (أساسية)</option>
-          <option value="Standard">Standard (PDF فقط)</option>
+          <option value="Standard">Standard (PDF + Pre/Post عرض)</option>
           <option value="Full Pro">Full Pro (كاملة)</option>
         </select>
       </div>
@@ -1098,5 +1134,6 @@
   <script src="./app-core.js"></script>
   <script src="./app-analysis.js"></script>
   <script src="./app-pdf-studio.js"></script>
+  <script src="./app-prepost-studio.js"></script>
 </body>
 </html>
