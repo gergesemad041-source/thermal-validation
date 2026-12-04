@@ -47,12 +47,21 @@ let currentStats = null;
 // ==================== صلاحيات الباقات الافتراضية (Basic افتراضياً) ====================
 function getDefaultRbacForPlan(planName) {
   if (planName === 'Full Pro') {
-    return { plan: 'Full Pro', features: { pdfReports: true, manualYAxis: true, reuploadExcel: true } };
+    return {
+      plan: 'Full Pro',
+      features: { pdfReports: true, manualYAxis: true, reuploadExcel: true, prePostReport: true, editPrePostValues: true }
+    };
   }
   if (planName === 'Standard') {
-    return { plan: 'Standard', features: { pdfReports: true, manualYAxis: false, reuploadExcel: false } };
+    return {
+      plan: 'Standard',
+      features: { pdfReports: true, manualYAxis: false, reuploadExcel: false, prePostReport: true, editPrePostValues: false }
+    };
   }
-  return { plan: 'Basic', features: { pdfReports: false, manualYAxis: false, reuploadExcel: false } };
+  return {
+    plan: 'Basic',
+    features: { pdfReports: false, manualYAxis: false, reuploadExcel: false, prePostReport: false, editPrePostValues: false }
+  };
 }
 
 function normalizeRbacObject(raw) {
@@ -61,7 +70,9 @@ function normalizeRbacObject(raw) {
   const features = {
     pdfReports: Boolean(f.pdfReports),
     manualYAxis: Boolean(f.manualYAxis),
-    reuploadExcel: Boolean(f.reuploadExcel)
+    reuploadExcel: Boolean(f.reuploadExcel),
+    prePostReport: Boolean(f.prePostReport),
+    editPrePostValues: Boolean(f.editPrePostValues)
   };
   let plan = raw.plan || 'Basic';
   if (!['Basic', 'Standard', 'Full Pro', 'Custom'].includes(plan)) plan = 'Basic';
@@ -70,11 +81,11 @@ function normalizeRbacObject(raw) {
 
 function getEffectivePermissions() {
   if (isAdminDemoMode) {
-    return { pdfReports: true, manualYAxis: true, reuploadExcel: true };
+    return { pdfReports: true, manualYAxis: true, reuploadExcel: true, prePostReport: true, editPrePostValues: true };
   }
   return (currentCompanyRbac && currentCompanyRbac.features)
     ? currentCompanyRbac.features
-    : { pdfReports: false, manualYAxis: false, reuploadExcel: false };
+    : { pdfReports: false, manualYAxis: false, reuploadExcel: false, prePostReport: false, editPrePostValues: false };
 }
 
 function applyCompanyPermissionsToProjectUI() {
@@ -89,6 +100,18 @@ function applyCompanyPermissionsToProjectUI() {
     } else {
       pdfBtn.className = 'bg-slate-200 hover:bg-slate-300 text-slate-600 font-extrabold text-xs px-5 py-2.5 rounded-xl border border-slate-300 transition flex items-center gap-2';
       pdfIcon.textContent = '🔒';
+    }
+  }
+
+  const ppBtn = document.getElementById('openPrePostStudioBtn');
+  const ppIcon = document.getElementById('prePostBtnIcon');
+  if (ppBtn && ppIcon) {
+    if (perms.prePostReport) {
+      ppBtn.className = 'bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-lg transition flex items-center gap-2';
+      ppIcon.textContent = '📋';
+    } else {
+      ppBtn.className = 'bg-slate-200 hover:bg-slate-300 text-slate-600 font-extrabold text-xs px-4 py-2.5 rounded-xl border border-slate-300 transition flex items-center gap-2';
+      ppIcon.textContent = '🔒';
     }
   }
 
@@ -357,7 +380,7 @@ async function loadAdminCompanies() {
   tbody.innerHTML = '';
 
   if (!adminCompaniesList.length) {
-    tbody.innerHTML = `<tr><td colspan="10" class="p-6 text-center text-slate-400">لا توجد شركات مسجلة حالياً.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="12" class="p-6 text-center text-slate-400">لا توجد شركات مسجلة حالياً.</td></tr>`;
     return;
   }
 
@@ -390,6 +413,12 @@ async function loadAdminCompanies() {
       <td class="p-3 text-center">
         <input type="checkbox" ${rbac.features.reuploadExcel ? 'checked' : ''} onchange="adminToggleCompanyFeature('${c.id}', 'reuploadExcel', this.checked)" class="w-4 h-4 accent-sky-600 cursor-pointer" />
       </td>
+      <td class="p-3 text-center">
+        <input type="checkbox" ${rbac.features.prePostReport ? 'checked' : ''} onchange="adminToggleCompanyFeature('${c.id}', 'prePostReport', this.checked)" class="w-4 h-4 accent-indigo-600 cursor-pointer" />
+      </td>
+      <td class="p-3 text-center">
+        <input type="checkbox" ${rbac.features.editPrePostValues ? 'checked' : ''} onchange="adminToggleCompanyFeature('${c.id}', 'editPrePostValues', this.checked)" class="w-4 h-4 accent-indigo-600 cursor-pointer" />
+      </td>
       <td class="p-3">
         ${c.is_active
           ? '<span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2 py-0.5 rounded-full">نشطة</span>'
@@ -419,10 +448,10 @@ async function adminChangeCompanyPlan(compId, planName) {
 async function adminToggleCompanyFeature(compId, featKey, val) {
   const rbac = adminRbacMap[compId] ? JSON.parse(JSON.stringify(adminRbacMap[compId])) : getDefaultRbacForPlan('Basic');
   rbac.features[featKey] = val;
-  const { pdfReports, manualYAxis, reuploadExcel } = rbac.features;
-  if (pdfReports && manualYAxis && reuploadExcel) rbac.plan = 'Full Pro';
-  else if (!pdfReports && !manualYAxis && !reuploadExcel) rbac.plan = 'Basic';
-  else if (pdfReports && !manualYAxis && !reuploadExcel) rbac.plan = 'Standard';
+  const { pdfReports, manualYAxis, reuploadExcel, prePostReport, editPrePostValues } = rbac.features;
+  if (pdfReports && manualYAxis && reuploadExcel && prePostReport && editPrePostValues) rbac.plan = 'Full Pro';
+  else if (!pdfReports && !manualYAxis && !reuploadExcel && !prePostReport && !editPrePostValues) rbac.plan = 'Basic';
+  else if (pdfReports && prePostReport && !manualYAxis && !reuploadExcel && !editPrePostValues) rbac.plan = 'Standard';
   else rbac.plan = 'Custom';
 
   await saveCompanyRbacToCloud(compId, rbac);
@@ -530,6 +559,7 @@ async function adminDeleteCompany(id, name) {
   try {
     await sb.from('app_settings').delete().eq('key', `company_rbac_${id}`);
     await sb.from('app_settings').delete().eq('key', `pdf_template_${id}`);
+    await sb.from('app_settings').delete().eq('key', `prepost_template_${id}`);
   } catch (e) {}
   await loadAdminCompanies();
 }
@@ -1546,6 +1576,7 @@ async function openProject(project, localArchiveMode = false, archivePayload = n
   document.getElementById('adminView').classList.add('hidden');
   document.getElementById('projectView').classList.remove('hidden');
   document.getElementById('modifiedSheetBanner').classList.add('hidden');
+  if (typeof resetPreCalBridgeUI === 'function') resetPreCalBridgeUI();
 
   document.getElementById('projTitleHeader').textContent = project.project_name;
   document.getElementById('projMetaHeader').textContent = `العميل: ${project.client_name || '-'} | ${project.study_type} (${project.duration_days} يوم)`;
