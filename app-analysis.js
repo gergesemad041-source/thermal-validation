@@ -788,12 +788,24 @@ function buildExportSeries() {
   const loggerTemps = mergedData.loggers.map(() => []);
   const loggerRhs = mergedData.loggers.map(lg => lg.rhs ? [] : null);
 
+  const usePreCal = Boolean(window.prePostCalBridge && window.prePostCalBridge.isEnabled());
   const existingLimit = Math.min(desiredLastIdx, mergedData.timestamps.length - 1);
   for (let i = 0; i <= existingLimit; i++) {
     timestamps.push(mergedData.timestamps[i]);
     mergedData.loggers.forEach((lg, idx) => {
-      loggerTemps[idx].push(lg.temps[i]);
-      if (loggerRhs[idx]) loggerRhs[idx].push(lg.rhs[i]);
+      const rawT = lg.temps[i];
+      const finalT = (usePreCal && rawT !== null && rawT !== undefined && !isNaN(rawT))
+        ? window.prePostCalBridge.applyTemp(rawT, idx, lg.serial)
+        : rawT;
+      loggerTemps[idx].push(finalT);
+
+      if (loggerRhs[idx]) {
+        const rawR = lg.rhs[i];
+        const finalR = (usePreCal && rawR !== null && rawR !== undefined && !isNaN(rawR))
+          ? window.prePostCalBridge.applyRh(rawR, idx, lg.serial)
+          : rawR;
+        loggerRhs[idx].push(finalR);
+      }
     });
   }
 
@@ -859,8 +871,9 @@ function recalculateStats(preferredHotSerial = null, preferredColdSerial = null)
   let allTemps = [];
   let allRhs = [];
 
-  const loggerStats = mergedData.loggers.map(lg => {
-    const tSlice = lg.temps.slice(startIdx, endIdx + 1).filter(v => v !== null && !isNaN(v));
+  const loggerStats = mergedData.loggers.map((lg, idx) => {
+    const tSource = series.loggerTemps[idx] || lg.temps;
+    const tSlice = tSource.slice(startIdx, endIdx + 1).filter(v => v !== null && v !== undefined && !isNaN(v));
     allTemps.push(...tSlice);
     const tMin = tSlice.length ? Math.min(...tSlice) : 0;
     const tMax = tSlice.length ? Math.max(...tSlice) : 0;
@@ -869,8 +882,9 @@ function recalculateStats(preferredHotSerial = null, preferredColdSerial = null)
     const tStdev = calcStdev(tSlice);
 
     let rMin = null, rMax = null, rMean = null, rStdev = null;
-    if (lg.rhs) {
-      const rSlice = lg.rhs.slice(startIdx, endIdx + 1).filter(v => v !== null && !isNaN(v));
+    const rSource = series.loggerRhs[idx] || lg.rhs;
+    if (rSource) {
+      const rSlice = rSource.slice(startIdx, endIdx + 1).filter(v => v !== null && v !== undefined && !isNaN(v));
       if (rSlice.length) {
         allRhs.push(...rSlice);
         rMin = Math.min(...rSlice);
@@ -1661,6 +1675,7 @@ function loadFalconSampleStudyForAdmin() {
   document.getElementById('projectView').classList.remove('hidden');
   document.getElementById('modifiedSheetBanner').classList.add('hidden');
 
+  resetPreCalBridgeUI();
   document.getElementById('projTitleHeader').textContent = currentProject.project_name;
   document.getElementById('projMetaHeader').textContent = `العميل: ${currentProject.client_name} | ${currentProject.study_type} (15 لوجر تجريبي)`;
   setDistPickersFromString(currentProject.distribution_end_time);
@@ -1687,3 +1702,100 @@ function loadFalconSampleStudyForAdmin() {
       : 'px-4 py-2 rounded-lg text-sm font-bold bg-slate-700 hover:bg-slate-600';
   });
 }
+
+
+// ==================== 8. جسر تصحيح المعايرة الفعلي (Pre-Cal Linear Bridge) ====================
+function resetPreCalBridgeUI() {
+  const chk = document.getElementById('applyPreCalCheck');
+  const controls = document.getElementById('preCalBridgeControls');
+  const serialTools = document.getElementById('preCalSerialTools');
+  const modeSel = document.getElementById('preCalModeSelect');
+  if (chk) chk.checked = false;
+  if (controls) controls.classList.add('hidden');
+  if (serialTools) serialTools.classList.add('hidden');
+  if (modeSel) modeSel.value = 'channel';
+  if (window.prePostCalBridge) window.prePostCalBridge.setConfig(false, 'channel');
+}
+
+function onPreCalBridgeChange() {
+  const chk = document.getElementById('applyPreCalCheck');
+  const modeSel = document.getElementById('preCalModeSelect');
+  const controls = document.getElementById('preCalBridgeControls');
+  const serialTools = document.getElementById('preCalSerialTools');
+  const openTblBtn = document.getElementById('preCalOpenTableBtn');
+  const badge = document.getElementById('preCalActiveStatusBadge');
+  const cntBadge = document.getElementById('preCalSerialCountBadge');
+
+  const enabled = Boolean(chk && chk.checked);
+  const mode = modeSel ? modeSel.value : 'channel';
+
+  if (controls) controls.classList.toggle('hidden', !enabled);
+  if (serialTools) serialTools.classList.toggle('hidden', mode !== 'serial');
+  if (openTblBtn) openTblBtn.classList.toggle('hidden', mode !== 'channel');
+
+  if (enabled && mode === 'channel' && typeof prePostState !== 'undefined' && mergedData?.loggers?.length) {
+    if (!prePostState.template && typeof mergePrePostTemplateWithDefaults === 'function') {
+      prePostState.template = mergePrePostTemplateWithDefaults(null);
+    }
+    if (prePostState.tempChannels.length !== mergedData.loggers.length && typeof buildPrePostChannelsFromStudy === 'function') {
+      buildPrePostChannelsFromStudy(mergedData.loggers.map(l => ({ dl_code: l.dl_code, serial: l.serial })), true);
+    }
+  }
+
+  if (window.prePostCalBridge) {
+    window.prePostCalBridge.setConfig(enabled, mode);
+    const sc = window.prePostCalBridge.getSerialCalCount();
+    if (cntBadge) cntBadge.textContent = `${sc} جهاز محمّل`;
+    if (badge) {
+      if (mode === 'serial' && sc === 0) {
+        badge.textContent = '⚠ ارفع شيت السيريالات';
+        badge.className = 'bg-amber-100 text-amber-800 font-extrabold px-2.5 py-0.5 rounded-full';
+      } else {
+        badge.textContent = mode === 'serial' ? '✓ تصحيح بالسيريال مفعّل' : '✓ تصحيح بالقناة مفعّل';
+        badge.className = 'bg-emerald-100 text-emerald-800 font-extrabold px-2.5 py-0.5 rounded-full';
+      }
+    }
+  }
+
+  if (mergedData) recalculateStats();
+}
+
+function recalculateCurrentStudyWithPreCal() {
+  onPreCalBridgeChange();
+}
+
+function downloadSerialPreCalTemplate() {
+  const sourceList = (mergedData?.loggers?.length)
+    ? mergedData.loggers.map(l => l.serial)
+    : (masterDevices?.length ? masterDevices.map(d => d.serial_number) : ['C241576601', 'C241576602', 'C241576603']);
+
+  const rows = sourceList.map((serial) => ({
+    Serial: serial,
+    t_low_ref: 10.10,
+    t_low_meas: 10.0,
+    t_high_ref: 40.10,
+    t_high_meas: 40.1,
+    rh_low_ref: 40.00,
+    rh_low_meas: 40.5,
+    rh_high_ref: 80.50,
+    rh_high_meas: 81.2
+  }));
+
+  const ws = XLSX.utils.json_to_sheet(rows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'PreCal_Serials');
+  XLSX.writeFile(wb, 'Serial_PreCal_Template.xlsx');
+}
+
+// تحديث الحسابات تلقائياً عند إغلاق استوديو Pre & Post إذا كان التصحيح مفعّلاً
+window.addEventListener('load', () => {
+  if (typeof window.closePrePostStudio === 'function') {
+    const origClose = window.closePrePostStudio;
+    window.closePrePostStudio = function() {
+      origClose();
+      if (window.prePostCalBridge && window.prePostCalBridge.isEnabled() && mergedData) {
+        recalculateStats();
+      }
+    };
+  }
+});
